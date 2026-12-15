@@ -1,0 +1,105 @@
+import { Camera } from 'lucide-react'
+import { useLanguage } from '../i18n/LanguageContext'
+
+type Tone = 'stone' | 'olive'
+
+interface EditorialPlaceholderProps {
+  /** Intended photo ratio, e.g. "16:9" or "4:5". Shown as a badge and used for sizing. */
+  ratio: string
+  /** What photograph belongs in this frame. */
+  label: string
+  /** `stone` for light sections, `olive` for dark sections. */
+  tone?: Tone
+  /** Fill the parent instead of sizing by `ratio` (e.g. hero backdrop). */
+  fill?: boolean
+  /** Where to place the icon + description. */
+  labelPosition?: 'center' | 'bottom'
+  className?: string
+}
+
+const tones: Record<Tone, { surface: string; frame: string; ink: string; badge: string; texture: string }> = {
+  stone: {
+    surface: 'bg-stone',
+    frame: 'border-[#CDBCA6]',
+    ink: 'text-taupe',
+    badge: 'border-[#CDBCA6] text-taupe bg-stone/80',
+    texture:
+      'radial-gradient(120% 90% at 30% 20%, rgba(250,246,240,0.55) 0%, rgba(250,246,240,0) 60%), repeating-linear-gradient(135deg, rgba(99,93,85,0.05) 0 1px, transparent 1px 14px)',
+  },
+  olive: {
+    surface: 'bg-olive-umber',
+    frame: 'border-alabaster/15',
+    ink: 'text-alabaster/60',
+    badge: 'border-alabaster/20 text-alabaster/70 bg-olive-umber/70',
+    texture:
+      'radial-gradient(110% 80% at 70% 30%, rgba(196,154,91,0.10) 0%, rgba(196,154,91,0) 60%), repeating-linear-gradient(135deg, rgba(250,246,240,0.035) 0 1px, transparent 1px 16px)',
+  },
+}
+
+export function EditorialPlaceholder({
+  ratio,
+  label,
+  tone = 'stone',
+  fill = false,
+  labelPosition = 'center',
+  className = '',
+}: EditorialPlaceholderProps) {
+  const { t } = useLanguage()
+  const s = tones[tone]
+  const [w, h] = ratio.split(':').map(Number)
+
+  return (
+    <figure
+      role="img"
+      aria-label={`${t.placeholder.tag} ${ratio}: ${label}`}
+      className={`relative m-0 overflow-hidden rounded-none ${s.surface} ${fill ? 'h-full w-full' : 'w-full'} ${className}`}
+      style={fill ? undefined : { aspectRatio: `${w} / ${h}` }}
+    >
+      {/* Texture */}
+      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: s.texture }} />
+
+      {/* Inner frame + corner ticks */}
+      <div aria-hidden className={`absolute inset-3 border sm:inset-4 ${s.frame}`}>
+        {(['-left-px -top-px border-l border-t', '-right-px -top-px border-r border-t', '-bottom-px -left-px border-b border-l', '-bottom-px -right-px border-b border-r'] as const).map(
+          (pos) => (
+            <span key={pos} className={`absolute size-3 border-gold/70 ${pos}`} />
+          ),
+        )}
+      </div>
+
+      {/* Ratio badge + tag — top for framed images, bottom-right when the frame sits under an overlay bar */}
+      <div
+        aria-hidden
+        className={`absolute flex gap-4 ${
+          labelPosition === 'bottom'
+            ? 'bottom-6 right-6 items-center sm:bottom-8 sm:right-8'
+            : 'inset-x-6 top-6 items-start justify-between sm:inset-x-8 sm:top-8'
+        }`}
+      >
+        <span className={`border px-2 py-1 text-[10px] font-medium tracking-[0.18em] ${s.badge}`}>{ratio}</span>
+        <span className={`text-[10px] font-medium uppercase tracking-[0.18em] ${s.ink}`}>{t.placeholder.tag}</span>
+      </div>
+
+      {/* Icon + description */}
+      <figcaption
+        aria-hidden
+        className={
+          labelPosition === 'center'
+            ? `absolute inset-0 flex flex-col items-center justify-center gap-4 px-10 text-center ${s.ink}`
+            : `absolute bottom-6 left-6 right-32 flex items-center gap-3 sm:bottom-8 sm:left-8 sm:right-40 ${s.ink}`
+        }
+      >
+        <Camera strokeWidth={1} className={labelPosition === 'center' ? 'size-7' : 'size-4 shrink-0'} />
+        <span
+          className={
+            labelPosition === 'center'
+              ? 'max-w-[26ch] font-serif text-base italic leading-snug sm:text-lg'
+              : 'font-serif text-sm italic leading-snug'
+          }
+        >
+          {label}
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
