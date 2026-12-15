@@ -3,12 +3,12 @@ import { EditorialPlaceholder } from '../components/EditorialPlaceholder'
 import { Eyebrow } from '../components/Eyebrow'
 import { Reveal } from '../components/Reveal'
 import { RichText } from '../components/RichText'
-import { site } from '../data/site'
+import { routes } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export function MeetThePlanner() {
   const { t } = useLanguage()
-  const p = t.planner
+  const p = t.home.planner
 
   return (
     <section className="border-t border-hairline bg-sand py-24 md:py-28 lg:py-32">
@@ -51,7 +51,7 @@ export function MeetThePlanner() {
 
           <Reveal delay={260} className="mt-10 flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-serif text-4xl italic text-charcoal">{p.signature}</p>
-            <Button href={site.inquiryHref} variant="ghost-dark">
+            <Button to={routes.about} variant="ghost-dark">
               {p.cta}
             </Button>
           </Reveal>

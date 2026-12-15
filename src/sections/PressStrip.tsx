@@ -17,10 +17,10 @@ export function PressStrip() {
     <section id="press" className="border-b border-hairline bg-sand py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal className="text-center">
-          <Eyebrow className="text-taupe">{t.press.eyebrow}</Eyebrow>
+          <Eyebrow className="text-taupe">{t.home.press.eyebrow}</Eyebrow>
         </Reveal>
         <ul className="mt-10 grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0">
-          {t.press.outlets.map((outlet, i) => (
+          {t.home.press.outlets.map((outlet, i) => (
             <Reveal
               as="li"
               key={outlet}

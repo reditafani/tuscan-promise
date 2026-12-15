@@ -1,22 +1,36 @@
 # Tuscan Promise
 
-First-draft Home Page for **Tuscan Promise**, a destination wedding planning studio in Tuscany.
-React + Vite + Tailwind CSS v4, with `lucide-react` icons.
+Website for **Tuscan Promise**, a destination wedding planning studio in Tuscany.
+React + Vite + Tailwind CSS v4 + React Router, with `lucide-react` icons. Fully bilingual (EN / IT).
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # type-check + production build
+npm run build    # type-check + production build → dist/
 ```
+
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/services` | Planning collections, destination support, FAQ (`/services#full-service` etc. jump to a collection) |
+| `/portfolio` | Filterable gallery; `?category=villas\|countryside\|intimate`, `?wedding=<slug>` opens a story drawer |
+| `/about` | Founder story, the four-step method, studio values |
+| `/inquire` | Qualification form; `?service=<slug>` preselects a collection |
+
+Unknown routes show a bilingual 404. `public/_redirects` makes client-side routes work on Netlify.
 
 ## Where things live
 
 | Path | What |
 | --- | --- |
-| `src/data/translations.ts` | **All copy, EN + IT.** Wrap words in `*asterisks*` to italicise them in headings. |
-| `src/data/site.ts` | Shared links (inquiry CTA target). |
+| `src/data/translations.ts` | **All copy, EN + IT**, grouped by page. Wrap words in `*asterisks*` to italicise them in headings. Portfolio weddings live here too (`featured: true` shows one on Home). |
+| `src/data/site.ts` | Routes, nav order, studio email (placeholder). |
+| `src/lib/inquiry.ts` | Form fields, validation, and `submitInquiry()` — currently a stand-in; connect it to Netlify Forms, Formspree or a CRM. |
 | `src/index.css` | Palette, fonts and animation tokens (`@theme`). |
-| `src/components/EditorialPlaceholder.tsx` | Photo placeholder frame (`ratio`, `label`, `tone="stone" \| "olive"`). |
-| `src/sections/*` | One file per Home Page section, top to bottom. |
+| `src/components/` | Shared UI: `EditorialPlaceholder`, `Button`, `CtaBanner`, `PageHeader`, `Accordion`, `WeddingDrawer`… |
+| `src/components/layout/` | Header, mobile menu, footer, scroll-to-top. |
+| `src/pages/` | One file per route. `src/sections/` holds the Home sections. |
 
-The language choice is remembered in `localStorage` and sets `<html lang>` and the page title.
+The language choice is remembered in `localStorage` and sets `<html lang>` and each page title.
