@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 
 export function Testimonials() {
   const { t } = useLanguage()
-  const r = t.testimonials
+  const r = t.home.testimonials
 
   return (
     <section className="bg-alabaster py-24 md:py-28 lg:py-32">

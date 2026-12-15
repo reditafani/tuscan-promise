@@ -1,29 +1,24 @@
-import { TopBar } from './components/TopBar'
-import { Hero } from './sections/Hero'
-import { PressStrip } from './sections/PressStrip'
-import { Manifesto } from './sections/Manifesto'
-import { WeddingsPreview } from './sections/WeddingsPreview'
-import { Services } from './sections/Services'
-import { Testimonials } from './sections/Testimonials'
-import { MeetThePlanner } from './sections/MeetThePlanner'
-import { ClosingCta } from './sections/ClosingCta'
-import { Footer } from './sections/Footer'
+import { Route, Routes } from 'react-router-dom'
+import { Layout } from './components/layout/Layout'
+import { routes } from './data/site'
+import AboutPage from './pages/AboutPage'
+import HomePage from './pages/HomePage'
+import InquirePage from './pages/InquirePage'
+import NotFoundPage from './pages/NotFoundPage'
+import PortfolioPage from './pages/PortfolioPage'
+import ServicesPage from './pages/ServicesPage'
 
 export default function App() {
   return (
-    <>
-      <TopBar />
-      <main>
-        <Hero />
-        <PressStrip />
-        <Manifesto />
-        <WeddingsPreview />
-        <Services />
-        <Testimonials />
-        <MeetThePlanner />
-        <ClosingCta />
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path={routes.home} element={<HomePage />} />
+        <Route path={routes.services} element={<ServicesPage />} />
+        <Route path={routes.portfolio} element={<PortfolioPage />} />
+        <Route path={routes.about} element={<AboutPage />} />
+        <Route path={routes.inquire} element={<InquirePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

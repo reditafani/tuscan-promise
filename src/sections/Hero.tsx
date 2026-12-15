@@ -2,12 +2,12 @@ import { ChevronDown } from 'lucide-react'
 import { Button } from '../components/Button'
 import { EditorialPlaceholder } from '../components/EditorialPlaceholder'
 import { RichText } from '../components/RichText'
-import { site } from '../data/site'
+import { routes } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export function Hero() {
   const { t } = useLanguage()
-  const h = t.hero
+  const h = t.home.hero
 
   return (
     <section id="top" className="relative isolate flex min-h-screen flex-col overflow-hidden bg-olive text-alabaster">
@@ -44,10 +44,10 @@ export function Hero() {
           className="animate-rise mt-11 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
           style={{ animationDelay: '600ms' }}
         >
-          <Button href={site.inquiryHref} className="w-full sm:w-auto">
+          <Button to={routes.inquire} className="w-full sm:w-auto">
             {h.cta}
           </Button>
-          <Button href={site.approachHref} variant="ghost-light" className="w-full sm:w-auto">
+          <Button to={routes.services} variant="ghost-light" className="w-full sm:w-auto">
             {h.secondaryCta}
           </Button>
         </div>

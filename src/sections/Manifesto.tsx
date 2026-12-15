@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 
 export function Manifesto() {
   const { t } = useLanguage()
-  const m = t.manifesto
+  const m = t.home.manifesto
 
   return (
     <section className="bg-alabaster py-24 md:py-28 lg:py-32">

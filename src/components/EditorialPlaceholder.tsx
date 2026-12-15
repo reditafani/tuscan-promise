@@ -51,7 +51,7 @@ export function EditorialPlaceholder({
   return (
     <figure
       role="img"
-      aria-label={`${t.placeholder.tag} ${ratio}: ${label}`}
+      aria-label={`${t.common.photoTag} ${ratio}: ${label}`}
       className={`relative m-0 overflow-hidden rounded-none ${s.surface} ${fill ? 'h-full w-full' : 'w-full'} ${className}`}
       style={fill ? undefined : { aspectRatio: `${w} / ${h}` }}
     >
@@ -77,7 +77,7 @@ export function EditorialPlaceholder({
         }`}
       >
         <span className={`border px-2 py-1 text-[10px] font-medium tracking-[0.18em] ${s.badge}`}>{ratio}</span>
-        <span className={`text-[10px] font-medium uppercase tracking-[0.18em] ${s.ink}`}>{t.placeholder.tag}</span>
+        <span className={`text-[10px] font-medium uppercase tracking-[0.18em] ${s.ink}`}>{t.common.photoTag}</span>
       </div>
 
       {/* Icon + description */}
