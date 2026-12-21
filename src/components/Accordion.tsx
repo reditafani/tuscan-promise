@@ -13,7 +13,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
   const baseId = useId()
 
   return (
-    <div className="border-t border-charcoal/15">
+    <div className="border-t border-inchiostro/15">
       {items.map((item, i) => {
         const isOpen = open === i
         const buttonId = `${baseId}-q-${i}`
@@ -27,22 +27,22 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={isOpen ? panelId : undefined}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento"
               >
-                <span className="index text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                <span className="index text-tortora-scuro">{String(i + 1).padStart(2, '0')}</span>
                 <span
                   className={`heading-sm transition-colors duration-300 ${
-                    isOpen ? 'text-terracotta' : 'text-charcoal group-hover:text-terracotta'
+                    isOpen ? 'text-vino' : 'text-inchiostro group-hover:text-vino'
                   }`}
                 >
                   {item.q}
                 </span>
                 <span aria-hidden className="relative mt-1 size-5 self-center">
-                  <span className="absolute left-0 top-1/2 h-px w-5 bg-charcoal" />
+                  <span className="absolute left-0 top-1/2 h-px w-5 bg-inchiostro" />
                   <motion.span
                     animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }}
                     transition={{ duration: 0.5, ease: EASE }}
-                    className="absolute left-1/2 top-0 h-5 w-px bg-charcoal"
+                    className="absolute left-1/2 top-0 h-5 w-px bg-inchiostro"
                   />
                 </span>
               </button>
@@ -59,7 +59,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                   transition={{ duration: 0.55, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-8 pl-[3.5rem] pr-10 text-taupe">{item.a}</p>
+                  <p className="max-w-2xl pb-8 pl-[3.5rem] pr-10 text-tortora-scuro">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

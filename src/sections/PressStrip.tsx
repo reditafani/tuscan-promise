@@ -22,11 +22,11 @@ export function PressStrip() {
   const items = showPress ? t.home.press.outlets : t.home.highlights.items
 
   return (
-    <section id="press" aria-label={block.eyebrow} className="bg-sand">
+    <section id="press" aria-label={block.eyebrow} className="bg-tortora">
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-14">
-        <div className="grid items-center gap-8 border-y border-charcoal/15 py-7 lg:grid-cols-12 lg:gap-0 lg:py-0">
+        <div className="grid items-center gap-8 border-y border-inchiostro/15 py-7 lg:grid-cols-12 lg:gap-0 lg:py-0">
           <Reveal className="lg:col-span-3 lg:py-9">
-            <p className="eyebrow text-terracotta-ink">{block.eyebrow}</p>
+            <p className="eyebrow text-vino">{block.eyebrow}</p>
           </Reveal>
           <ul className="grid grid-cols-2 gap-y-6 lg:col-span-9 lg:grid-cols-4 lg:gap-y-0">
             {items.map((item, i) => (
@@ -36,14 +36,14 @@ export function PressStrip() {
                 delay={i * 90}
                 className={`flex items-baseline gap-3 border-hairline pr-4 lg:h-full lg:items-center lg:border-l lg:px-7 lg:py-9 ${
                   i % 2 === 1 ? 'border-l pl-5 lg:pl-7' : ''
-                } ${showPress ? `text-charcoal/60 ${wordmarkStyles[i % wordmarkStyles.length]}` : ''}`}
+                } ${showPress ? `text-inchiostro/60 ${wordmarkStyles[i % wordmarkStyles.length]}` : ''}`}
               >
                 {showPress ? (
                   item
                 ) : (
                   <>
-                    <span className="index text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="label-caps text-charcoal">{item}</span>
+                    <span className="index text-tortora-scuro">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="label-caps text-inchiostro">{item}</span>
                   </>
                 )}
               </Reveal>

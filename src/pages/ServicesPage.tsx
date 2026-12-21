@@ -50,14 +50,14 @@ export default function ServicesPage() {
     <>
       <PageHeader eyebrow={p.header.eyebrow} title={p.header.title} intro={p.header.intro}>
         <ImageReveal className="mt-14 md:mt-20">
-          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="stone" slot="services-hero" priority />
+          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="light" slot="services-hero" priority />
         </ImageReveal>
       </PageHeader>
 
       {/* Sticky jump bar */}
-      <nav aria-label={t.ui.onThisPage} className="sticky top-[68px] z-30 border-b border-hairline bg-alabaster/95 backdrop-blur-md lg:top-[76px]">
+      <nav aria-label={t.ui.onThisPage} className="sticky top-[68px] z-30 border-b border-hairline bg-calce/95 backdrop-blur-md lg:top-[76px]">
         <div className="mx-auto flex max-w-7xl items-center gap-10 overflow-x-auto px-6 [scrollbar-width:none] md:px-10">
-          <p className="eyebrow hidden shrink-0 text-taupe md:block">{t.ui.onThisPage}</p>
+          <p className="eyebrow hidden shrink-0 text-tortora-scuro md:block">{t.ui.onThisPage}</p>
           <ul className="flex shrink-0 items-center gap-7 md:gap-10">
             {jumps.map((jump) => {
               const on = active === jump.id
@@ -67,14 +67,14 @@ export default function ServicesPage() {
                     href={`#${jump.id}`}
                     aria-current={on ? 'true' : undefined}
                     className={`label-caps group relative flex items-baseline gap-2.5 py-4 transition-colors ${
-                      on ? 'text-charcoal' : 'text-taupe hover:text-charcoal'
+                      on ? 'text-inchiostro' : 'text-tortora-scuro hover:text-inchiostro'
                     }`}
                   >
-                    <span className="tabular-nums text-gold-ink">{jump.number}</span>
+                    <span className="tabular-nums text-tortora-scuro">{jump.number}</span>
                     {jump.label && <span className="hidden whitespace-nowrap sm:inline">{jump.label}</span>}
                     <span
                       aria-hidden
-                      className={`absolute inset-x-0 bottom-0 h-px origin-left bg-gold transition-transform duration-500 ${
+                      className={`absolute inset-x-0 bottom-0 h-px origin-left bg-vino transition-transform duration-500 ${
                         on ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -87,7 +87,7 @@ export default function ServicesPage() {
       </nav>
 
       {/* Planning collections: full-width alternating bands */}
-      <section className="bg-alabaster pt-24 md:pt-32">
+      <section className="bg-calce pt-24 md:pt-32">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
             <SectionHeading eyebrow={p.tiersIntro.eyebrow} title={p.tiersIntro.title} intro={p.tiersIntro.text} />
@@ -102,41 +102,41 @@ export default function ServicesPage() {
               <article
                 key={tier.slug}
                 id={tier.slug}
-                className={`scroll-mt-36 border-t border-hairline py-20 md:py-28 ${flip ? 'bg-sand' : 'bg-alabaster'}`}
+                className={`scroll-mt-36 border-t border-hairline py-20 md:py-28 ${flip ? 'bg-tortora' : 'bg-calce'}`}
               >
                 <div className="mx-auto grid max-w-7xl items-start gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
                   <div className={`mx-auto w-full max-w-md lg:sticky lg:top-40 lg:col-span-5 lg:max-w-none ${flip ? 'lg:order-2 lg:col-start-8' : ''}`}>
                     <ImageReveal from={flip ? 'right' : 'left'}>
-                      <EditorialPlaceholder ratio="4:5" label={tier.image} tone="stone" slot={serviceImages[tier.slug]} />
+                      <EditorialPlaceholder ratio="4:5" label={tier.image} tone="light" slot={serviceImages[tier.slug]} />
                     </ImageReveal>
                   </div>
 
                   <div className={`lg:col-span-6 ${flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'}`}>
                     <Reveal>
                       <p className="flex items-center gap-5">
-                        <span className="numeral text-6xl text-gold md:text-7xl">{tier.number}</span>
+                        <span className="numeral text-6xl text-vino md:text-7xl">{tier.number}</span>
                         <span aria-hidden className="h-px flex-1 bg-hairline" />
                       </p>
-                      <h2 className="display-md mt-8 text-charcoal">{tier.title}</h2>
-                      <p className="mt-6 text-taupe">{tier.overview}</p>
+                      <h2 className="display-md mt-8 text-inchiostro">{tier.title}</h2>
+                      <p className="mt-6 text-tortora-scuro">{tier.overview}</p>
                     </Reveal>
 
-                    <Reveal delay={100} className="mt-12 grid gap-10 border-t border-charcoal/15 pt-10 sm:grid-cols-2 sm:gap-8">
+                    <Reveal delay={100} className="mt-12 grid gap-10 border-t border-inchiostro/15 pt-10 sm:grid-cols-2 sm:gap-8">
                       <div>
-                        <p className="eyebrow text-terracotta-ink">{p.labels.idealFor}</p>
+                        <p className="eyebrow text-vino">{p.labels.idealFor}</p>
                         <ul className="mt-5 space-y-3">
                           {tier.idealFor.map((item) => (
-                            <li key={item} className="accent text-charcoal">
+                            <li key={item} className="accent text-inchiostro">
                               {item}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <p className="eyebrow text-terracotta-ink">{p.labels.deliverables}</p>
+                        <p className="eyebrow text-vino">{p.labels.deliverables}</p>
                         <ul className="mt-5 divide-y divide-hairline border-y border-hairline">
                           {tier.deliverables.map((item) => (
-                            <li key={item} className="py-2.5 text-[14px] leading-relaxed text-charcoal/85">
+                            <li key={item} className="py-2.5 text-[14px] leading-relaxed text-inchiostro/85">
                               {item}
                             </li>
                           ))}
@@ -145,20 +145,20 @@ export default function ServicesPage() {
                     </Reveal>
 
                     {/* Investment: a ruled line, not a box. */}
-                    <Reveal delay={160} className="mt-12 flex flex-col gap-6 border-y border-charcoal/15 py-7 sm:flex-row sm:items-center sm:justify-between">
+                    <Reveal delay={160} className="mt-12 flex flex-col gap-6 border-y border-inchiostro/15 py-7 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <p className="eyebrow text-taupe">{p.labels.investment}</p>
+                        <p className="eyebrow text-tortora-scuro">{p.labels.investment}</p>
                         {fee ? (
                           <>
-                            <p className="heading-md mt-2 text-charcoal">
+                            <p className="heading-md mt-2 text-inchiostro">
                               {p.labels.from} {fee}
                             </p>
-                            <p className="mt-1 text-[12px] text-taupe">{p.labels.feeNote}</p>
+                            <p className="mt-1 text-[12px] text-tortora-scuro">{p.labels.feeNote}</p>
                           </>
                         ) : (
                           <>
-                            <p className="heading-md mt-2 italic text-charcoal">{p.labels.proposal}</p>
-                            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-taupe">{p.labels.proposalNote}</p>
+                            <p className="heading-md mt-2 italic text-inchiostro">{p.labels.proposal}</p>
+                            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-tortora-scuro">{p.labels.proposalNote}</p>
                           </>
                         )}
                       </div>
@@ -175,12 +175,12 @@ export default function ServicesPage() {
       </section>
 
       {/* Destination support */}
-      <section className="section-y bg-olive text-alabaster">
+      <section className="section-y bg-bosco text-perla">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
             <SectionHeading eyebrow={p.support.eyebrow} title={p.support.title} intro={p.support.intro} tone="dark" />
           </Reveal>
-          <ul className="mt-16 grid border-t border-alabaster/15 md:mt-20 lg:grid-cols-3">
+          <ul className="mt-16 grid border-t border-perla/15 md:mt-20 lg:grid-cols-3">
             {p.support.items.map((item, i) => {
               const Icon = supportIcons[i % supportIcons.length]
               return (
@@ -188,14 +188,14 @@ export default function ServicesPage() {
                   as="li"
                   key={item.title}
                   delay={i * 120}
-                  className="flex flex-col border-b border-alabaster/15 py-12 lg:border-b-0 lg:border-l lg:px-10 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+                  className="flex flex-col border-b border-perla/15 py-12 lg:border-b-0 lg:border-l lg:px-10 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
                 >
-                  <Icon aria-hidden strokeWidth={1} className="size-6 text-gold" />
+                  <Icon aria-hidden strokeWidth={1} className="size-6 text-cipria" />
                   <h3 className="heading-md mt-8 lg:min-h-[2.3em]">{item.title}</h3>
-                  <p className="mt-4 text-alabaster/75 lg:mb-8">{item.text}</p>
-                  <ul className="mt-6 divide-y divide-alabaster/10 border-t border-alabaster/10 lg:mt-auto lg:pt-0">
+                  <p className="mt-4 text-perla/75 lg:mb-8">{item.text}</p>
+                  <ul className="mt-6 divide-y divide-perla/10 border-t border-perla/10 lg:mt-auto lg:pt-0">
                     {item.points.map((point) => (
-                      <li key={point} className="py-2.5 text-[14px] text-alabaster/85">
+                      <li key={point} className="py-2.5 text-[14px] text-perla/85">
                         {point}
                       </li>
                     ))}
@@ -208,11 +208,11 @@ export default function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section-y scroll-mt-36 bg-alabaster">
+      <section id="faq" className="section-y scroll-mt-36 bg-calce">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:sticky lg:top-44 lg:col-span-4 lg:self-start">
             <SectionHeading eyebrow={p.faq.eyebrow} title={p.faq.title} intro={p.faq.intro} align="left" />
-            <p className="accent mt-10 text-xl text-charcoal">{p.faq.moreText}</p>
+            <p className="accent mt-10 text-xl text-inchiostro">{p.faq.moreText}</p>
             <div className="mt-4">
               <TextLink to={routes.inquire}>{p.faq.moreCta}</TextLink>
             </div>

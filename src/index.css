@@ -1,29 +1,58 @@
 @import 'tailwindcss';
 
-@theme {
+/* ─────────────────────────────────────────────────────────────
+   Palette · Option 3 "Calce Perla & Tortora Rosato"
+   Single source of truth: change a hex here and the whole site follows.
+   ───────────────────────────────────────────────────────────── */
+:root {
   /* Surfaces */
-  --color-alabaster: #faf6f0;
-  --color-sand: #efe6d8;
-  --color-olive: #262922;
-  --color-espresso: #362a22;
-  --color-stone: #e5dacb;
-  --color-olive-umber: #33362e;
+  --palette-calce-perla: #f9f8f8; /* main page ground */
+  --palette-tortora-rosato: #e3dcda; /* alternating light bands */
+  --palette-verde-bosco-notte: #18261f; /* dark editorial bands, hero base, scrims */
+  --palette-chianti-scuro: #331f21; /* closing CTA band + footer */
 
   /* Ink */
-  --color-charcoal: #23211e;
-  --color-taupe: #635d55;
+  --palette-inchiostro-notte: #1c211e; /* primary text on light */
+  --palette-tortora-scuro: #5d5554; /* muted text on light (AA on both light grounds) */
+  --palette-perla: #f7f5f4; /* text on dark */
 
   /* Accents */
-  --color-terracotta: #b86b4b;
-  --color-terracotta-dark: #a1583a;
-  --color-gold: #c49a5b;
-  /* Ink shades of the two accents, for small text on the light surfaces (WCAG AA ≥ 4.5:1 on alabaster and sand).
-     The brand accents stay unchanged for rules, large display type and dark surfaces. */
-  --color-terracotta-ink: #9a5335;
-  --color-gold-ink: #7d5f30;
-  --color-hairline: #ddd2c2;
+  --palette-vino: #6e3438; /* accent on light */
+  --palette-vino-scuro: #57272a; /* hover / pressed of the vino accent */
+  --palette-champagne-cipria: #ceb5a7; /* accent on dark only, never readable text on light */
 
-  /* Type */
+  /* Derivatives */
+  --palette-velo: #ddd5d3; /* photo-frame ground behind light-band images while they load */
+  --palette-bosco-velo: #22342b; /* photo-frame ground on dark bands */
+  --palette-allerta: #b0182c; /* form validation only, kept apart from the vino accent */
+  --palette-hairline: rgb(93 85 84 / 0.24); /* tortora scuro at 24% */
+
+  /* Contextual accent: vino on light grounds, cipria inside dark ones (see the surface rule below). */
+  --accento: var(--palette-vino);
+}
+
+@theme {
+  /* Surfaces */
+  --color-calce: var(--palette-calce-perla);
+  --color-tortora: var(--palette-tortora-rosato);
+  --color-bosco: var(--palette-verde-bosco-notte);
+  --color-chianti: var(--palette-chianti-scuro);
+  --color-velo: var(--palette-velo);
+  --color-bosco-velo: var(--palette-bosco-velo);
+
+  /* Ink */
+  --color-inchiostro: var(--palette-inchiostro-notte);
+  --color-tortora-scuro: var(--palette-tortora-scuro);
+  --color-perla: var(--palette-perla);
+
+  /* Accents */
+  --color-vino: var(--palette-vino);
+  --color-vino-scuro: var(--palette-vino-scuro);
+  --color-cipria: var(--palette-champagne-cipria);
+  --color-allerta: var(--palette-allerta);
+  --color-hairline: var(--palette-hairline);
+
+/* Type */
   --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -31,6 +60,18 @@
   --animate-drift: drift 2.4s ease-in-out infinite;
   --animate-fade: fade 0.5s ease-out both;
   --animate-drawer: drawer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Resolved per element, so focus rings and small marks follow the ground they sit on. */
+@theme inline {
+  --color-accento: var(--accento);
+}
+
+/* Dark grounds switch the contextual accent to cipria. */
+.bg-bosco,
+.bg-chianti,
+.surface-dark {
+  --accento: var(--palette-champagne-cipria);
 }
 
 @keyframes fade {
@@ -76,7 +117,7 @@
   }
 
   body {
-    @apply bg-alabaster font-sans text-charcoal antialiased;
+    @apply bg-calce font-sans text-inchiostro antialiased;
     font-size: 15px;
     line-height: 1.75;
     text-rendering: optimizeLegibility;
@@ -95,7 +136,17 @@
   }
 
   ::selection {
-    background: rgb(196 154 91 / 0.35);
+    background: color-mix(in srgb, var(--palette-vino) 20%, transparent);
+  }
+  .bg-bosco ::selection,
+  .bg-chianti ::selection,
+  .surface-dark ::selection {
+    background: color-mix(in srgb, var(--palette-champagne-cipria) 35%, transparent);
+  }
+
+  /* Any focus ring the markup does not colour itself follows the ground: vino on light, cipria on dark. */
+  :focus-visible {
+    outline-color: var(--accento);
   }
 
   [id] {
@@ -228,7 +279,7 @@ html[data-overlay='open'] [data-mobile-bar] {
   display: none;
 }
 
-/* Cotton-paper grain: a fixed, very faint noise layer over the whole page. */
+/* Cotton-paper grain: a fixed, very faint, neutral-cool noise layer over the whole page (no warm cast). */
 body::after {
   content: '';
   position: fixed;
@@ -237,7 +288,7 @@ body::after {
   pointer-events: none;
   opacity: 0.035;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.115 0 0 0 0 0.12 0 0 0 0 0.125 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

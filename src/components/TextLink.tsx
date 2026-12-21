@@ -11,11 +11,11 @@ interface TextLinkProps {
 
 /** Quiet secondary action: small caps, hairline underline, sliding arrow. */
 export function TextLink({ to, children, tone = 'dark', className = '' }: TextLinkProps) {
-  const color = tone === 'light' ? 'text-alabaster' : 'text-charcoal'
+  const color = tone === 'light' ? 'text-perla' : 'text-inchiostro'
   return (
     <Link
       to={to}
-      className={`group label-caps inline-flex items-center gap-3 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold ${color} ${className}`}
+      className={`group label-caps inline-flex items-center gap-3 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${color} ${className}`}
     >
       <span className="link-underline">{children}</span>
       <ArrowRight aria-hidden strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:translate-x-1" />

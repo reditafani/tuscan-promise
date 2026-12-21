@@ -19,7 +19,7 @@ export function Layout() {
     <>
       <a
         href="#main"
-        className="sr-only z-[80] bg-terracotta px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-alabaster focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[80] bg-vino px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-perla focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {t.common.skipToContent}
       </a>

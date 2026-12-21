@@ -43,7 +43,7 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
 
   return (
     <div>
-      <div className="relative overflow-hidden bg-sand">
+      <div className="relative overflow-hidden bg-tortora">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={index}
@@ -58,20 +58,20 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
             onDragEnd={onDragEnd}
             className="cursor-grab active:cursor-grabbing"
           >
-            <EditorialPlaceholder ratio="3:2" label={frame.label} tone="stone" slot={frame.slot} fit={portrait ? 'contain' : 'cover'} />
+            <EditorialPlaceholder ratio="3:2" label={frame.label} tone="light" slot={frame.slot} fit={portrait ? 'contain' : 'cover'} />
           </motion.div>
         </AnimatePresence>
       </div>
       <div className="mt-4 flex items-center justify-between border-b border-hairline pb-4">
-        <p className="eyebrow tabular-nums text-taupe" aria-live="polite">
-          <span className="text-charcoal">{pad(index + 1)}</span> {t.ui.photoOf} {pad(count)}
+        <p className="eyebrow tabular-nums text-tortora-scuro" aria-live="polite">
+          <span className="text-inchiostro">{pad(index + 1)}</span> {t.ui.photoOf} {pad(count)}
         </p>
         <div className="flex gap-3">
           <button
             type="button"
             onClick={() => go(-1)}
             aria-label={t.ui.previous}
-            className="group flex size-10 cursor-pointer items-center justify-center border border-charcoal/30 transition-colors hover:border-charcoal"
+            className="group flex size-10 cursor-pointer items-center justify-center border border-inchiostro/30 transition-colors hover:border-inchiostro"
           >
             <ArrowLeft aria-hidden strokeWidth={1} className="size-4 transition-transform group-hover:-translate-x-0.5" />
           </button>
@@ -79,7 +79,7 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
             type="button"
             onClick={() => go(1)}
             aria-label={t.ui.next}
-            className="group flex size-10 cursor-pointer items-center justify-center border border-charcoal/30 transition-colors hover:border-charcoal"
+            className="group flex size-10 cursor-pointer items-center justify-center border border-inchiostro/30 transition-colors hover:border-inchiostro"
           >
             <ArrowRight aria-hidden strokeWidth={1} className="size-4 transition-transform group-hover:translate-x-0.5" />
           </button>
@@ -155,7 +155,7 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.5 }}
-        className="absolute inset-0 cursor-default bg-olive/75 backdrop-blur-[2px]"
+        className="absolute inset-0 cursor-default bg-bosco/75 backdrop-blur-[2px]"
       />
 
       <motion.div
@@ -164,18 +164,18 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ duration: 0.8, ease: EASE }}
-        className="absolute inset-y-0 right-0 w-full max-w-3xl overflow-y-auto bg-alabaster text-charcoal"
+        className="absolute inset-y-0 right-0 w-full max-w-3xl overflow-y-auto bg-calce text-inchiostro"
       >
         {/* Sticky top bar */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-hairline bg-alabaster/95 px-6 py-4 backdrop-blur-md md:px-12">
-          <p className="eyebrow text-taupe">{m.label}</p>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-hairline bg-calce/95 px-6 py-4 backdrop-blur-md md:px-12">
+          <p className="eyebrow text-tortora-scuro">{m.label}</p>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="group -mr-2 flex cursor-pointer items-center gap-3 p-2 focus-visible:outline-1 focus-visible:outline-gold"
+            className="group -mr-2 flex cursor-pointer items-center gap-3 p-2 focus-visible:outline-1 focus-visible:outline-accento"
           >
-            <span className="eyebrow text-charcoal">{m.close}</span>
+            <span className="eyebrow text-inchiostro">{m.close}</span>
             <span aria-hidden className="relative size-5 transition-transform duration-500 group-hover:rotate-90">
               <span className="absolute left-0 top-1/2 h-px w-5 rotate-45 bg-current" />
               <span className="absolute left-0 top-1/2 h-px w-5 -rotate-45 bg-current" />
@@ -192,17 +192,17 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             transition={{ duration: 0.6, ease: EASE }}
             className="px-6 pb-16 pt-10 md:px-12 md:pt-14"
           >
-            <p className="eyebrow text-terracotta-ink">
+            <p className="eyebrow text-vino">
               {t.portfolioPage.filters[wedding.category]} · {wedding.location}
             </p>
             <h2 id={titleId} className="display-lg mt-5">
               {wedding.couple}
             </h2>
-            <p className="accent mt-3 text-xl text-taupe">
+            <p className="accent mt-3 text-xl text-tortora-scuro">
               {m.from} {wedding.hometown}
             </p>
 
-            <dl className="mt-10 grid grid-cols-2 border-y border-charcoal/15 sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 border-y border-inchiostro/15 sm:grid-cols-4">
               {facts.map((fact, i) => (
                 <div
                   key={fact.label}
@@ -210,22 +210,22 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
                     i < 2 ? 'border-b border-hairline sm:border-b-0' : ''
                   }`}
                 >
-                  <dt className="eyebrow text-taupe">{fact.label}</dt>
+                  <dt className="eyebrow text-tortora-scuro">{fact.label}</dt>
                   <dd className="mt-2 font-serif text-lg leading-snug">{fact.value}</dd>
                 </div>
               ))}
             </dl>
 
             <section className="mt-12">
-              <p className="eyebrow mb-5 text-terracotta-ink">{m.gallery}</p>
+              <p className="eyebrow mb-5 text-vino">{m.gallery}</p>
               <GalleryStepper frames={frames} />
             </section>
 
             <section className="mt-14 grid gap-6 md:grid-cols-[10rem_1fr]">
-              <p className="eyebrow text-terracotta-ink">{m.story}</p>
-              <div className="space-y-5 text-taupe">
+              <p className="eyebrow text-vino">{m.story}</p>
+              <div className="space-y-5 text-tortora-scuro">
                 {wedding.story.map((para, i) => (
-                  <p key={i} className={i === 0 ? 'lead text-charcoal' : ''}>
+                  <p key={i} className={i === 0 ? 'lead text-inchiostro' : ''}>
                     {para}
                   </p>
                 ))}
@@ -233,20 +233,20 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             </section>
 
             <section className="mt-14 grid gap-6 md:grid-cols-[10rem_1fr]">
-              <p className="eyebrow text-terracotta-ink">{m.credits}</p>
-              <dl className="border-t border-charcoal/15">
+              <p className="eyebrow text-vino">{m.credits}</p>
+              <dl className="border-t border-inchiostro/15">
                 {credits.map((credit) => (
                   <div key={credit.label} className="flex items-baseline justify-between gap-6 border-b border-hairline py-4">
-                    <dt className="eyebrow text-taupe">{credit.label}</dt>
+                    <dt className="eyebrow text-tortora-scuro">{credit.label}</dt>
                     <dd className="text-right font-serif text-lg">{credit.value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
-            <div className="mt-14 bg-olive px-8 py-12 text-center text-alabaster md:px-12">
+            <div className="mt-14 bg-bosco px-8 py-12 text-center text-perla md:px-12">
               <p className="display-md font-light">
-                <RichText text={m.ctaTitle} emClassName="text-gold" />
+                <RichText text={m.ctaTitle} emClassName="text-cipria" />
               </p>
               <div className="mt-7">
                 <Button to={routes.inquire}>{m.cta}</Button>
@@ -257,14 +257,14 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             <button
               type="button"
               onClick={() => onNext(next.slug)}
-              className="group mt-12 flex w-full cursor-pointer items-end justify-between gap-6 border-t border-charcoal/15 pt-6 text-left"
+              className="group mt-12 flex w-full cursor-pointer items-end justify-between gap-6 border-t border-inchiostro/15 pt-6 text-left"
             >
               <span>
-                <span className="eyebrow block text-taupe">{t.ui.nextCelebration}</span>
-                <span className="display-md mt-2 block font-serif transition-colors group-hover:text-terracotta">
+                <span className="eyebrow block text-tortora-scuro">{t.ui.nextCelebration}</span>
+                <span className="display-md mt-2 block font-serif transition-colors group-hover:text-vino">
                   {next.couple}
                 </span>
-                <span className="accent mt-1 block text-taupe">
+                <span className="accent mt-1 block text-tortora-scuro">
                   {next.venue} · {next.location}
                 </span>
               </span>

@@ -13,8 +13,8 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: LanguageSwi
   const { lang, setLang, t } = useLanguage()
   const colors =
     tone === 'light'
-      ? { active: 'text-alabaster', idle: 'text-alabaster/50 hover:text-alabaster/85', divider: 'bg-alabaster/30' }
-      : { active: 'text-charcoal', idle: 'text-taupe/80 hover:text-charcoal', divider: 'bg-charcoal/25' }
+      ? { active: 'text-perla', idle: 'text-perla/75 hover:text-perla', divider: 'bg-perla/30' }
+      : { active: 'text-inchiostro', idle: 'text-tortora-scuro hover:text-inchiostro', divider: 'bg-inchiostro/25' }
 
   return (
     <div role="group" aria-label={t.nav.languageLabel} className={`flex items-center ${className}`}>
@@ -29,14 +29,14 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: LanguageSwi
               onClick={() => setLang(code)}
               aria-pressed={active}
               aria-label={t.nav.languages[code]}
-              className={`relative cursor-pointer py-1 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+              className={`relative cursor-pointer py-1 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${
                 active ? colors.active : colors.idle
               }`}
             >
               {code}
               <span
                 aria-hidden
-                className={`absolute inset-x-0 -bottom-0.5 h-px bg-gold transition-transform duration-300 ${
+                className={`absolute inset-x-0 -bottom-0.5 h-px bg-accento transition-transform duration-300 ${
                   active ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />

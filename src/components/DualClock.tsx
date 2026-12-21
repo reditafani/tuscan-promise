@@ -27,8 +27,8 @@ interface DualClockProps {
 export function DualClock({ tone = 'light', className = '' }: DualClockProps) {
   const { t, lang } = useLanguage()
   const now = useNow()
-  const muted = tone === 'light' ? 'text-alabaster/50' : 'text-taupe'
-  const rule = tone === 'light' ? 'bg-alabaster/15' : 'bg-hairline'
+  const muted = tone === 'light' ? 'text-perla/75' : 'text-tortora-scuro'
+  const rule = tone === 'light' ? 'bg-perla/15' : 'bg-hairline'
 
   return (
     <dl className={`flex items-stretch gap-4 min-[360px]:gap-6 ${className}`}>

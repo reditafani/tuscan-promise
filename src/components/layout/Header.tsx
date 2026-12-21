@@ -38,8 +38,8 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-500 ${
           transparent
-            ? 'bg-transparent text-alabaster'
-            : 'bg-alabaster/95 text-charcoal shadow-[inset_0_-1px_0_var(--color-hairline)] backdrop-blur-md'
+            ? 'bg-transparent text-perla [--accento:var(--palette-champagne-cipria)]'
+            : 'bg-calce/95 text-inchiostro shadow-[inset_0_-1px_0_var(--color-hairline)] backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-6 md:px-10 lg:h-[76px]">
@@ -70,7 +70,7 @@ export function Header() {
                           {t.nav.links[key]}
                           <span
                             aria-hidden
-                            className={`absolute inset-x-0 bottom-0.5 h-px origin-left bg-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            className={`absolute inset-x-0 bottom-0.5 h-px origin-left bg-accento transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                               isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
                             }`}
                           />
@@ -81,14 +81,14 @@ export function Header() {
                 ))}
               </ul>
             </nav>
-            <span aria-hidden className={`h-3.5 w-px ${transparent ? 'bg-alabaster/25' : 'bg-hairline'}`} />
+            <span aria-hidden className={`h-3.5 w-px ${transparent ? 'bg-perla/25' : 'bg-hairline'}`} />
             <LanguageSwitcher tone={transparent ? 'light' : 'dark'} />
             <Link
               to={routes.inquire}
-              className={`label-caps whitespace-nowrap rounded-none border px-5 py-2.5 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+              className={`label-caps whitespace-nowrap rounded-none border px-5 py-2.5 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${
                 transparent
-                  ? 'border-alabaster/50 text-alabaster hover:border-alabaster hover:bg-alabaster hover:text-charcoal'
-                  : 'border-terracotta bg-terracotta text-alabaster hover:border-terracotta-dark hover:bg-terracotta-dark'
+                  ? 'border-perla/50 text-perla hover:border-perla hover:bg-perla hover:text-inchiostro'
+                  : 'border-vino bg-vino text-perla hover:border-vino-scuro hover:bg-vino-scuro'
               }`}
             >
               {t.nav.cta}
@@ -117,7 +117,7 @@ export function Header() {
         <motion.span
           aria-hidden
           style={{ scaleX: progress }}
-          className={`absolute inset-x-0 bottom-0 h-px origin-left bg-gold/80 transition-opacity duration-500 ${transparent ? 'opacity-0' : 'opacity-100'}`}
+          className={`absolute inset-x-0 bottom-0 h-px origin-left bg-vino transition-opacity duration-500 ${transparent ? 'opacity-0' : 'opacity-100'}`}
         />
       </header>
 

@@ -42,9 +42,9 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.3 } }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-alabaster text-charcoal lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bosco text-perla lg:hidden"
         >
-          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-hairline px-6">
+          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-perla/15 px-6">
             <Link to={routes.home} onClick={onClose} aria-label={t.nav.homeLabel} className="flex items-center gap-3">
               <Monogram className="text-[1.6rem]" />
               <span className="font-serif text-[13px] font-medium tracking-[0.3em]">{t.nav.brand}</span>
@@ -69,16 +69,16 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                     to={routes[key]}
                     end={key === 'home'}
                     onClick={onClose}
-                    className="group flex items-baseline gap-5 border-b border-hairline/80 py-4"
+                    className="group flex items-baseline gap-5 border-b border-perla/10 py-4"
                   >
                     {({ isActive }) => (
                       <>
-                        <span className="index w-6 text-gold-ink">
+                        <span className="index w-6 text-cipria">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span
                           className={`font-serif text-[2.5rem] font-light leading-none transition-colors duration-300 ${
-                            isActive ? 'italic text-terracotta' : 'group-hover:text-terracotta'
+                            isActive ? 'italic text-cipria' : 'group-hover:text-cipria'
                           }`}
                         >
                           {t.nav.links[key]}
@@ -95,17 +95,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
-            className="border-t border-hairline bg-sand px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7"
+            className="border-t border-perla/15 bg-bosco-velo px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7"
           >
             <div className="flex items-center justify-between">
-              <p className="eyebrow text-taupe">{t.footer.languageLabel}</p>
-              <LanguageSwitcher tone="dark" />
+              <p className="eyebrow text-perla/75">{t.footer.languageLabel}</p>
+              <LanguageSwitcher tone="light" />
             </div>
-            <div className="mt-6 border-t border-hairline pt-6">
-              <p className="eyebrow text-terracotta-ink">{t.ui.liveTime}</p>
-              <DualClock tone="dark" className="mt-3" />
-              <p className="meta mt-4 text-taupe">{t.nav.menuNote.hours}</p>
-              <a href={contactLinks.email} className="link-underline meta mt-4 inline-block text-charcoal">
+            <div className="mt-6 border-t border-perla/15 pt-6">
+              <p className="eyebrow text-cipria">{t.ui.liveTime}</p>
+              <DualClock tone="light" className="mt-3" />
+              <p className="meta mt-4 text-perla/75">{t.nav.menuNote.hours}</p>
+              <a href={contactLinks.email} className="link-underline meta mt-4 inline-block text-perla">
                 {site.contact.email}
               </a>
             </div>
