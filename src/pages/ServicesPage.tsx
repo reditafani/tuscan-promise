@@ -7,7 +7,7 @@ import { EditorialPlaceholder } from '../components/EditorialPlaceholder'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { routes } from '../data/site'
+import { routes, site, type CollectionSlug } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -16,7 +16,7 @@ const supportIcons = [Compass, Languages, Luggage]
 export default function ServicesPage() {
   const { t } = useLanguage()
   const p = t.servicesPage
-  useDocumentTitle(p.meta.title)
+  useDocumentTitle(p.meta)
 
   return (
     <>
@@ -87,8 +87,19 @@ export default function ServicesPage() {
                     >
                       <div>
                         <p className="eyebrow text-taupe">{p.labels.investment}</p>
-                        <p className="mt-2 font-serif text-3xl text-charcoal">{tier.investment}</p>
-                        <p className="mt-1 text-[12px] text-taupe">{tier.investmentNote}</p>
+                        {site.startingFees[tier.slug as CollectionSlug] ? (
+                          <>
+                            <p className="mt-2 font-serif text-3xl text-charcoal">
+                              {p.labels.from} {site.startingFees[tier.slug as CollectionSlug]}
+                            </p>
+                            <p className="mt-1 text-[12px] text-taupe">{p.labels.feeNote}</p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="mt-2 font-serif text-3xl text-charcoal">{p.labels.proposal}</p>
+                            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-taupe">{p.labels.proposalNote}</p>
+                          </>
+                        )}
                       </div>
                       <Button to={`${routes.inquire}?service=${tier.slug}`} variant="ghost-dark" size="sm" arrow>
                         {p.labels.cta}

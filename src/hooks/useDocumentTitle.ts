@@ -1,10 +1,24 @@
 import { useEffect } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 
-/** Sets the tab title, e.g. "Services — Tuscan Promise". Omit for the home title. */
-export function useDocumentTitle(pageTitle?: string) {
+interface PageMeta {
+  title?: string
+  description?: string
+}
+
+/**
+ * Sets the tab title ("Services — Tuscan Promise") and meta description for
+ * the current page. Pass nothing for the Home defaults.
+ */
+export function useDocumentTitle(meta: PageMeta = {}) {
   const { t } = useLanguage()
+  const { title, description } = meta
+
   useEffect(() => {
-    document.title = pageTitle ? `${pageTitle} — ${t.meta.siteName}` : t.meta.title
-  }, [pageTitle, t])
+    document.title = title ? `${title} — ${t.meta.siteName}` : t.meta.title
+    const content = description ?? t.meta.description
+    document.querySelector('meta[name="description"]')?.setAttribute('content', content)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', content)
+  }, [title, description, t])
 }

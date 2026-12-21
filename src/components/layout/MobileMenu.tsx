@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { LanguageSwitcher } from '../LanguageSwitcher'
-import { routes, site, type RouteKey } from '../../data/site'
+import { contactLinks, routes, site, type RouteKey } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { useScrollLock } from '../../hooks/useScrollLock'
 
@@ -96,8 +96,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <p className="eyebrow text-terracotta">{t.nav.menuNote.label}</p>
           <p className="mt-2 font-serif text-xl leading-snug">{t.nav.menuNote.text}</p>
           <p className="mt-2 text-[13px] text-taupe">{t.nav.menuNote.hours}</p>
-          <a href={`mailto:${site.email}`} className="mt-4 inline-block text-[13px] text-charcoal underline decoration-gold underline-offset-4">
-            {site.email}
+          <a href={contactLinks.email} className="mt-4 inline-block text-[13px] text-charcoal underline decoration-gold underline-offset-4">
+            {site.contact.email}
           </a>
         </div>
       </div>

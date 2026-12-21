@@ -3,7 +3,7 @@ import { EditorialPlaceholder } from '../components/EditorialPlaceholder'
 import { Eyebrow } from '../components/Eyebrow'
 import { Reveal } from '../components/Reveal'
 import { RichText } from '../components/RichText'
-import { routes } from '../data/site'
+import { routes, site, withFounderName } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export function MeetThePlanner() {
@@ -26,7 +26,7 @@ export function MeetThePlanner() {
             <h2 className="mt-6 text-4xl leading-[1.08] text-charcoal md:text-5xl lg:text-[3.5rem]">
               <RichText text={p.title} emClassName="text-terracotta" />
             </h2>
-            <p className="eyebrow mt-4 text-taupe">{p.role}</p>
+            <p className="eyebrow mt-4 text-taupe">{withFounderName(p.role)}</p>
           </Reveal>
 
           <div className="mt-8 max-w-xl space-y-5 text-taupe">
@@ -50,7 +50,7 @@ export function MeetThePlanner() {
           </Reveal>
 
           <Reveal delay={260} className="mt-10 flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-serif text-4xl italic text-charcoal">{p.signature}</p>
+            {site.founderName && <p className="font-serif text-4xl italic text-charcoal">{site.founderName}</p>}
             <Button to={routes.about} variant="ghost-dark">
               {p.cta}
             </Button>

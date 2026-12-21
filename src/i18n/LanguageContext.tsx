@@ -22,9 +22,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
     window.localStorage.setItem(STORAGE_KEY, lang)
-  }, [lang, t])
+  }, [lang])
 
   const value = useMemo(() => ({ lang, setLang, t }), [lang, t])
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

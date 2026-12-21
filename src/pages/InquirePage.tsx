@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { AlertCircle, Check, ChevronDown, Clock, Globe, Mail, MapPin } from 'lucide-react'
+import { AlertCircle, AtSign, Check, ChevronDown, Clock, Globe, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Eyebrow } from '../components/Eyebrow'
 import { RichText } from '../components/RichText'
-import { routes, site } from '../data/site'
+import { contactLinks, routes, site } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/LanguageContext'
 import {
@@ -24,10 +24,12 @@ const EDGE_RIGHT = 'lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-16'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
+const linkClass = 'text-charcoal underline decoration-gold underline-offset-4 transition-colors hover:text-terracotta'
+
 export default function InquirePage() {
   const { t, lang } = useLanguage()
   const p = t.inquirePage
-  useDocumentTitle(p.meta.title)
+  useDocumentTitle(p.meta)
 
   const [searchParams] = useSearchParams()
   const [values, setValues] = useState<InquiryValues>(() => ({
@@ -130,13 +132,24 @@ export default function InquirePage() {
               <span className="font-serif text-xl text-charcoal">{p.intro.response}</span>
             </ContactRow>
             <ContactRow icon={<Mail strokeWidth={1.25} className="size-4" />} label={p.intro.emailLabel}>
-              <a
-                href={`mailto:${site.email}`}
-                className="text-charcoal underline decoration-gold underline-offset-4 transition-colors hover:text-terracotta"
-              >
-                {site.email}
+              <a href={contactLinks.email} className={linkClass}>
+                {site.contact.email}
               </a>
             </ContactRow>
+            {contactLinks.whatsapp && (
+              <ContactRow icon={<MessageCircle strokeWidth={1.25} className="size-4" />} label={p.intro.whatsappLabel}>
+                <a href={contactLinks.whatsapp} target="_blank" rel="noreferrer" className={linkClass}>
+                  {site.contact.whatsapp}
+                </a>
+              </ContactRow>
+            )}
+            {contactLinks.instagram && (
+              <ContactRow icon={<AtSign strokeWidth={1.25} className="size-4" />} label={p.intro.instagramLabel}>
+                <a href={contactLinks.instagram} target="_blank" rel="noreferrer" className={linkClass}>
+                  @{site.contact.instagram}
+                </a>
+              </ContactRow>
+            )}
             <ContactRow icon={<MapPin strokeWidth={1.25} className="size-4" />} label={p.intro.locationLabel}>
               <span className="text-charcoal">{p.intro.location}</span>
             </ContactRow>
@@ -268,6 +281,7 @@ function FieldShell({
   const { t } = useLanguage()
   const def = t.inquirePage.form.fields[field]
   const error = errors[field]
+  const hint = def.hint
   return (
     <div className={className}>
       <label htmlFor={`inq-${field}`} className="eyebrow block text-charcoal">
@@ -279,6 +293,11 @@ function FieldShell({
         )}
       </label>
       <div className="mt-2.5">{children}</div>
+      {hint && !error && (
+        <p id={`inq-${field}-hint`} className="mt-2 text-[12px] leading-relaxed text-taupe">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={`inq-${field}-error`} className="mt-2 flex items-center gap-1.5 text-[12px] text-terracotta-dark">
           <AlertCircle aria-hidden strokeWidth={1.25} className="size-3.5" />
@@ -310,7 +329,7 @@ function TextField({
     placeholder: 'placeholder' in def ? def.placeholder : undefined,
     required: isRequired(field),
     'aria-invalid': invalid,
-    'aria-describedby': invalid ? `inq-${field}-error` : undefined,
+    'aria-describedby': invalid ? `inq-${field}-error` : def.hint ? `inq-${field}-hint` : undefined,
     onBlur: () => onBlur(field),
     className: `${inputBase} ${inputState(invalid)}`,
   }
@@ -341,7 +360,7 @@ function SelectField({ field, values, errors, update, onBlur, className }: Field
           value={values[field]}
           required={isRequired(field)}
           aria-invalid={invalid}
-          aria-describedby={invalid ? `inq-${field}-error` : undefined}
+          aria-describedby={invalid ? `inq-${field}-error` : def.hint ? `inq-${field}-hint` : undefined}
           onChange={(e) => update(field, e.target.value)}
           onBlur={() => onBlur(field)}
           className={`${inputBase} ${inputState(invalid)} cursor-pointer appearance-none pr-11 ${values[field] ? '' : 'text-taupe/70'}`}
@@ -398,6 +417,7 @@ function Success({
         {s.title.split('{names}')[1]}
       </h2>
       <p className="mt-6 max-w-xl text-taupe">{s.text}</p>
+      <p className="mt-3 max-w-xl text-[13px] text-taupe/80">{s.note}</p>
 
       <div className="mt-12 grid gap-10 border-t border-hairline pt-10 md:grid-cols-2">
         <div>

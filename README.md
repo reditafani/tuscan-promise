@@ -26,11 +26,19 @@ Unknown routes show a bilingual 404. `public/_redirects` makes client-side route
 | Path | What |
 | --- | --- |
 | `src/data/translations.ts` | **All copy, EN + IT**, grouped by page. Wrap words in `*asterisks*` to italicise them in headings. Portfolio weddings live here too (`featured: true` shows one on Home). |
-| `src/data/site.ts` | Routes, nav order, studio email (placeholder). |
+| `src/data/site.ts` | Routes, nav order and studio settings: `founderName`, contact email / WhatsApp / Instagram, `showPressStrip` (press logos vs. editorial highlights), optional `startingFees` per collection. |
 | `src/lib/inquiry.ts` | Form fields, validation, and `submitInquiry()` — currently a stand-in; connect it to Netlify Forms, Formspree or a CRM. |
 | `src/index.css` | Palette, fonts and animation tokens (`@theme`). |
 | `src/components/` | Shared UI: `EditorialPlaceholder`, `Button`, `CtaBanner`, `PageHeader`, `Accordion`, `WeddingDrawer`… |
 | `src/components/layout/` | Header, mobile menu, footer, scroll-to-top. |
 | `src/pages/` | One file per route. `src/sections/` holds the Home sections. |
 
-The language choice is remembered in `localStorage` and sets `<html lang>` and each page title.
+The language choice is remembered in `localStorage` and sets `<html lang>`, each page title and meta description.
+
+## Before launch
+
+Every draft detail that must be replaced with real information is tagged `DRAFT_REPLACE_WITH_REAL`:
+
+```bash
+grep -rn DRAFT_REPLACE_WITH_REAL src
+```

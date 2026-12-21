@@ -61,7 +61,8 @@ export function guessTimezone(): string {
     if (/^America\/(Denver|Phoenix|Boise|Edmonton)/.test(zone)) return 'mt'
     if (/^America\/(Los_Angeles|Vancouver|Tijuana)/.test(zone)) return 'pt'
     if (/^(America\/(Anchorage|Juneau)|Pacific\/Honolulu)/.test(zone)) return 'akht'
-    if (zone.startsWith('Europe/')) return 'europe'
+    if (/^Europe\/(London|Dublin)/.test(zone)) return 'uk'
+    if (zone.startsWith('Europe/')) return 'cet'
   } catch {
     /* ignore */
   }

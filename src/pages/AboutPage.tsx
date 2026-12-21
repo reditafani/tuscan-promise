@@ -6,7 +6,7 @@ import { Eyebrow } from '../components/Eyebrow'
 import { Reveal } from '../components/Reveal'
 import { RichText } from '../components/RichText'
 import { SectionHeading } from '../components/SectionHeading'
-import { routes } from '../data/site'
+import { routes, site, withFounderName } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -15,7 +15,7 @@ const valueIcons = [Eye, Sprout, HeartHandshake]
 export default function AboutPage() {
   const { t } = useLanguage()
   const p = t.aboutPage
-  useDocumentTitle(p.meta.title)
+  useDocumentTitle(p.meta)
 
   return (
     <>
@@ -50,7 +50,7 @@ export default function AboutPage() {
                 <h1 className="mt-6 text-[2.75rem] leading-[1.04] text-charcoal sm:text-6xl lg:text-[4.25rem]">
                   <RichText text={p.hero.title} emClassName="text-terracotta" />
                 </h1>
-                <p className="eyebrow mt-5 text-taupe">{p.hero.role}</p>
+                <p className="eyebrow mt-5 text-taupe">{withFounderName(p.hero.role)}</p>
               </div>
 
               <div className="mt-9 max-w-xl space-y-5 text-taupe">
@@ -62,7 +62,7 @@ export default function AboutPage() {
               </div>
 
               <Reveal delay={150}>
-                <p className="mt-9 font-serif text-4xl italic text-charcoal">{p.hero.signature}</p>
+                {site.founderName && <p className="mt-9 font-serif text-4xl italic text-charcoal">{site.founderName}</p>}
                 <dl className="mt-10 grid max-w-xl grid-cols-3 border-y border-hairline">
                   {p.hero.facts.map((fact) => (
                     <div key={fact.label} className="border-l border-hairline py-6 pl-4 first:border-l-0 first:pl-0 sm:pl-6">

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { LanguageSwitcher } from '../LanguageSwitcher'
-import { routes, site, type RouteKey } from '../../data/site'
+import { contactLinks, routes, site, type RouteKey } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const FOOTER_LINKS: RouteKey[] = ['home', 'services', 'portfolio', 'about', 'inquire']
@@ -41,9 +41,19 @@ export function Footer() {
             <p className="eyebrow mt-7 text-gold">{f.regionsLabel}</p>
             <p className="mt-3 text-[14px] text-alabaster/70">{f.regions}</p>
             <p className="eyebrow mt-7 text-gold">{f.contactLabel}</p>
-            <a href={`mailto:${site.email}`} className="mt-3 inline-block text-[14px] text-alabaster/80 underline decoration-gold/60 underline-offset-4 hover:text-alabaster">
-              {site.email}
+            <a href={contactLinks.email} className="mt-3 inline-block text-[14px] text-alabaster/80 underline decoration-gold/60 underline-offset-4 hover:text-alabaster">
+              {site.contact.email}
             </a>
+            {contactLinks.instagram && (
+              <a
+                href={contactLinks.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block text-[14px] text-alabaster/70 transition-colors hover:text-alabaster"
+              >
+                Instagram · @{site.contact.instagram}
+              </a>
+            )}
           </div>
 
           <div className="lg:col-span-2 lg:justify-self-end">
