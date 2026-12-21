@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { routes, weddingHref } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
+import { weddingImages } from '../data/images'
 
 const stagger = ['', 'md:mt-24', 'md:mt-12']
 
@@ -32,7 +33,7 @@ export function WeddingsPreview() {
             <Reveal as="li" key={card.slug} delay={i * 140} className={stagger[i % stagger.length]}>
               <Link to={weddingHref(card.slug)} className="group block focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-gold">
                 <div className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
-                  <EditorialPlaceholder ratio="4:5" label={card.image} tone="stone" />
+                  <EditorialPlaceholder ratio="4:5" label={card.image} tone="stone" slot={weddingImages[card.slug]?.cover} />
                 </div>
                 <div className="mt-6 border-t border-hairline pt-5">
                   <p className="eyebrow flex items-center gap-2 text-terracotta">

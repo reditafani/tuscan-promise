@@ -13,7 +13,7 @@ export function Manifesto() {
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
         <Reveal className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div aria-hidden className="absolute -bottom-5 -right-5 hidden h-full w-full border border-gold/50 sm:block" />
-          <EditorialPlaceholder ratio="4:5" label={m.image} tone="stone" className="relative" />
+          <EditorialPlaceholder ratio="4:5" label={m.image} tone="stone" className="relative" slot="manifesto" />
         </Reveal>
 
         <div className="text-center lg:col-span-6 lg:col-start-7">

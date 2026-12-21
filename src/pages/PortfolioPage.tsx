@@ -8,6 +8,7 @@ import { WeddingDrawer } from '../components/WeddingDrawer'
 import type { PortfolioCategory } from '../data/translations'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/LanguageContext'
+import { weddingImages } from '../data/images'
 
 type Filter = 'all' | PortfolioCategory
 const FILTERS: Filter[] = ['all', 'villas', 'countryside', 'intimate']
@@ -109,7 +110,7 @@ export default function PortfolioPage() {
                   className="group block w-full cursor-pointer text-left focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-gold"
                 >
                   <div className="relative transition-transform duration-700 ease-out group-hover:-translate-y-1">
-                    <EditorialPlaceholder ratio="4:5" label={wedding.image} tone="stone" />
+                    <EditorialPlaceholder ratio="4:5" label={wedding.image} tone="stone" slot={weddingImages[wedding.slug]?.cover} />
                     <span className="absolute bottom-6 right-6 flex size-11 items-center justify-center bg-alabaster text-charcoal opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 sm:bottom-8 sm:right-8">
                       <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-5" />
                     </span>

@@ -10,6 +10,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { routes, site, type CollectionSlug } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../i18n/LanguageContext'
+import { serviceImages } from '../data/images'
 
 const supportIcons = [Compass, Languages, Luggage]
 
@@ -22,7 +23,7 @@ export default function ServicesPage() {
     <>
       <PageHeader eyebrow={p.header.eyebrow} title={p.header.title} intro={p.header.intro}>
         <Reveal className="mt-14 md:mt-20">
-          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="stone" />
+          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="stone" slot="services-hero" priority />
         </Reveal>
       </PageHeader>
 
@@ -47,7 +48,7 @@ export default function ServicesPage() {
                       flip ? 'lg:order-2 lg:col-start-8' : ''
                     }`}
                   >
-                    <EditorialPlaceholder ratio="4:5" label={tier.image} tone="stone" />
+                    <EditorialPlaceholder ratio="4:5" label={tier.image} tone="stone" slot={serviceImages[tier.slug]} />
                   </Reveal>
 
                   <div className={`lg:col-span-6 ${flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'}`}>
