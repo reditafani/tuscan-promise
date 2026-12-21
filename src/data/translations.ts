@@ -86,7 +86,7 @@ const en = {
     base: 'Florence, Tuscany · Italy',
     regionsLabel: 'Planning across',
     regions: "Florence · Chianti · Val d’Orcia · Siena · Lucca",
-    contactLabel: 'Write to us',
+    contactLabel: 'Get in touch',
     languageLabel: 'Language',
     copyright: 'Tuscan Promise. All rights reserved.',
     backToTop: 'Back to top',
@@ -186,7 +186,7 @@ const en = {
         'Today I plan a limited number of weddings each year for couples who live far away. I know which villas handle rain well, which drivers know the white gravel roads after dark, and how to ask an Italian vendor for something without losing their goodwill.',
       ],
       facts: [
-        { value: 'Florence', label: 'Home base, all year' },
+        { value: 'Florence', label: 'My home base, year-round' },
         { value: 'EN · IT', label: 'On every call and contract' },
         { value: 'ET · PT', label: 'Calls on your time zone' },
       ],
@@ -196,7 +196,7 @@ const en = {
 
     closing: {
       eyebrow: 'Now Booking 2027 & 2028',
-      title: 'Tell us about your *weekend*',
+      title: 'Tell me about your *weekend*',
       text: 'Share your season, a rough guest count and what matters most to you. You’ll get a personal reply within 24–48 hours, with availability and honest next steps.',
       cta: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
@@ -635,7 +635,7 @@ const en = {
       ],
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
-        { value: 'Florence', label: 'Home base, all year' },
+        { value: 'Florence', label: 'My home base, year-round' },
         { value: 'EN · IT', label: 'On every call and contract' },
         { value: 'Limited', label: 'Weddings each season' },
       ],
@@ -672,9 +672,9 @@ const en = {
       ],
     },
     values: {
-      eyebrow: 'Studio Values',
-      title: 'What we *promise*, always',
-      intro: 'Three principles behind every decision we make on your behalf.',
+      eyebrow: 'My Values',
+      title: 'What I *promise*, always',
+      intro: 'Three principles behind every decision I make for you.',
       image: 'Landscape — morning light over the Chianti hills, rows of vines',
       items: [
         {
@@ -724,12 +724,13 @@ const en = {
         'Florence is usually 6 hours ahead of New York and 9 ahead of Los Angeles, so we schedule calls for your morning on either coast.',
       florenceTime: 'Now in Florence',
       quote: 'A good plan starts with a conversation, not a contract.',
+      quoteAuthor: '— Hannah Mercer',
     },
     form: {
-      title: 'Tell us about your *celebration*',
+      title: 'Tell me about your *celebration*',
       requiredNote: 'Fields marked * are required. It takes about three minutes.',
       fields: {
-        coupleNames: { label: 'Your names', placeholder: 'e.g. Olivia & James', hint: '' },
+        coupleNames: { label: 'Your names', placeholder: 'e.g. Maya & Daniel', hint: '' },
         email: { label: 'Email', placeholder: 'you@example.com', hint: '' },
         phone: { label: 'Phone or WhatsApp', placeholder: '+1 (555) 000-0000', hint: 'Optional — include your country code.' },
         date: {
@@ -790,7 +791,7 @@ const en = {
         timezone: {
           label: 'Your time zone',
           placeholder: 'Choose a time zone',
-          hint: 'So we can suggest call times that suit you.',
+          hint: 'So I can suggest call times that work for you.',
           options: [
             { value: 'et', label: 'US Eastern (ET)' },
             { value: 'ct', label: 'US Central (CT)' },
@@ -803,7 +804,7 @@ const en = {
           ],
         },
         vision: {
-          label: 'Tell us more',
+          label: 'Tell me more',
           placeholder:
             'How you met, the feeling you want for the weekend, anything you already know you love — or anything that worries you.',
           hint: '',
@@ -811,7 +812,7 @@ const en = {
       },
       submit: 'Send Inquiry',
       submitting: 'Sending…',
-      privacy: 'We use your details only to reply to you. No newsletters, no sharing.',
+      privacy: 'I only use your details to reply to you. No newsletters, no sharing.',
       errors: {
         required: 'Please fill in this field.',
         email: 'Please check your email address — it looks incomplete.',
@@ -872,7 +873,7 @@ const it: Translation = {
       home: 'Home',
       services: 'Servizi',
       portfolio: 'Portfolio',
-      about: 'Chi siamo',
+      about: 'Chi sono',
       inquire: 'Contatti',
     },
     cta: 'Contatti',
@@ -917,7 +918,7 @@ const it: Translation = {
     base: 'Firenze, Toscana · Italia',
     regionsLabel: 'Organizziamo a',
     regions: "Firenze · Chianti · Val d’Orcia · Siena · Lucca",
-    contactLabel: 'Scriveteci',
+    contactLabel: 'Scrivimi',
     languageLabel: 'Lingua',
     copyright: 'Tuscan Promise. Tutti i diritti riservati.',
     backToTop: 'Torna su',
@@ -1015,7 +1016,7 @@ const it: Translation = {
         'Oggi organizzo pochi matrimoni l’anno per coppie che vivono lontano. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
       ],
       facts: [
-        { value: 'Firenze', label: 'La nostra base, tutto l’anno' },
+        { value: 'Firenze', label: 'La mia base, tutto l’anno' },
         { value: 'EN · IT', label: 'In ogni call e contratto' },
         { value: 'ET · PT', label: 'Call sul vostro fuso orario' },
       ],
@@ -1025,7 +1026,7 @@ const it: Translation = {
 
     closing: {
       eyebrow: 'Date aperte per il 2027 e il 2028',
-      title: 'Raccontateci il vostro *weekend*',
+      title: 'Raccontatemi il vostro *weekend*',
       text: 'Indicateci la stagione, un numero di ospiti approssimativo e ciò che conta di più per voi. Riceverete una risposta personale entro 24–48 ore, con disponibilità e prossimi passi concreti.',
       cta: 'Verifica la disponibilità',
       note: 'Prima call conoscitiva di 30 minuti, gratuita',
@@ -1464,7 +1465,7 @@ const it: Translation = {
       ],
       image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
-        { value: 'Firenze', label: 'La nostra base, tutto l’anno' },
+        { value: 'Firenze', label: 'La mia base, tutto l’anno' },
         { value: 'EN · IT', label: 'In ogni call e contratto' },
         { value: 'Pochi', label: 'Matrimoni per stagione' },
       ],
@@ -1501,9 +1502,9 @@ const it: Translation = {
       ],
     },
     values: {
-      eyebrow: 'I nostri valori',
-      title: 'Ciò che *promettiamo*, sempre',
-      intro: 'Tre principi dietro ogni decisione che prendiamo per voi.',
+      eyebrow: 'I miei valori',
+      title: 'Ciò che vi *prometto*, sempre',
+      intro: 'Tre principi dietro ogni decisione che prendo per voi.',
       image: 'Paesaggio — luce del mattino sulle colline del Chianti, filari di vigne',
       items: [
         {
@@ -1553,12 +1554,13 @@ const it: Translation = {
         'Firenze è di solito 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles: fissiamo le call nella vostra mattina, su entrambe le coste.',
       florenceTime: 'Ora a Firenze',
       quote: 'Un buon progetto inizia con una conversazione, non con un contratto.',
+      quoteAuthor: '— Hannah Mercer',
     },
     form: {
-      title: 'Raccontateci la vostra *celebrazione*',
+      title: 'Raccontatemi la vostra *celebrazione*',
       requiredNote: 'I campi con * sono obbligatori. Bastano circa tre minuti.',
       fields: {
-        coupleNames: { label: 'I vostri nomi', placeholder: 'es. Olivia & James', hint: '' },
+        coupleNames: { label: 'I vostri nomi', placeholder: 'es. Maya & Daniel', hint: '' },
         email: { label: 'Email', placeholder: 'nome@esempio.com', hint: '' },
         phone: { label: 'Telefono o WhatsApp', placeholder: '+1 (555) 000-0000', hint: 'Facoltativo — con il prefisso internazionale.' },
         date: {
@@ -1619,7 +1621,7 @@ const it: Translation = {
         timezone: {
           label: 'Il vostro fuso orario',
           placeholder: 'Scegliete un fuso orario',
-          hint: 'Così vi proponiamo orari di call comodi per voi.',
+          hint: 'Così vi propongo orari di call comodi per voi.',
           options: [
             { value: 'et', label: 'USA – Est (ET)' },
             { value: 'ct', label: 'USA – Centrale (CT)' },
@@ -1632,7 +1634,7 @@ const it: Translation = {
           ],
         },
         vision: {
-          label: 'Raccontateci di più',
+          label: 'Raccontatemi di più',
           placeholder:
             'Come vi siete conosciuti, l’atmosfera che desiderate per il weekend, ciò che sapete già di amare — o ciò che vi preoccupa.',
           hint: '',
@@ -1640,7 +1642,7 @@ const it: Translation = {
       },
       submit: 'Invia la richiesta',
       submitting: 'Invio in corso…',
-      privacy: 'Usiamo i vostri dati solo per rispondervi. Nessuna newsletter, nessuna condivisione.',
+      privacy: 'Uso i vostri dati solo per rispondervi. Nessuna newsletter, nessuna condivisione.',
       errors: {
         required: 'Compilate questo campo.',
         email: 'Controllate l’indirizzo email: sembra incompleto.',

@@ -163,10 +163,13 @@ export default function InquirePage() {
             </ContactRow>
           </dl>
 
-          <blockquote className="lead mt-14 hidden max-w-sm font-light italic text-charcoal lg:block">
-            <span aria-hidden className="mb-5 block h-px w-12 bg-gold" />
-            “{p.intro.quote}”
-          </blockquote>
+          <figure className="mt-14 hidden max-w-sm lg:block">
+            <blockquote className="lead font-light italic text-charcoal">
+              <span aria-hidden className="mb-5 block h-px w-12 bg-gold" />
+              “{p.intro.quote}”
+            </blockquote>
+            <figcaption className="eyebrow mt-5 text-taupe">{p.intro.quoteAuthor}</figcaption>
+          </figure>
         </div>
       </aside>
 
