@@ -71,7 +71,7 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
             type="button"
             onClick={() => go(-1)}
             aria-label={t.ui.previous}
-            className="group flex size-10 cursor-pointer items-center justify-center border border-hairline transition-colors hover:border-charcoal"
+            className="group flex size-10 cursor-pointer items-center justify-center border border-charcoal/30 transition-colors hover:border-charcoal"
           >
             <ArrowLeft aria-hidden strokeWidth={1} className="size-4 transition-transform group-hover:-translate-x-0.5" />
           </button>
@@ -79,7 +79,7 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
             type="button"
             onClick={() => go(1)}
             aria-label={t.ui.next}
-            className="group flex size-10 cursor-pointer items-center justify-center border border-hairline transition-colors hover:border-charcoal"
+            className="group flex size-10 cursor-pointer items-center justify-center border border-charcoal/30 transition-colors hover:border-charcoal"
           >
             <ArrowRight aria-hidden strokeWidth={1} className="size-4 transition-transform group-hover:translate-x-0.5" />
           </button>
@@ -192,13 +192,13 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             transition={{ duration: 0.6, ease: EASE }}
             className="px-6 pb-16 pt-10 md:px-12 md:pt-14"
           >
-            <p className="eyebrow text-terracotta">
+            <p className="eyebrow text-terracotta-ink">
               {t.portfolioPage.filters[wedding.category]} · {wedding.location}
             </p>
-            <h2 id={titleId} className="display-lg mt-5 font-light">
+            <h2 id={titleId} className="display-lg mt-5">
               {wedding.couple}
             </h2>
-            <p className="mt-3 font-serif text-xl italic text-taupe">
+            <p className="accent mt-3 text-xl text-taupe">
               {m.from} {wedding.hometown}
             </p>
 
@@ -217,15 +217,15 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             </dl>
 
             <section className="mt-12">
-              <p className="eyebrow mb-5 text-terracotta">{m.gallery}</p>
+              <p className="eyebrow mb-5 text-terracotta-ink">{m.gallery}</p>
               <GalleryStepper frames={frames} />
             </section>
 
             <section className="mt-14 grid gap-6 md:grid-cols-[10rem_1fr]">
-              <p className="eyebrow text-terracotta">{m.story}</p>
+              <p className="eyebrow text-terracotta-ink">{m.story}</p>
               <div className="space-y-5 text-taupe">
                 {wedding.story.map((para, i) => (
-                  <p key={i} className={i === 0 ? 'font-serif text-2xl leading-snug text-charcoal' : ''}>
+                  <p key={i} className={i === 0 ? 'lead text-charcoal' : ''}>
                     {para}
                   </p>
                 ))}
@@ -233,7 +233,7 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             </section>
 
             <section className="mt-14 grid gap-6 md:grid-cols-[10rem_1fr]">
-              <p className="eyebrow text-terracotta">{m.credits}</p>
+              <p className="eyebrow text-terracotta-ink">{m.credits}</p>
               <dl className="border-t border-charcoal/15">
                 {credits.map((credit) => (
                   <div key={credit.label} className="flex items-baseline justify-between gap-6 border-b border-hairline py-4">
@@ -245,7 +245,7 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             </section>
 
             <div className="mt-14 bg-olive px-8 py-12 text-center text-alabaster md:px-12">
-              <p className="font-serif text-3xl font-light leading-tight md:text-4xl">
+              <p className="display-md font-light">
                 <RichText text={m.ctaTitle} emClassName="text-gold" />
               </p>
               <div className="mt-7">
@@ -261,10 +261,10 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             >
               <span>
                 <span className="eyebrow block text-taupe">{t.ui.nextCelebration}</span>
-                <span className="mt-2 block font-serif text-3xl leading-tight transition-colors group-hover:text-terracotta md:text-4xl">
+                <span className="display-md mt-2 block font-serif transition-colors group-hover:text-terracotta">
                   {next.couple}
                 </span>
-                <span className="mt-1 block font-serif text-lg italic text-taupe">
+                <span className="accent mt-1 block text-taupe">
                   {next.venue} · {next.location}
                 </span>
               </span>

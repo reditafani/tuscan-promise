@@ -24,11 +24,11 @@ export function WeddingsPreview() {
   const current = all[active]
 
   return (
-    <section className="border-y border-hairline bg-sand py-24 md:py-32 lg:py-36">
+    <section className="section-y border-y border-hairline bg-sand">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow className="text-terracotta" rule>
+            <Eyebrow className="text-terracotta-ink" rule>
               {w.eyebrow}
             </Eyebrow>
             <h2 className="display-lg mt-7 text-charcoal">
@@ -54,19 +54,22 @@ export function WeddingsPreview() {
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                       aria-current={on ? 'true' : undefined}
-                      className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-6 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                      className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-4 py-5 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold"
                     >
-                      <span className={`text-[10.5px] font-medium tracking-[0.2em] transition-colors duration-500 ${on ? 'text-terracotta' : 'text-gold'}`}>
+                      <span className={`index transition-colors duration-500 ${on ? 'text-terracotta-ink' : 'text-gold-ink'}`}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
-                        className={`font-serif text-[1.9rem] leading-none transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          on ? 'translate-x-2 italic text-charcoal' : 'text-charcoal/55 group-hover:text-charcoal'
+                        className={`heading-md truncate leading-tight transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          on ? 'translate-x-2 italic text-charcoal' : 'text-charcoal/60 group-hover:text-charcoal'
                         }`}
                       >
                         {wedding.venue}
                       </span>
-                      <span className={`eyebrow text-right transition-colors duration-500 ${on ? 'text-charcoal' : 'text-taupe/70'}`}>
+                      <span aria-hidden className={`size-4 self-center transition-[opacity,transform] duration-500 ${on ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'}`}>
+                        <ArrowRight strokeWidth={1.25} className="size-4 text-terracotta-ink" />
+                      </span>
+                      <span className={`eyebrow col-start-2 -mt-2 truncate transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${on ? 'translate-x-2 text-charcoal' : 'text-taupe'}`}>
                         {wedding.location} · {wedding.season}
                       </span>
                     </Link>
@@ -99,14 +102,14 @@ export function WeddingsPreview() {
               </ImageReveal>
               <div className="mt-5 flex items-start justify-between gap-6 border-t border-hairline pt-4">
                 <div aria-live="polite">
-                  <p className="font-serif text-xl italic text-charcoal">{current.couple}</p>
-                  <p className="mt-1 text-[13px] text-taupe">
+                  <p className="accent text-xl text-charcoal">{current.couple}</p>
+                  <p className="meta mt-1 text-taupe">
                     {current.style} · {current.guests} {t.portfolioPage.modal.guests.toLowerCase()}
                   </p>
                 </div>
                 <Link
                   to={weddingHref(current.slug)}
-                  className="group inline-flex shrink-0 items-center gap-2 pt-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-terracotta"
+                  className="label-caps group inline-flex shrink-0 items-center gap-2 pt-1 text-terracotta-ink"
                 >
                   <span className="link-underline">{t.ui.viewCelebration}</span>
                   <ArrowRight aria-hidden strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
@@ -126,11 +129,11 @@ export function WeddingsPreview() {
                 </ImageReveal>
                 <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-4">
                   <div>
-                    <p className="eyebrow text-terracotta">
+                    <p className="eyebrow text-terracotta-ink">
                       {String(i + 1).padStart(2, '0')} · {wedding.location}
                     </p>
-                    <h3 className="mt-2 text-[1.7rem] leading-tight text-charcoal">{wedding.venue}</h3>
-                    <p className="font-serif text-lg italic text-taupe">{wedding.couple}</p>
+                    <h3 className="heading-md mt-2 text-charcoal">{wedding.venue}</h3>
+                    <p className="accent mt-1 text-taupe">{wedding.couple}</p>
                   </div>
                   <ArrowRight aria-hidden strokeWidth={1.25} className="size-5 shrink-0 text-charcoal transition-transform group-hover:translate-x-1" />
                 </div>

@@ -29,6 +29,7 @@ export function MobileActionBar() {
     <AnimatePresence>
       {show && (
         <motion.div
+          data-mobile-bar
           initial={{ y: '110%' }}
           animate={{ y: 0 }}
           exit={{ y: '110%' }}
@@ -42,7 +43,7 @@ export function MobileActionBar() {
             </span>
             <Link
               to={routes.inquire}
-              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-terracotta px-4 min-[440px]:flex-none py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-alabaster transition-colors hover:bg-terracotta-dark focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-terracotta label-caps px-4 py-3 text-alabaster min-[440px]:flex-none transition-colors hover:bg-terracotta-dark focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               {t.ui.stickyCta}
               <ArrowRight aria-hidden strokeWidth={1.25} className="size-3.5" />

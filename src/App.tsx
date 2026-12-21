@@ -1,12 +1,15 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
 import { routes } from './data/site'
-import AboutPage from './pages/AboutPage'
 import HomePage from './pages/HomePage'
-import InquirePage from './pages/InquirePage'
-import NotFoundPage from './pages/NotFoundPage'
-import PortfolioPage from './pages/PortfolioPage'
-import ServicesPage from './pages/ServicesPage'
+
+// Home ships in the first bundle; inner pages load on demand.
+const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const InquirePage = lazy(() => import('./pages/InquirePage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
   return (

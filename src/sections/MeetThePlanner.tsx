@@ -12,14 +12,14 @@ export function MeetThePlanner() {
   const p = t.home.planner
 
   return (
-    <section className="border-t border-hairline bg-sand py-24 md:py-32 lg:py-40">
+    <section className="border-t border-hairline bg-sand section-y">
       <div className="mx-auto grid max-w-7xl items-center gap-20 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
         <figure className="relative mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-2 lg:max-w-none">
           <div aria-hidden className="absolute -right-6 -top-6 hidden h-full w-full border border-gold/50 sm:block" />
           <ImageReveal className="relative">
             <EditorialPlaceholder ratio="4:5" label={p.image} tone="stone" slot="about-founder" />
           </ImageReveal>
-          <figcaption className="mt-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
+          <figcaption className="eyebrow mt-4 flex items-center gap-3 text-taupe">
             <span aria-hidden className="h-px w-8 bg-gold" />
             {t.ui.plannerCaption}
           </figcaption>
@@ -27,7 +27,7 @@ export function MeetThePlanner() {
 
         <div className="lg:col-span-5 lg:col-start-7">
           <Reveal>
-            <Eyebrow className="text-terracotta" rule>
+            <Eyebrow className="text-terracotta-ink" rule>
               {p.eyebrow}
             </Eyebrow>
             <h2 className="display-lg mt-7 text-charcoal">
@@ -49,7 +49,7 @@ export function MeetThePlanner() {
               {p.facts.map((fact) => (
                 <div key={fact.label} className="border-l border-hairline py-6 pl-4 first:border-l-0 first:pl-0 sm:pl-6">
                   <dt className="sr-only">{fact.label}</dt>
-                  <dd className="font-serif text-2xl leading-none text-charcoal md:text-3xl">{fact.value}</dd>
+                  <dd className="stat text-charcoal">{fact.value}</dd>
                   <dd className="mt-2 text-[12px] leading-snug text-taupe">{fact.label}</dd>
                 </div>
               ))}
@@ -57,7 +57,7 @@ export function MeetThePlanner() {
           </Reveal>
 
           <Reveal delay={260} className="mt-10 flex flex-wrap items-center justify-between gap-8">
-            {site.founderName && <p className="font-serif text-4xl italic text-charcoal">{site.founderName}</p>}
+            {site.founderName && <p className="accent text-4xl text-charcoal">{site.founderName}</p>}
             <TextLink to={routes.about}>{p.cta}</TextLink>
           </Reveal>
         </div>

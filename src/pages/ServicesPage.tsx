@@ -66,11 +66,11 @@ export default function ServicesPage() {
                   <a
                     href={`#${jump.id}`}
                     aria-current={on ? 'true' : undefined}
-                    className={`group relative flex items-baseline gap-2.5 py-4 text-[10.5px] font-semibold uppercase tracking-[0.2em] transition-colors ${
+                    className={`label-caps group relative flex items-baseline gap-2.5 py-4 transition-colors ${
                       on ? 'text-charcoal' : 'text-taupe hover:text-charcoal'
                     }`}
                   >
-                    <span className="text-gold">{jump.number}</span>
+                    <span className="tabular-nums text-gold-ink">{jump.number}</span>
                     {jump.label && <span className="hidden whitespace-nowrap sm:inline">{jump.label}</span>}
                     <span
                       aria-hidden
@@ -114,7 +114,7 @@ export default function ServicesPage() {
                   <div className={`lg:col-span-6 ${flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'}`}>
                     <Reveal>
                       <p className="flex items-center gap-5">
-                        <span className="font-serif text-6xl font-light leading-none text-gold md:text-7xl">{tier.number}</span>
+                        <span className="numeral text-6xl text-gold md:text-7xl">{tier.number}</span>
                         <span aria-hidden className="h-px flex-1 bg-hairline" />
                       </p>
                       <h2 className="display-md mt-8 text-charcoal">{tier.title}</h2>
@@ -123,17 +123,17 @@ export default function ServicesPage() {
 
                     <Reveal delay={100} className="mt-12 grid gap-10 border-t border-charcoal/15 pt-10 sm:grid-cols-2 sm:gap-8">
                       <div>
-                        <p className="eyebrow text-terracotta">{p.labels.idealFor}</p>
+                        <p className="eyebrow text-terracotta-ink">{p.labels.idealFor}</p>
                         <ul className="mt-5 space-y-3">
                           {tier.idealFor.map((item) => (
-                            <li key={item} className="font-serif text-lg italic leading-snug text-charcoal">
+                            <li key={item} className="accent text-charcoal">
                               {item}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <p className="eyebrow text-terracotta">{p.labels.deliverables}</p>
+                        <p className="eyebrow text-terracotta-ink">{p.labels.deliverables}</p>
                         <ul className="mt-5 divide-y divide-hairline border-y border-hairline">
                           {tier.deliverables.map((item) => (
                             <li key={item} className="py-2.5 text-[14px] leading-relaxed text-charcoal/85">
@@ -150,14 +150,14 @@ export default function ServicesPage() {
                         <p className="eyebrow text-taupe">{p.labels.investment}</p>
                         {fee ? (
                           <>
-                            <p className="mt-2 font-serif text-3xl text-charcoal">
+                            <p className="heading-md mt-2 text-charcoal">
                               {p.labels.from} {fee}
                             </p>
                             <p className="mt-1 text-[12px] text-taupe">{p.labels.feeNote}</p>
                           </>
                         ) : (
                           <>
-                            <p className="mt-2 font-serif text-3xl italic text-charcoal">{p.labels.proposal}</p>
+                            <p className="heading-md mt-2 italic text-charcoal">{p.labels.proposal}</p>
                             <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-taupe">{p.labels.proposalNote}</p>
                           </>
                         )}
@@ -175,7 +175,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Destination support */}
-      <section className="bg-olive py-24 text-alabaster md:py-32">
+      <section className="section-y bg-olive text-alabaster">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
             <SectionHeading eyebrow={p.support.eyebrow} title={p.support.title} intro={p.support.intro} tone="dark" />
@@ -188,12 +188,12 @@ export default function ServicesPage() {
                   as="li"
                   key={item.title}
                   delay={i * 120}
-                  className="border-b border-alabaster/15 py-12 lg:border-b-0 lg:border-l lg:px-10 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+                  className="flex flex-col border-b border-alabaster/15 py-12 lg:border-b-0 lg:border-l lg:px-10 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
                 >
                   <Icon aria-hidden strokeWidth={1} className="size-6 text-gold" />
-                  <h3 className="mt-8 text-[1.9rem] leading-tight">{item.title}</h3>
-                  <p className="mt-4 text-alabaster/70">{item.text}</p>
-                  <ul className="mt-6 divide-y divide-alabaster/10 border-t border-alabaster/10">
+                  <h3 className="heading-md mt-8 lg:min-h-[2.3em]">{item.title}</h3>
+                  <p className="mt-4 text-alabaster/75 lg:mb-8">{item.text}</p>
+                  <ul className="mt-6 divide-y divide-alabaster/10 border-t border-alabaster/10 lg:mt-auto lg:pt-0">
                     {item.points.map((point) => (
                       <li key={point} className="py-2.5 text-[14px] text-alabaster/85">
                         {point}
@@ -208,11 +208,11 @@ export default function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-36 bg-alabaster py-24 md:py-32 lg:py-36">
+      <section id="faq" className="section-y scroll-mt-36 bg-alabaster">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:sticky lg:top-44 lg:col-span-4 lg:self-start">
             <SectionHeading eyebrow={p.faq.eyebrow} title={p.faq.title} intro={p.faq.intro} align="left" />
-            <p className="mt-10 font-serif text-xl italic text-charcoal">{p.faq.moreText}</p>
+            <p className="accent mt-10 text-xl text-charcoal">{p.faq.moreText}</p>
             <div className="mt-4">
               <TextLink to={routes.inquire}>{p.faq.moreCta}</TextLink>
             </div>

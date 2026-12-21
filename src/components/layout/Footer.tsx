@@ -30,7 +30,7 @@ export function Footer() {
               {FOOTER_LINKS.map((key, i) => (
                 <li key={key}>
                   <Link to={routes[key]} className="group inline-flex items-baseline gap-3 text-[14px] text-alabaster/70 transition-colors hover:text-alabaster">
-                    <span className="text-[10px] tracking-[0.2em] text-alabaster/30 transition-colors group-hover:text-gold">
+                    <span className="index text-alabaster/50 transition-colors group-hover:text-gold">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     {t.nav.links[key]}
@@ -43,7 +43,7 @@ export function Footer() {
           <div className="xl:col-span-3">
             <p className="eyebrow text-gold">{f.baseLabel}</p>
             <p className="mt-4 font-serif text-xl">{f.base}</p>
-            <p className="mt-2 text-[13px] text-alabaster/55">{f.regions}</p>
+            <p className="meta mt-2 text-alabaster/60">{f.regions}</p>
             <p className="eyebrow mt-8 text-gold">{f.contactLabel}</p>
             <a href={contactLinks.email} className="link-underline mt-4 inline-block text-[14px] text-alabaster/85">
               {site.contact.email}
@@ -53,7 +53,7 @@ export function Footer() {
                 href={contactLinks.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 block text-[13px] text-alabaster/60 transition-colors hover:text-alabaster"
+                className="meta mt-3 block text-alabaster/65 transition-colors hover:text-alabaster"
               >
                 Instagram · @{site.contact.instagram}
               </a>
@@ -63,13 +63,13 @@ export function Footer() {
           <div className="xl:col-span-3 xl:justify-self-end">
             <p className="eyebrow text-gold">{t.ui.liveTime}</p>
             <DualClock className="mt-4" />
-            <p className="mt-4 max-w-[26ch] text-[13px] text-alabaster/50">{t.ui.clocks.note}</p>
+            <p className="meta mt-4 max-w-[26ch] text-alabaster/60">{t.ui.clocks.note}</p>
             <p className="eyebrow mt-8 text-gold">{f.languageLabel}</p>
             <LanguageSwitcher className="mt-3" />
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-6 py-8 text-[12px] text-alabaster/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-6 py-8 text-[12px] text-alabaster/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {f.copyright}
           </p>

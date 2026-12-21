@@ -41,17 +41,17 @@ export function Hero() {
         className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-6 pb-16 pt-32 md:px-10 md:pb-24"
       >
         <motion.p {...rise(0.15)} className="eyebrow flex items-center gap-4 text-gold">
-          <span aria-hidden className="h-px w-10 bg-gold/70" />
+          <span aria-hidden className="hidden h-px w-10 shrink-0 bg-gold/70 sm:block" />
           {h.eyebrow}
         </motion.p>
 
-        <motion.h1 {...rise(0.3)} className="display-xl mt-7 max-w-[19ch] font-light">
+        <motion.h1 {...rise(0.3)} className="display-xl mt-7 max-w-[19ch]">
           <RichText text={h.title} emClassName="text-gold" />
         </motion.h1>
 
-        <motion.div {...rise(0.45)} className="mt-8 grid gap-10 md:grid-cols-12 md:items-end">
-          <p className="max-w-xl text-[15px] leading-relaxed text-alabaster/80 md:col-span-6 md:text-base">{h.subtitle}</p>
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-9 md:col-span-6 md:justify-end">
+        <motion.div {...rise(0.45)} className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <p className="max-w-xl text-alabaster/85 lg:col-span-6">{h.subtitle}</p>
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-9 lg:col-span-6 lg:justify-end">
             <Button to={routes.inquire} className="w-full sm:w-auto">
               {h.cta}
             </Button>
@@ -64,7 +64,7 @@ export function Hero() {
 
       {/* Bottom editorial rail */}
       <motion.div {...rise(0.7)} className="relative mx-auto w-full max-w-7xl px-6 md:px-10">
-        <div className="flex items-center justify-between gap-6 border-t border-alabaster/20 py-5 text-alabaster/65">
+        <div className="flex items-center justify-between gap-6 border-t border-alabaster/20 py-5 text-alabaster/75">
           <p className="eyebrow tabular-nums">
             {t.ui.heroRail.coordinates}
             <span className="hidden sm:inline"> · {t.ui.heroRail.place}</span>

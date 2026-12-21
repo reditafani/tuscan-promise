@@ -124,7 +124,7 @@ export const images: Record<ImageSlot, ImageDef> = {
     objectPosition: 'center 35%',
     alt: {
       en: 'Florence and the Duomo in late-afternoon light, seen from the hills',
-      it: 'Firenze e il Duomo nella luce del tardo pomeriggio, viste dalle colline',
+      it: 'Firenze e il Duomo nella luce del tardo pomeriggio, visti dalle colline',
     },
   },
   // Source: https://www.pexels.com/photo/elegant-outdoor-wedding-table-setting-with-candelabra-35985204/ · Photo by Jonathan Borba

@@ -26,7 +26,7 @@ export function PressStrip() {
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-14">
         <div className="grid items-center gap-8 border-y border-charcoal/15 py-7 lg:grid-cols-12 lg:gap-0 lg:py-0">
           <Reveal className="lg:col-span-3 lg:py-9">
-            <p className="eyebrow text-terracotta">{block.eyebrow}</p>
+            <p className="eyebrow text-terracotta-ink">{block.eyebrow}</p>
           </Reveal>
           <ul className="grid grid-cols-2 gap-y-6 lg:col-span-9 lg:grid-cols-4 lg:gap-y-0">
             {items.map((item, i) => (
@@ -42,8 +42,8 @@ export function PressStrip() {
                   item
                 ) : (
                   <>
-                    <span className="font-sans text-[10px] font-medium tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.2em] text-charcoal">{item}</span>
+                    <span className="index text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="label-caps text-charcoal">{item}</span>
                   </>
                 )}
               </Reveal>

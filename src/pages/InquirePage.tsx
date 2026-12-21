@@ -122,10 +122,10 @@ export default function InquirePage() {
           </nav>
 
           <div className="animate-rise mt-12" style={{ animationDelay: '120ms' }}>
-            <Eyebrow className="text-terracotta" rule>
+            <Eyebrow className="text-terracotta-ink" rule>
               {p.intro.eyebrow}
             </Eyebrow>
-            <h1 className="display-lg mt-7 font-light text-charcoal">
+            <h1 className="display-lg mt-7 text-charcoal">
               <RichText text={p.intro.title} emClassName="text-terracotta" />
             </h1>
             <p className="mt-7 max-w-md text-taupe">{p.intro.text}</p>
@@ -133,7 +133,7 @@ export default function InquirePage() {
 
           <dl className="animate-rise mt-12 border-t border-charcoal/15" style={{ animationDelay: '240ms' }}>
             <ContactRow label={p.intro.responseLabel}>
-              <span className="font-serif text-xl text-charcoal">{p.intro.response}</span>
+              <span className="accent text-xl not-italic text-charcoal">{p.intro.response}</span>
             </ContactRow>
             <ContactRow label={p.intro.emailLabel}>
               <a href={contactLinks.email} className={linkClass}>
@@ -163,7 +163,7 @@ export default function InquirePage() {
             </ContactRow>
           </dl>
 
-          <blockquote className="mt-14 hidden max-w-sm font-serif text-[1.65rem] font-light italic leading-snug text-charcoal lg:block">
+          <blockquote className="lead mt-14 hidden max-w-sm font-light italic text-charcoal lg:block">
             <span aria-hidden className="mb-5 block h-px w-12 bg-gold" />
             “{p.intro.quote}”
           </blockquote>
@@ -176,13 +176,13 @@ export default function InquirePage() {
           <Success values={values} headingRef={successRef} onReset={reset} />
         ) : (
           <form ref={formRef} noValidate onSubmit={onSubmit} className="animate-rise mx-auto max-w-2xl lg:mx-0" style={{ animationDelay: '200ms' }}>
-            <h2 className="display-md font-light text-charcoal">
+            <h2 className="display-md text-charcoal">
               <RichText text={p.form.title} emClassName="text-terracotta" />
             </h2>
-            <p className="mt-4 text-[13px] text-taupe">{p.form.requiredNote}</p>
+            <p className="meta mt-4 text-taupe">{p.form.requiredNote}</p>
 
             {attempted && errorCount > 0 && (
-              <p role="alert" className="mt-8 flex items-center gap-3 border-l border-terracotta py-1 pl-4 text-[14px] text-terracotta-dark">
+              <p role="alert" className="mt-8 flex items-center gap-3 border-l border-terracotta py-1 pl-4 text-[14px] text-terracotta-ink">
                 <AlertCircle aria-hidden strokeWidth={1.25} className="size-4 shrink-0" />
                 {p.form.errors.summary}
               </p>
@@ -202,7 +202,7 @@ export default function InquirePage() {
             </div>
 
             {status === 'error' && (
-              <p role="alert" className="mt-8 flex items-center gap-3 text-[14px] text-terracotta-dark">
+              <p role="alert" className="mt-8 flex items-center gap-3 text-[14px] text-terracotta-ink">
                 <AlertCircle aria-hidden strokeWidth={1.25} className="size-4 shrink-0" />
                 {p.form.errors.failed}
               </p>
@@ -245,10 +245,10 @@ interface FieldProps {
 const filledType = 'font-serif text-[1.2rem]'
 
 const inputBase =
-  'peer block w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-charcoal placeholder:font-sans placeholder:text-[14px] placeholder:text-taupe/50 transition-colors duration-300 focus:outline-none focus:ring-0'
+  'peer block w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-charcoal placeholder:font-sans placeholder:text-[14px] placeholder:text-taupe/80 transition-colors duration-300 focus:outline-none focus:ring-0'
 
 function inputState(invalid: boolean) {
-  return invalid ? 'border-terracotta/60' : 'border-charcoal/20 hover:border-charcoal/40'
+  return invalid ? 'border-terracotta' : 'border-charcoal/50 hover:border-charcoal/70'
 }
 
 function FocusLine({ invalid }: { invalid: boolean }) {
@@ -294,7 +294,7 @@ function FieldShell({
         </p>
       )}
       {error && (
-        <p id={`inq-${field}-error`} className="mt-2 flex items-center gap-1.5 text-[12px] tracking-wide text-terracotta-dark">
+        <p id={`inq-${field}-error`} className="mt-2 flex items-center gap-1.5 text-[12px] tracking-wide text-terracotta-ink">
           <AlertCircle aria-hidden strokeWidth={1.25} className="size-3.5" />
           {t.inquirePage.form.errors[error]}
         </p>
@@ -359,7 +359,7 @@ function SelectField({ field, values, errors, update, onBlur, className }: Field
           aria-describedby={invalid ? `inq-${field}-error` : def.hint ? `inq-${field}-hint` : undefined}
           onChange={(e) => update(field, e.target.value)}
           onBlur={() => onBlur(field)}
-          className={`${inputBase} ${inputState(invalid)} cursor-pointer appearance-none pr-9 ${values[field] ? filledType : 'text-[14px] text-taupe/70'}`}
+          className={`${inputBase} ${inputState(invalid)} cursor-pointer appearance-none pr-9 ${values[field] ? filledType : 'text-[14px] text-taupe/80'}`}
         >
           <option value="">{'placeholder' in def ? def.placeholder : ''}</option>
           {options.map((o) => (
@@ -412,16 +412,16 @@ function Success({
           className="h-px flex-1 origin-left bg-gold/60"
         />
       </div>
-      <Eyebrow className="mt-12 text-terracotta" rule>
+      <Eyebrow className="mt-12 text-terracotta-ink" rule>
         {s.eyebrow}
       </Eyebrow>
-      <h2 ref={headingRef} tabIndex={-1} className="display-lg mt-6 font-light text-charcoal outline-none">
+      <h2 ref={headingRef} tabIndex={-1} className="display-lg mt-6 text-charcoal outline-none">
         {s.title.split('{names}')[0]}
         <em className="font-serif italic text-terracotta">{values.coupleNames.trim()}</em>
         {s.title.split('{names}')[1]}
       </h2>
       <p className="mt-6 max-w-xl text-taupe">{s.text}</p>
-      <p className="mt-3 max-w-xl text-[13px] text-taupe/80">{s.note}</p>
+      <p className="meta mt-3 max-w-xl text-taupe">{s.note}</p>
 
       <div className="mt-14 grid gap-12 border-t border-charcoal/15 pt-10 md:grid-cols-2">
         <div>
@@ -429,7 +429,7 @@ function Success({
           <dl className="mt-4">
             {summary.map((row) => (
               <div key={row.label} className="border-b border-hairline py-3">
-                <dt className="text-[11px] uppercase tracking-[0.16em] text-taupe">{row.label}</dt>
+                <dt className="eyebrow text-taupe">{row.label}</dt>
                 <dd className="mt-0.5 font-serif text-lg text-charcoal">{row.value}</dd>
               </div>
             ))}
@@ -440,7 +440,7 @@ function Success({
           <ol className="mt-4">
             {s.steps.map((step, i) => (
               <li key={step} className="flex gap-4 border-b border-hairline py-4">
-                <span className="font-serif text-2xl leading-none text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="numeral text-2xl text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
                 <span className="text-charcoal">{step}</span>
               </li>
             ))}

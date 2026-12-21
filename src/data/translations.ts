@@ -27,7 +27,7 @@ const en = {
     siteName: 'Tuscan Promise',
     title: 'Tuscan Promise — Wedding Planner in Tuscany for US Couples',
     description:
-      "An American wedding planner based in Florence, planning multi-day weddings in Chianti, the Val d'Orcia, Siena and Lucca. Itemized budgets in USD and EUR, bilingual contracts, calls on your time zone.",
+      "An American wedding planner based in Florence, planning multi-day weddings in Chianti, the Val d’Orcia, Siena and Lucca. Itemized budgets in USD and EUR, bilingual contracts, calls on your time zone.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -50,7 +50,7 @@ const en = {
     languages: { en: 'English', it: 'Italiano' },
     menuNote: {
       label: 'The Studio',
-      text: "Based in Florence. Planning in Chianti, the Val d'Orcia, Siena and Lucca.",
+      text: "Based in Florence. Planning in Chianti, the Val d’Orcia, Siena and Lucca.",
       hours: 'Calls on US Eastern, US Pacific and Italian time',
     },
   },
@@ -66,7 +66,7 @@ const en = {
     backToTop: 'Back to top',
     liveTime: 'Live time',
     clocks: { florence: 'Florence', newYork: 'New York', note: 'We schedule calls on your morning.' },
-    stickyCta: 'Check availability',
+    stickyCta: 'Check Availability',
     heroRail: { coordinates: '43.77° N · 11.25° E', place: 'Tuscany, Italy' },
     viewCelebration: 'View Celebration',
     nextCelebration: 'Next Celebration',
@@ -85,7 +85,7 @@ const en = {
     baseLabel: 'Based in',
     base: 'Florence, Tuscany · Italy',
     regionsLabel: 'Planning across',
-    regions: "Florence · Chianti · Val d'Orcia · Siena · Lucca",
+    regions: "Florence · Chianti · Val d’Orcia · Siena · Lucca",
     contactLabel: 'Write to us',
     languageLabel: 'Language',
     copyright: 'Tuscan Promise. All rights reserved.',
@@ -102,9 +102,9 @@ const en = {
         'An American planner based in Florence: clear budgets, calls on your time zone, and a team on the ground from welcome drinks to farewell brunch.',
       cta: 'Inquire About Your Date',
       secondaryCta: 'Discover Services',
-      regions: ['Florence', 'Chianti', "Val d'Orcia", 'Siena', 'Lucca'],
+      regions: ['Florence', 'Chianti', "Val d’Orcia", 'Siena', 'Lucca'],
       scroll: 'Scroll',
-      image: "Late-afternoon light over cypress-lined hills, Val d'Orcia — ceremony wide shot",
+      image: "Late-afternoon light over cypress-lined hills, Val d’Orcia — ceremony wide shot",
     },
 
     /** Shown while `site.showPressStrip` is false. */
@@ -132,7 +132,7 @@ const en = {
       pillars: [
         { title: 'Budgets in USD & EUR', text: 'Itemized, with every payment on one calendar' },
         { title: 'One planner, start to finish', text: 'Bilingual, and on your time zone' },
-        { title: 'Vendors we know personally', text: 'Chosen from weddings we’ve worked together' },
+        { title: 'Vendors we know personally', text: 'Chosen from weddings we’ve worked on together' },
       ],
       image: 'Detail — hand-lettered menu on linen, olive sprig, vintage silverware',
     },
@@ -141,7 +141,7 @@ const en = {
       eyebrow: 'Selected Weddings',
       title: 'Weddings shaped by *place*',
       intro:
-        "A villa terrace above Florence. One long table among the Val d'Orcia vines. A lemon garden outside Lucca. Every plan starts with the setting.",
+        "A villa terrace above Florence. One long table among the Val d’Orcia vines. A lemon garden outside Lucca. Every plan starts with the setting.",
       cta: 'Explore the Portfolio',
     },
 
@@ -149,7 +149,7 @@ const en = {
       eyebrow: 'How We Work',
       title: 'Three ways to *plan* with us',
       intro:
-        'Full planning, partial planning, or a steady hand for the final weeks. Each comes with the same essentials: bilingual contracts, a budget in two currencies, and someone on the ground in Tuscany.',
+        'Full planning, partial planning, or a steady hand for the final weeks — chosen by how involved you want to be from home.',
       note: 'Every collection includes bilingual contracts, itemized USD/EUR budgets and an on-site team on the wedding day.',
       cta: 'Discover Services',
     },
@@ -171,7 +171,7 @@ const en = {
             'Seventy guests from Texas, three days, two hilltop towns. The shuttles ran on time, the welcome pizza night set the tone, and when the wind picked up before dinner there was already a plan to move the tables into the barn.',
           couple: 'Hannah & Liam',
           location: 'Austin, TX',
-          detail: "Married in the Val d'Orcia",
+          detail: "Married in the Val d’Orcia",
         },
       ],
     },
@@ -197,7 +197,7 @@ const en = {
     closing: {
       eyebrow: 'Now Booking 2027 & 2028',
       title: 'Tell us about your *weekend*',
-      text: 'Share your season, a rough guest count and what matters most to you. You’ll get a personal reply within 48 hours, with availability and honest next steps.',
+      text: 'Share your season, a rough guest count and what matters most to you. You’ll get a personal reply within 24–48 hours, with availability and honest next steps.',
       cta: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -297,7 +297,7 @@ const en = {
         idealFor: [
           'Couples who have planned on their own',
           'Intimate weddings and elopements',
-          'Anyone who wants a bilingual lead on the day',
+          'Anyone who wants a bilingual lead on the wedding day',
         ],
         deliverables: [
           'Handover meeting eight weeks out',
@@ -363,7 +363,7 @@ const en = {
         },
       ],
       moreText: 'Have a question we haven’t covered?',
-      moreCta: 'Ask us directly',
+      moreCta: 'Ask Us Directly',
     },
     cta: {
       eyebrow: 'Begin the Conversation',
@@ -380,13 +380,13 @@ const en = {
     meta: {
       title: 'Portfolio',
       description:
-        "Wedding stories from villas, wine estates and hill towns across Florence, Chianti, Siena, Lucca and the Val d'Orcia.",
+        "Wedding stories from villas, wine estates and hill towns across Florence, Chianti, Siena, Lucca and the Val d’Orcia.",
     },
     header: {
       eyebrow: 'Portfolio',
       title: 'Weddings, told by *place*',
       intro:
-        "A selection of weddings across Florence, Chianti, Siena, Lucca and the Val d'Orcia — each shaped by its couple, its season and its landscape.",
+        "A selection of weddings across Florence, Chianti, Siena, Lucca and the Val d’Orcia — each shaped by its couple, its season and its landscape.",
     },
     filters: {
       label: 'Filter weddings by setting',
@@ -456,7 +456,7 @@ const en = {
         featured: true,
         couple: 'Sophie & Daniel',
         hometown: 'Chicago, IL',
-        venue: "Val d'Orcia Estate",
+        venue: "Val d’Orcia Estate",
         location: 'Siena',
         season: 'June',
         guests: '75',
@@ -465,7 +465,7 @@ const en = {
         image: 'Long table among the vines, candlelight and wildflowers',
         excerpt: 'Seventy-five guests, one long table among the vines, and a hilltop sunset.',
         story: [
-          "Sophie and Daniel first drove through the Val d'Orcia years before their engagement. They wanted the wedding to feel like that trip: open views, simple food done well, and nowhere else to be.",
+          "Sophie and Daniel first drove through the Val d’Orcia years before their engagement. They wanted the wedding to feel like that trip: open views, simple food done well, and nowhere else to be.",
           'The estate sits at the end of a gravel road, so we scheduled every guest transfer from Pienza and Montalcino and set the ceremony for 6:30 pm, after the June heat. Dinner was pici and local beef at a single table between the vines, with a covered barn ready in case the wind came up.',
         ],
         gallery: [
@@ -477,7 +477,7 @@ const en = {
         credits: {
           photography: 'Photographer Name · Siena',
           floral: 'Floral Studio Name · Pienza',
-          venue: "Private Estate, Val d'Orcia",
+          venue: "Private Estate, Val d’Orcia",
           planning: 'Tuscan Promise',
         },
       },
@@ -550,7 +550,7 @@ const en = {
         couple: 'Ava & Lucas',
         hometown: 'Seattle, WA',
         venue: 'Hilltop Chapel',
-        location: "Pienza, Val d'Orcia",
+        location: "Pienza, Val d’Orcia",
         season: 'April',
         guests: '12',
         style: 'Elopement',
@@ -570,7 +570,7 @@ const en = {
         credits: {
           photography: 'Photographer Name · Siena',
           floral: 'Floral Studio Name · Montepulciano',
-          venue: "Private Chapel, Val d'Orcia",
+          venue: "Private Chapel, Val d’Orcia",
           planning: 'Tuscan Promise',
         },
       },
@@ -694,7 +694,7 @@ const en = {
     cta: {
       eyebrow: 'Let’s Talk',
       title: 'Tell me about your *plans*',
-      text: 'Tell me about the two of you and the weekend you have in mind. I read every inquiry myself and reply within 48 hours.',
+      text: 'Tell me about the two of you and the weekend you have in mind. I read every inquiry myself and reply within 24–48 hours.',
       button: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -721,7 +721,7 @@ const en = {
       response: 'A personal reply within 24–48 hours',
       timezoneLabel: 'Time zones',
       timezone:
-        'Florence is 6 hours ahead of New York and 9 ahead of Los Angeles, so we schedule calls for your morning on either coast.',
+        'Florence is usually 6 hours ahead of New York and 9 ahead of Los Angeles, so we schedule calls for your morning on either coast.',
       florenceTime: 'Now in Florence',
       quote: 'A good plan starts with a conversation, not a contract.',
     },
@@ -744,7 +744,7 @@ const en = {
           options: [
             { value: 'florence', label: 'Florence & the Fiesole hills' },
             { value: 'chianti', label: 'Chianti' },
-            { value: 'val-dorcia', label: "Val d'Orcia & Pienza" },
+            { value: 'val-dorcia', label: "Val d’Orcia & Pienza" },
             { value: 'siena', label: 'Siena & surroundings' },
             { value: 'lucca', label: 'Lucca & countryside' },
             { value: 'undecided', label: 'Not sure yet — open to ideas' },
@@ -843,11 +843,11 @@ const en = {
   notFound: {
     meta: {
       title: 'Page not found',
-      description: 'This page has moved. Return to the Tuscan Promise home page.',
+      description: 'This page could not be found. Return to the Tuscan Promise home page.',
     },
     eyebrow: '404',
-    title: 'This page has *moved*',
-    text: 'The page you’re looking for isn’t here anymore. Let’s get you back on track.',
+    title: 'This page isn’t *here*',
+    text: 'The page you’re looking for doesn’t exist or is no longer available. Let’s get you back on track.',
     cta: 'Return Home',
   },
 }
@@ -859,7 +859,7 @@ const it: Translation = {
     siteName: 'Tuscan Promise',
     title: 'Tuscan Promise — Wedding planner in Toscana per coppie dall’estero',
     description:
-      "Wedding planning con metodo americano e base a Firenze: matrimoni di più giorni nel Chianti, in Val d'Orcia, a Siena e a Lucca. Budget dettagliati in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
+      "Wedding planning con metodo americano e base a Firenze: matrimoni di più giorni nel Chianti, in Val d’Orcia, a Siena e a Lucca. Budget dettagliati in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -872,7 +872,7 @@ const it: Translation = {
       home: 'Home',
       services: 'Servizi',
       portfolio: 'Portfolio',
-      about: 'Chi Siamo',
+      about: 'Chi siamo',
       inquire: 'Contatti',
     },
     cta: 'Contatti',
@@ -882,7 +882,7 @@ const it: Translation = {
     languages: { en: 'English', it: 'Italiano' },
     menuNote: {
       label: 'Lo Studio',
-      text: "Base a Firenze. Matrimoni nel Chianti, in Val d'Orcia, a Siena e a Lucca.",
+      text: "Base a Firenze. Matrimoni nel Chianti, in Val d’Orcia, a Siena e a Lucca.",
       hours: 'Call su orario USA (Est e Pacifico) e italiano',
     },
   },
@@ -916,7 +916,7 @@ const it: Translation = {
     baseLabel: 'Sede',
     base: 'Firenze, Toscana · Italia',
     regionsLabel: 'Organizziamo a',
-    regions: "Firenze · Chianti · Val d'Orcia · Siena · Lucca",
+    regions: "Firenze · Chianti · Val d’Orcia · Siena · Lucca",
     contactLabel: 'Scriveteci',
     languageLabel: 'Lingua',
     copyright: 'Tuscan Promise. Tutti i diritti riservati.',
@@ -931,20 +931,20 @@ const it: Translation = {
       title: 'Matrimoni in Toscana, organizzati da chi *ci vive*',
       subtitle:
         'Da Firenze, con metodo americano: budget chiari, call sul vostro fuso orario e un team sul posto dall’aperitivo di benvenuto al brunch di saluto.',
-      cta: 'Verifica la Disponibilità',
-      secondaryCta: 'Scopri i Servizi',
-      regions: ['Firenze', 'Chianti', "Val d'Orcia", 'Siena', 'Lucca'],
+      cta: 'Verifica la disponibilità',
+      secondaryCta: 'Scopri i servizi',
+      regions: ['Firenze', 'Chianti', "Val d’Orcia", 'Siena', 'Lucca'],
       scroll: 'Scorri',
-      image: "Luce del tardo pomeriggio sulle colline di cipressi, Val d'Orcia — campo largo della cerimonia",
+      image: "Luce del tardo pomeriggio sulle colline di cipressi, Val d’Orcia — campo largo della cerimonia",
     },
 
     highlights: {
-      eyebrow: 'Lo Studio in Breve',
+      eyebrow: 'Lo studio in breve',
       items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', 'Pochi matrimoni l’anno'],
     },
 
     press: {
-      eyebrow: 'Ne Hanno Parlato',
+      eyebrow: 'Ne hanno parlato',
       // DRAFT_REPLACE_WITH_REAL — elencare solo testate che hanno davvero pubblicato il vostro lavoro.
       outlets: ['Testata Uno', 'Testata Due', 'Testata Tre', 'Testata Quattro'],
     },
@@ -967,25 +967,25 @@ const it: Translation = {
     },
 
     weddings: {
-      eyebrow: 'Matrimoni Scelti',
+      eyebrow: 'Matrimoni selezionati',
       title: 'Matrimoni che nascono dal *luogo*',
       intro:
-        "Una terrazza sopra Firenze. Un'unica lunga tavola tra le vigne della Val d'Orcia. Un giardino di limoni alle porte di Lucca. Ogni progetto parte dal luogo.",
-      cta: 'Esplora il Portfolio',
+        "Una terrazza sopra Firenze. Un’unica lunga tavola tra le vigne della Val d’Orcia. Un giardino di limoni alle porte di Lucca. Ogni progetto parte dal luogo.",
+      cta: 'Esplora il portfolio',
     },
 
     services: {
-      eyebrow: 'Come Lavoriamo',
+      eyebrow: 'Come lavoriamo',
       title: 'Tre modi di *lavorare* con noi',
       intro:
-        'Organizzazione completa, parziale o una guida sicura per le ultime settimane. Ognuna include le stesse basi: contratti bilingui, budget in due valute e qualcuno sul posto, in Toscana.',
+        'Organizzazione completa, parziale o una guida sicura per le ultime settimane — a seconda di quanto volete essere coinvolti da casa.',
       note: 'Ogni servizio include contratti bilingui, budget dettagliati in USD/EUR e un team sul posto il giorno del matrimonio.',
-      cta: 'Scopri i Servizi',
+      cta: 'Scopri i servizi',
     },
 
     // DRAFT_REPLACE_WITH_REAL — testimonianze di esempio; sostituire con parole reali (con il consenso delle coppie).
     testimonials: {
-      eyebrow: 'Dicono di Noi',
+      eyebrow: 'Dicono di noi',
       title: 'Dalle coppie che hanno detto *sì*',
       items: [
         {
@@ -1000,13 +1000,13 @@ const it: Translation = {
             'Settanta ospiti dal Texas, tre giorni, due borghi in collina. Le navette erano puntuali, la serata pizza di benvenuto ha dato il tono giusto e, quando prima di cena si è alzato il vento, c’era già un piano per spostare i tavoli nel fienile.',
           couple: 'Hannah & Liam',
           location: 'Austin, TX',
-          detail: "Sposi in Val d'Orcia",
+          detail: "Sposi in Val d’Orcia",
         },
       ],
     },
 
     planner: {
-      eyebrow: 'Dietro lo Studio',
+      eyebrow: 'Dietro lo studio',
       title: 'Dagli Stati Uniti, *di casa* a Firenze',
       role: 'Founder & Lead Planner',
       // DRAFT_REPLACE_WITH_REAL — bozza della biografia; adattarla alla storia reale.
@@ -1019,15 +1019,15 @@ const it: Translation = {
         { value: 'EN · IT', label: 'In ogni call e contratto' },
         { value: 'ET · PT', label: 'Call sul vostro fuso orario' },
       ],
-      cta: 'Leggi la Mia Storia',
+      cta: 'Leggi la mia storia',
       image: 'Ritratto founder — luce naturale, cortile fiorentino',
     },
 
     closing: {
-      eyebrow: 'Date Aperte per il 2027 e il 2028',
+      eyebrow: 'Date aperte per il 2027 e il 2028',
       title: 'Raccontateci il vostro *weekend*',
-      text: 'Indicateci la stagione, un numero di ospiti approssimativo e ciò che conta di più per voi. Riceverete una risposta personale entro 48 ore, con disponibilità e prossimi passi concreti.',
-      cta: 'Verifica la Disponibilità',
+      text: 'Indicateci la stagione, un numero di ospiti approssimativo e ciò che conta di più per voi. Riceverete una risposta personale entro 24–48 ore, con disponibilità e prossimi passi concreti.',
+      cta: 'Verifica la disponibilità',
       note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
@@ -1048,7 +1048,7 @@ const it: Translation = {
       image: 'Campo largo — tavoli a lume di candela nel cortile di una villa, al crepuscolo',
     },
     tiersIntro: {
-      eyebrow: 'I Servizi',
+      eyebrow: 'I servizi',
       title: 'Scegliete quanto essere *coinvolti*',
       text: 'Tre livelli di supporto, un solo standard. Ognuno include contratti bilingui, budget dettagliati in USD ed EUR e qualcuno che vive qui.',
     },
@@ -1060,13 +1060,13 @@ const it: Translation = {
       proposalNote: 'Definita in base a ospiti, location e durata del weekend',
       from: 'Da',
       feeNote: 'Onorario di organizzazione · costi dei fornitori a parte',
-      cta: 'Chiedi Informazioni',
+      cta: 'Chiedi informazioni',
     },
     tiers: [
       {
         number: '01',
         slug: 'full-service',
-        title: 'Organizzazione Completa & Design',
+        title: 'Organizzazione completa e design',
         summary:
           'Progettiamo con voi l’intero weekend — location, budget, fornitori, viaggi degli ospiti e ogni evento attorno al matrimonio — e il nostro team lo gestisce sul posto, giorno per giorno.',
         overview:
@@ -1091,7 +1091,7 @@ const it: Translation = {
       {
         number: '02',
         slug: 'partial-planning',
-        title: 'Organizzazione Parziale & Styling',
+        title: 'Organizzazione parziale e styling',
         summary:
           'Avete già prenotato la villa? Scegliamo i fornitori toscani giusti, definiamo il design, gestiamo contratti e logistica e coordiniamo il matrimonio, perché il progetto avviato regga fino in fondo.',
         overview:
@@ -1116,7 +1116,7 @@ const it: Translation = {
       {
         number: '03',
         slug: 'day-management',
-        title: 'Coordinamento del Giorno',
+        title: 'Coordinamento del giorno',
         summary:
           'Avete organizzato tutto da soli. Otto settimane prima subentriamo noi: confermiamo ogni fornitore in italiano, prepariamo la scaletta e guidiamo la giornata, così voi e le vostre famiglie sarete ospiti.',
         overview:
@@ -1126,7 +1126,7 @@ const it: Translation = {
         idealFor: [
           'Coppie che hanno organizzato da sole',
           'Matrimoni intimi ed elopement',
-          'Chi vuole una guida bilingue nel giorno',
+          'Chi vuole una guida bilingue il giorno del matrimonio',
         ],
         deliverables: [
           'Incontro di passaggio a otto settimane',
@@ -1140,29 +1140,29 @@ const it: Translation = {
       },
     ],
     support: {
-      eyebrow: 'Supporto a Distanza',
+      eyebrow: 'Supporto a distanza',
       title: 'Il lato italiano, *gestito* da noi',
       intro: 'Incluso in ogni servizio: il lavoro sul posto più difficile da seguire da un altro fuso orario.',
       items: [
         {
-          title: 'Ricerca della Location',
+          title: 'Ricerca della location',
           text: 'Ville, tenute vinicole e palazzi nei borghi, selezionati in base a ospiti, stagione e budget. Ve li mostriamo in video-sopralluogo dal vivo, prima che qualcuno prenoti un volo.',
           points: ['Note sincere su accessi, piano pioggia e orari', 'Disponibilità e prezzi messi a confronto'],
         },
         {
-          title: 'Trattative Bilingui con i Fornitori',
+          title: 'Trattative bilingui con i fornitori',
           text: 'Trattiamo in italiano e rivediamo ogni contratto riga per riga, poi ve lo spieghiamo con parole semplici: cosa è incluso, cosa è extra e quando scade ogni pagamento.',
           points: ['Contratti tradotti & spiegati', 'Tutti i pagamenti in un unico calendario'],
         },
         {
-          title: 'Logistica degli Ospiti su Più Giorni',
+          title: 'Logistica degli ospiti su più giorni',
           text: 'Navette tra i borghi, camere vicino alla location e gli eventi di benvenuto e di saluto che permettono agli ospiti di godersi il weekend senza noleggiare un’auto.',
           points: ['Transfer dagli aeroporti di Firenze e Pisa', 'Programmi e note di benvenuto per gli ospiti'],
         },
       ],
     },
     faq: {
-      eyebrow: 'Domande Frequenti',
+      eyebrow: 'Domande frequenti',
       title: 'Organizzare da lontano: le *risposte*',
       intro: 'Le domande che le coppie americane ci fanno più spesso, con risposte chiare.',
       items: [
@@ -1195,10 +1195,10 @@ const it: Translation = {
       moreCta: 'Scriveteci direttamente',
     },
     cta: {
-      eyebrow: 'Iniziamo a Parlarne',
+      eyebrow: 'Iniziamo a parlarne',
       title: 'Troviamo il *livello* di supporto giusto',
       text: 'Raccontateci qualcosa dei vostri piani: vi consiglieremo il servizio più adatto, con un quadro chiaro di ciò che comprende prima di qualsiasi proposta.',
-      button: 'Verifica la Disponibilità',
+      button: 'Verifica la disponibilità',
       note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
@@ -1209,22 +1209,22 @@ const it: Translation = {
     meta: {
       title: 'Portfolio',
       description:
-        "Storie di matrimoni in ville, tenute vinicole e borghi tra Firenze, Chianti, Siena, Lucca e la Val d'Orcia.",
+        "Storie di matrimoni in ville, tenute vinicole e borghi tra Firenze, Chianti, Siena, Lucca e la Val d’Orcia.",
     },
     header: {
       eyebrow: 'Portfolio',
       title: 'Matrimoni raccontati dal *luogo*',
       intro:
-        "Una selezione di matrimoni tra Firenze, Chianti, Siena, Lucca e la Val d'Orcia — ognuno plasmato dalla sua coppia, dalla sua stagione e dal suo paesaggio.",
+        "Una selezione di matrimoni tra Firenze, Chianti, Siena, Lucca e la Val d’Orcia — ognuno plasmato dalla sua coppia, dalla sua stagione e dal suo paesaggio.",
     },
     filters: {
       label: 'Filtra i matrimoni per ambientazione',
-      all: 'Tutti i Matrimoni',
-      villas: 'Ville Storiche',
-      countryside: 'Tenute in Campagna',
-      intimate: 'Celebrazioni Intime',
+      all: 'Tutti i matrimoni',
+      villas: 'Ville storiche',
+      countryside: 'Tenute in campagna',
+      intimate: 'Celebrazioni intime',
     },
-    cardCta: 'Leggi la Storia',
+    cardCta: 'Leggi la storia',
     modal: {
       label: 'Storia del matrimonio',
       close: 'Chiudi',
@@ -1233,17 +1233,17 @@ const it: Translation = {
       guests: 'Ospiti',
       style: 'Stile',
       from: 'Da',
-      story: 'La Loro Storia',
+      story: 'La loro storia',
       gallery: 'Galleria',
       credits: 'Fornitori',
       creditLabels: {
         photography: 'Fotografia',
         floral: 'Floral Design',
         venue: 'Location',
-        planning: 'Organizzazione & Design',
+        planning: 'Organizzazione e design',
       },
       ctaTitle: 'State pensando a qualcosa di *simile*?',
-      cta: 'Verifica la Disponibilità',
+      cta: 'Verifica la disponibilità',
     },
     // DRAFT_REPLACE_WITH_REAL — casi di esempio: coppie, location, storie,
     // gallerie e fornitori sono segnaposto editoriali.
@@ -1259,7 +1259,7 @@ const it: Translation = {
         season: 'Settembre',
         guests: '120',
         style: 'Black Tie',
-        tags: ['Black Tie', 'Cerimonia in Giardino', '120 Ospiti'],
+        tags: ['Black Tie', 'Cerimonia in giardino', '120 ospiti'],
         image: 'La coppia sulla terrazza della villa con Firenze al tramonto',
         excerpt: 'Una serata black tie sopra Firenze, organizzata da Boston con una call al mese.',
         story: [
@@ -1285,16 +1285,16 @@ const it: Translation = {
         featured: true,
         couple: 'Sophie & Daniel',
         hometown: 'Chicago, IL',
-        venue: "Tenuta in Val d'Orcia",
+        venue: "Tenuta in Val d’Orcia",
         location: 'Siena',
         season: 'Giugno',
         guests: '75',
-        style: 'Eleganza di Campagna',
-        tags: ['Eleganza di Campagna', 'Cena in Vigna', '75 Ospiti'],
+        style: 'Eleganza di campagna',
+        tags: ['Eleganza di campagna', 'Cena in vigna', '75 ospiti'],
         image: 'Lunga tavola tra i filari, candele e fiori di campo',
         excerpt: 'Settantacinque ospiti, un’unica lunga tavola tra le vigne e il tramonto in collina.',
         story: [
-          "Sophie e Daniel avevano attraversato la Val d'Orcia in auto anni prima del fidanzamento. Volevano un matrimonio che somigliasse a quel viaggio: orizzonti aperti, cucina semplice e fatta bene, nessun altro posto dove essere.",
+          "Sophie e Daniel avevano attraversato la Val d’Orcia in auto anni prima del fidanzamento. Volevano un matrimonio che somigliasse a quel viaggio: orizzonti aperti, cucina semplice e fatta bene, nessun altro posto dove essere.",
           'La tenuta si trova in fondo a una strada sterrata, quindi abbiamo programmato ogni transfer da Pienza e Montalcino e fissato la cerimonia alle 18:30, dopo il caldo di giugno. A cena pici e carne locale su un’unica tavola tra i filari, con il fienile coperto pronto in caso di vento.',
         ],
         gallery: [
@@ -1306,7 +1306,7 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Pienza',
-          venue: "Tenuta Privata, Val d'Orcia",
+          venue: "Tenuta privata, Val d’Orcia",
           planning: 'Tuscan Promise',
         },
       },
@@ -1316,12 +1316,12 @@ const it: Translation = {
         featured: true,
         couple: 'Grace & Matthew',
         hometown: 'Charleston, SC',
-        venue: 'Villa Storica',
+        venue: 'Villa storica',
         location: 'Lucca',
         season: 'Maggio',
         guests: '90',
-        style: 'Classico Romantico',
-        tags: ['Classico Romantico', 'Giardino dei Limoni', '90 Ospiti'],
+        style: 'Classico romantico',
+        tags: ['Classico romantico', 'Giardino dei limoni', '90 ospiti'],
         image: 'La sposa attraversa la limonaia, il velo mosso dalla brezza',
         excerpt: 'Limoni, rose da giardino e una limonaia a lume di candela vicino a Lucca.',
         story: [
@@ -1337,7 +1337,7 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Lucca',
           floral: 'Nome Studio Floreale · Lucca',
-          venue: 'Villa Storica, campagna lucchese',
+          venue: 'Villa storica, campagna lucchese',
           planning: 'Tuscan Promise',
         },
       },
@@ -1347,12 +1347,12 @@ const it: Translation = {
         featured: false,
         couple: 'Emma & Nathan',
         hometown: 'San Francisco, CA',
-        venue: 'Tenuta Vinicola nel Chianti',
+        venue: 'Tenuta vinicola nel Chianti',
         location: 'Greve in Chianti',
         season: 'Ottobre',
         guests: '110',
-        style: 'Weekend di Vendemmia',
-        tags: ['Weekend di Vendemmia', 'Tenuta Vinicola', '110 Ospiti'],
+        style: 'Weekend di vendemmia',
+        tags: ['Weekend di vendemmia', 'Tenuta vinicola', '110 ospiti'],
         image: 'La coppia tra le vigne in vendemmia, cassette d’uva accanto',
         excerpt: 'Un weekend di vendemmia di tre giorni in una cantina di famiglia nel Chianti.',
         story: [
@@ -1368,7 +1368,7 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Firenze',
           floral: 'Nome Studio Floreale · Chianti',
-          venue: 'Tenuta di Famiglia, Greve in Chianti',
+          venue: 'Tenuta di famiglia, Greve in Chianti',
           planning: 'Tuscan Promise',
         },
       },
@@ -1378,12 +1378,12 @@ const it: Translation = {
         featured: false,
         couple: 'Ava & Lucas',
         hometown: 'Seattle, WA',
-        venue: 'Cappella in Collina',
-        location: "Pienza, Val d'Orcia",
+        venue: 'Cappella in collina',
+        location: "Pienza, Val d’Orcia",
         season: 'Aprile',
         guests: '12',
         style: 'Elopement',
-        tags: ['Elopement', 'Cerimonia in Cappella', '12 Ospiti'],
+        tags: ['Elopement', 'Cerimonia in cappella', '12 ospiti'],
         image: 'La coppia davanti a una piccola cappella in pietra all’alba',
         excerpt: 'Una cerimonia all’alba per dodici persone in una cappella sopra la valle.',
         story: [
@@ -1399,7 +1399,7 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Montepulciano',
-          venue: "Cappella Privata, Val d'Orcia",
+          venue: "Cappella privata, Val d’Orcia",
           planning: 'Tuscan Promise',
         },
       },
@@ -1409,12 +1409,12 @@ const it: Translation = {
         featured: false,
         couple: 'Claire & Benjamin',
         hometown: 'Washington, DC',
-        venue: 'Palazzo Privato',
+        venue: 'Palazzo privato',
         location: 'Siena',
         season: 'Luglio',
         guests: '30',
-        style: 'Cena a Lume di Candela',
-        tags: ['Cena a Lume di Candela', 'Palazzo in Città', '30 Ospiti'],
+        style: 'Cena a lume di candela',
+        tags: ['Cena a lume di candela', 'Palazzo in città', '30 ospiti'],
         image: 'Tavola a lume di candela in una sala affrescata',
         excerpt: 'Trenta ospiti, un palazzo affrescato e una cena a lume di candela a Siena.',
         story: [
@@ -1430,16 +1430,16 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Siena',
-          venue: 'Palazzo Privato, Siena',
+          venue: 'Palazzo privato, Siena',
           planning: 'Tuscan Promise',
         },
       },
     ],
     cta: {
-      eyebrow: 'La Prossima Storia',
+      eyebrow: 'La prossima storia',
       title: 'Immaginate qui il *vostro* weekend',
       text: 'Ogni matrimonio di questa pagina è iniziato con un breve messaggio. Raccontateci la stagione, il luogo e l’atmosfera che desiderate: al resto pensiamo noi.',
-      button: 'Verifica la Disponibilità',
+      button: 'Verifica la disponibilità',
       note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
@@ -1448,7 +1448,7 @@ const it: Translation = {
 
   aboutPage: {
     meta: {
-      title: 'Chi Siamo',
+      title: 'Chi siamo',
       description:
         'Chi c’è dietro Tuscan Promise, studio di wedding planning con base a Firenze, e il metodo in quattro passi che rende chiaro e sereno organizzare da lontano.',
     },
@@ -1470,52 +1470,52 @@ const it: Translation = {
       ],
     },
     method: {
-      eyebrow: 'Il Metodo Tuscan Promise',
+      eyebrow: 'Il metodo Tuscan Promise',
       title: 'Quattro passi, un piano *chiaro*',
       intro: 'Una struttura semplice che vi dice sempre cosa succede dopo, dalla prima call al brunch di saluto.',
       steps: [
         {
           number: '01',
-          title: 'Visione & Budget',
+          title: 'Visione e budget',
           timing: '12–18 mesi prima',
           text: 'Una prima lunga call su ospiti, priorità e budget, seguita da una stima dettagliata in USD ed EUR e da tempi realistici. Non si prenota nulla finché i numeri non vi convincono.',
         },
         {
           number: '02',
-          title: 'Ricerca della Location',
+          title: 'Ricerca della location',
           timing: '10–16 mesi prima',
           text: 'Una breve selezione di ville, tenute e borghi adatti a numero di ospiti e stagione, con note sincere e video-sopralluoghi dal vivo. Quando venite in Italia, vi accompagniamo in ognuno.',
         },
         {
           number: '03',
-          title: 'Design & Scelta dei Fornitori',
+          title: 'Design e scelta dei fornitori',
           timing: '4–12 mesi prima',
           text: 'Moodboard, degustazioni e revisioni del design, con fotografi, fioristi e chef con cui abbiamo già lavorato. Ogni contratto è negoziato in italiano e tradotto per voi.',
         },
         {
           number: '04',
-          title: 'La Settimana del Matrimonio',
+          title: 'La settimana del matrimonio',
           timing: 'La settimana stessa',
           text: 'Il nostro team gestisce ogni evento, dall’aperitivo di benvenuto al brunch di saluto — fornitori, orari, trasporti e piano meteo. Voi passate la settimana con i vostri ospiti.',
         },
       ],
     },
     values: {
-      eyebrow: 'I Nostri Valori',
+      eyebrow: 'I nostri valori',
       title: 'Ciò che *promettiamo*, sempre',
       intro: 'Tre principi dietro ogni decisione che prendiamo per voi.',
       image: 'Paesaggio — luce del mattino sulle colline del Chianti, filari di vigne',
       items: [
         {
-          title: 'Numeri Chiari',
+          title: 'Numeri chiari',
           text: 'Budget voce per voce, contratti tradotti e risposte dirette — anche quando la risposta è “questa location non fa per voi”.',
         },
         {
-          title: 'La Toscana Vera',
+          title: 'La Toscana vera',
           text: 'Tenute di famiglia, artigiani locali e menu di stagione: la Toscana in cui le persone vivono davvero.',
         },
         {
-          title: 'Cura Calma e Diretta',
+          title: 'Cura calma e diretta',
           text: 'Un unico riferimento che conosce i vostri piani, risponde sul vostro fuso orario e il giorno del matrimonio è al vostro fianco.',
         },
       ],
@@ -1523,8 +1523,8 @@ const it: Translation = {
     cta: {
       eyebrow: 'Parliamone',
       title: 'Raccontatemi i vostri *piani*',
-      text: 'Raccontatemi di voi due e del weekend che avete in mente. Leggo personalmente ogni richiesta e rispondo entro 48 ore.',
-      button: 'Verifica la Disponibilità',
+      text: 'Raccontatemi di voi due e del weekend che avete in mente. Leggo personalmente ogni richiesta e rispondo entro 24–48 ore.',
+      button: 'Verifica la disponibilità',
       note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
@@ -1550,7 +1550,7 @@ const it: Translation = {
       response: 'Risposta personale entro 24–48 ore',
       timezoneLabel: 'Fusi orari',
       timezone:
-        'Firenze è 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles: fissiamo le call nella vostra mattina, su entrambe le coste.',
+        'Firenze è di solito 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles: fissiamo le call nella vostra mattina, su entrambe le coste.',
       florenceTime: 'Ora a Firenze',
       quote: 'Un buon progetto inizia con una conversazione, non con un contratto.',
     },
@@ -1573,7 +1573,7 @@ const it: Translation = {
           options: [
             { value: 'florence', label: 'Firenze e colline di Fiesole' },
             { value: 'chianti', label: 'Chianti' },
-            { value: 'val-dorcia', label: "Val d'Orcia e Pienza" },
+            { value: 'val-dorcia', label: "Val d’Orcia e Pienza" },
             { value: 'siena', label: 'Siena e dintorni' },
             { value: 'lucca', label: 'Lucca e campagna lucchese' },
             { value: 'undecided', label: 'Non ancora — aperti a proposte' },
@@ -1597,9 +1597,9 @@ const it: Translation = {
           placeholder: 'Scegliete un servizio',
           hint: '',
           options: [
-            { value: 'full-service', label: 'Organizzazione Completa & Design' },
-            { value: 'partial-planning', label: 'Organizzazione Parziale & Styling' },
-            { value: 'day-management', label: 'Coordinamento del Giorno' },
+            { value: 'full-service', label: 'Organizzazione completa e design' },
+            { value: 'partial-planning', label: 'Organizzazione parziale e styling' },
+            { value: 'day-management', label: 'Coordinamento del giorno' },
             { value: 'undecided', label: 'Non lo sappiamo — consigliateci voi' },
           ],
         },
@@ -1638,7 +1638,7 @@ const it: Translation = {
           hint: '',
         },
       },
-      submit: 'Invia la Richiesta',
+      submit: 'Invia la richiesta',
       submitting: 'Invio in corso…',
       privacy: 'Usiamo i vostri dati solo per rispondervi. Nessuna newsletter, nessuna condivisione.',
       errors: {
@@ -1651,7 +1651,7 @@ const it: Translation = {
       },
     },
     success: {
-      eyebrow: 'Richiesta Ricevuta',
+      eyebrow: 'Richiesta ricevuta',
       title: 'Grazie, {names}',
       text: 'La vostra richiesta è arrivata. La leggerò personalmente e vi risponderò entro 24–48 ore con disponibilità e qualche prima idea.',
       note: 'Se non vedete la nostra risposta, controllate la cartella spam o promozioni.',
@@ -1662,8 +1662,8 @@ const it: Translation = {
         'Una call gratuita di 30 minuti, quando vi è comodo',
         'Una proposta su misura con budget dettagliato',
       ],
-      primary: 'Esplora il Portfolio',
-      secondary: 'Invia un’Altra Richiesta',
+      primary: 'Esplora il portfolio',
+      secondary: 'Invia un’altra richiesta',
     },
   },
 
@@ -1672,12 +1672,12 @@ const it: Translation = {
   notFound: {
     meta: {
       title: 'Pagina non trovata',
-      description: 'Questa pagina è stata spostata. Tornate alla home di Tuscan Promise.',
+      description: 'Questa pagina non è stata trovata. Tornate alla home di Tuscan Promise.',
     },
     eyebrow: '404',
-    title: 'Questa pagina si è *spostata*',
-    text: 'La pagina che cercate non è più qui. Vi riportiamo sulla strada giusta.',
-    cta: 'Torna alla Home',
+    title: 'Questa pagina non è *qui*',
+    text: 'La pagina che cercate non esiste o non è più disponibile. Vi riportiamo sulla strada giusta.',
+    cta: 'Torna alla home',
   },
 }
 

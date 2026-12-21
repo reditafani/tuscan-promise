@@ -23,11 +23,11 @@ export function CtaBanner({ eyebrow, title, text, button, note, to = routes.inqu
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_50%_0%,rgba(196,154,91,0.13),transparent_70%)]"
       />
-      <div className="relative border border-gold/25 px-6 py-24 md:py-32 lg:py-40">
+      <div className="section-y relative border border-gold/25 px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <Monogram className="text-4xl text-gold/80" />
           <p className="eyebrow mt-8 text-gold">{eyebrow}</p>
-          <h2 className="display-lg mt-6 font-light">
+          <h2 className="display-lg mt-6">
             <RichText text={title} emClassName="text-gold" />
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-alabaster/75">{text}</p>
@@ -35,7 +35,7 @@ export function CtaBanner({ eyebrow, title, text, button, note, to = routes.inqu
             <Button to={to}>{button}</Button>
           </div>
           {note && (
-            <p className="mt-7 inline-flex items-center gap-2 text-[13px] text-alabaster/55">
+            <p className="mt-7 meta inline-flex items-center gap-2 text-alabaster/65">
               <CalendarHeart aria-hidden strokeWidth={1.25} className="size-4 text-gold" />
               {note}
             </p>

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { Suspense } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { pageVariants } from '../EditorialMotion'
 import { Footer } from './Footer'
@@ -27,9 +28,12 @@ export function Layout() {
       <main id="main" className={isHome ? '' : 'pt-[68px] lg:pt-[76px]'}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={pathname} variants={pageVariants} initial="initial" animate="enter" exit="exit">
-            {/* Inside the keyed page so it scrolls once the new page has mounted. */}
-            <ScrollToTop />
-            {outlet}
+            {/* Inner pages are code-split; their space is held while the chunk loads. ScrollToTop sits inside
+                the boundary so it runs once the page has really mounted (hash targets exist by then). */}
+            <Suspense fallback={<div className="min-h-[80vh]" />}>
+              <ScrollToTop />
+              {outlet}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
