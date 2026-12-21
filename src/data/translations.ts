@@ -626,17 +626,16 @@ const en = {
       eyebrow: 'About the Studio',
       title: 'American roots, a *Tuscan* home',
       role: 'Founder & Lead Planner',
-      // DRAFT_REPLACE_WITH_REAL — founder bio draft; adjust to the founder's real story.
       paragraphs: [
-        'I came to Florence from the United States and never found a good reason to leave. Tuscany is where I live, work and buy my groceries — not a place I fly into for a wedding.',
-        'Before Tuscan Promise, I worked in hospitality and events in the US, where I learned what couples there expect: quick replies, clear numbers and a plan they can check at any time. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
-        'Tuscan Promise brings the two together. I answer your messages on your time zone, negotiate with vendors in their language, and stay on site from the first welcome drink to the last shuttle.',
+        'I left Boston for Florence in 2019 and never found a good reason to move back. Tuscany is where I live, work, and buy groceries — not somewhere I fly into for a wedding weekend.',
+        'Before founding Tuscan Promise in 2021, I spent seven years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
+        'Tuscan Promise brings those two worlds together. I live in Oltrarno year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
       ],
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
         { value: 'Florence', label: 'My home base, year-round' },
         { value: 'EN · IT', label: 'On every call and contract' },
-        { value: 'Limited', label: 'Weddings each season' },
+        { value: '8\u2060–\u206010', label: 'Weddings per year' },
       ],
     },
     method: {
@@ -1455,17 +1454,16 @@ const it: Translation = {
       eyebrow: 'Lo Studio',
       title: 'Radici americane, casa in *Toscana*',
       role: 'Founder & Lead Planner',
-      // DRAFT_REPLACE_WITH_REAL — bozza della biografia; adattarla alla storia reale.
       paragraphs: [
-        'Ho lasciato gli Stati Uniti per Firenze e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
-        'Prima di Tuscan Promise ho lavorato nell’ospitalità e negli eventi negli Stati Uniti, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
-        'Tuscan Promise mette insieme queste due cose. Rispondo ai vostri messaggi sul vostro fuso orario, tratto con i fornitori nella loro lingua e resto sul posto dal primo brindisi di benvenuto all’ultima navetta.',
+        'Ho lasciato Boston per Firenze nel 2019 e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
+        'Prima di fondare Tuscan Promise nel 2021 ho lavorato sette anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
+        'Tuscan Promise mette insieme queste due cose. Vivo in Oltrarno tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
       ],
       image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
         { value: 'Firenze', label: 'La mia base, tutto l’anno' },
         { value: 'EN · IT', label: 'In ogni call e contratto' },
-        { value: 'Pochi', label: 'Matrimoni per stagione' },
+        { value: '8\u2060–\u206010', label: 'Matrimoni all’anno' },
       ],
     },
     method: {
