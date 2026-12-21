@@ -1,18 +1,19 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useId, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { EASE } from './EditorialMotion'
 
 interface AccordionItem {
   q: string
   a: string
 }
 
-/** Single-open FAQ accordion with animated height (grid-rows trick). */
+/** Single-open FAQ accordion: hairline rows, a thin rotating plus, smooth height. */
 export function Accordion({ items }: { items: AccordionItem[] }) {
   const [open, setOpen] = useState<number | null>(0)
   const baseId = useId()
 
   return (
-    <div className="border-t border-hairline">
+    <div className="border-t border-charcoal/15">
       {items.map((item, i) => {
         const isOpen = open === i
         const buttonId = `${baseId}-q-${i}`
@@ -24,33 +25,44 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                 id={buttonId}
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={panelId}
+                aria-controls={isOpen ? panelId : undefined}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold md:py-7"
+                className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <span className={`font-serif text-[1.45rem] leading-snug transition-colors md:text-2xl ${isOpen ? 'text-terracotta' : 'text-charcoal group-hover:text-terracotta'}`}>
-                  {item.q}
-                </span>
+                <span className="text-[10.5px] font-medium tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
                 <span
-                  aria-hidden
-                  className={`mt-1 flex size-8 shrink-0 items-center justify-center border transition-all duration-500 ${
-                    isOpen ? 'rotate-45 border-terracotta bg-terracotta text-alabaster' : 'border-hairline text-charcoal group-hover:border-terracotta'
+                  className={`font-serif text-[1.4rem] leading-snug transition-colors duration-300 md:text-[1.6rem] ${
+                    isOpen ? 'text-terracotta' : 'text-charcoal group-hover:text-terracotta'
                   }`}
                 >
-                  <Plus strokeWidth={1.25} className="size-4" />
+                  {item.q}
+                </span>
+                <span aria-hidden className="relative mt-1 size-5 self-center">
+                  <span className="absolute left-0 top-1/2 h-px w-5 bg-charcoal" />
+                  <motion.span
+                    animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="absolute left-1/2 top-0 h-5 w-px bg-charcoal"
+                  />
                 </span>
               </button>
             </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-            >
-              <div className="overflow-hidden" inert={!isOpen}>
-                <p className="max-w-2xl pb-7 pr-12 text-taupe">{item.a}</p>
-              </div>
-            </div>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.55, ease: EASE }}
+                  className="overflow-hidden"
+                >
+                  <p className="max-w-2xl pb-8 pl-[3.5rem] pr-10 text-taupe">{item.a}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )
       })}

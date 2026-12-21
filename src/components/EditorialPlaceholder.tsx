@@ -22,6 +22,8 @@ interface EditorialPlaceholderProps {
   priority?: boolean
   /** Darken the photo with a warm olive/espresso gradient so light text on top stays legible. */
   scrim?: boolean
+  /** `contain` shows the whole photo inside the frame (used by the gallery stepper). */
+  fit?: 'cover' | 'contain'
   className?: string
 }
 
@@ -53,6 +55,7 @@ export function EditorialPlaceholder({
   slot,
   priority = false,
   scrim = false,
+  fit = 'cover',
   className = '',
 }: EditorialPlaceholderProps) {
   const { t, lang } = useLanguage()
@@ -78,7 +81,7 @@ export function EditorialPlaceholder({
           ref={(el) => {
             if (el?.complete && el.naturalWidth > 0) setLoaded(true)
           }}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-opacity duration-700 ease-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
           style={{ objectPosition: def.objectPosition ?? 'center' }}
         />
         {scrim && (
