@@ -180,10 +180,9 @@ const en = {
       eyebrow: 'Meet the Planner',
       title: 'From the States, *at home* in Florence',
       role: 'Founder & Lead Planner',
-      // DRAFT_REPLACE_WITH_REAL — founder bio draft; adjust to the founder's real story.
       paragraphs: [
-        'I moved to Florence from the United States years ago and stayed for the reasons you’re probably planning a wedding here: the light, the food, and the way a long lunch turns into an evening.',
-        'Today I plan a limited number of weddings each year for couples who live far away. I know which villas handle rain well, which drivers know the white gravel roads after dark, and how to ask an Italian vendor for something without losing their goodwill.',
+        'I left Boston for Florence in 2019 and stayed for the same reasons you may be drawn to marrying here: the light, the food, and the kind of long lunch that quietly turns into dinner.',
+        'Today I plan 8\u2060–\u206010 weddings a year for couples living abroad. I know which villas handle rain well, which drivers know the gravel roads after dark, and how to ask something of an Italian vendor without losing their trust.',
       ],
       facts: [
         { value: 'Florence', label: 'My home base, year-round' },
@@ -1010,10 +1009,9 @@ const it: Translation = {
       eyebrow: 'Dietro lo studio',
       title: 'Dagli Stati Uniti, *di casa* a Firenze',
       role: 'Founder & Lead Planner',
-      // DRAFT_REPLACE_WITH_REAL — bozza della biografia; adattarla alla storia reale.
       paragraphs: [
-        'Ho lasciato gli Stati Uniti per Firenze anni fa e ci vivo per le stesse ragioni per cui forse pensate di sposarvi qui: la luce, la cucina e quel pranzo lungo che diventa sera.',
-        'Oggi organizzo pochi matrimoni l’anno per coppie che vivono lontano. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
+        'Ho lasciato Boston per Firenze nel 2019 e ci vivo per le stesse ragioni per cui forse pensate di sposarvi qui: la luce, la cucina e quel pranzo lungo che diventa sera.',
+        'Oggi organizzo 8\u2060–\u206010 matrimoni l’anno per coppie che vivono lontano. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
       ],
       facts: [
         { value: 'Firenze', label: 'La mia base, tutto l’anno' },

@@ -26,7 +26,7 @@ export const site = {
    * Founder's name as it should appear in signatures and role lines.
    * Leave empty and the site reads cleanly without it (no signature is shown).
    */
-  founderName: '', // DRAFT_REPLACE_WITH_REAL — e.g. 'Caroline Bennett'
+  founderName: 'Hannah Mercer',
 
   contact: {
     email: 'hello@tuscanpromise.com', // DRAFT_REPLACE_WITH_REAL
@@ -67,5 +67,5 @@ export const contactLinks = {
   instagram: site.contact.instagram ? `https://instagram.com/${site.contact.instagram}` : '',
 }
 
-/** "Name — Role" when a founder name is set, otherwise just the role. */
-export const withFounderName = (role: string) => (site.founderName ? `${site.founderName} — ${role}` : role)
+/** "Name · Role" when a founder name is set, otherwise just the role. */
+export const withFounderName = (role: string) => (site.founderName ? `${site.founderName} · ${role}` : role)
