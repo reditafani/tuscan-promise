@@ -15,14 +15,14 @@ export function SectionHeading({ eyebrow, title, intro, tone = 'light', align = 
   const dark = tone === 'dark'
   return (
     <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : ''} ${className}`}>
-      <Eyebrow className={dark ? 'text-gold' : 'text-terracotta-ink'} rule>
+      <Eyebrow className={dark ? 'text-cipria' : 'text-vino'} rule>
         {eyebrow}
       </Eyebrow>
-      <h2 className={`display-lg mt-6 ${dark ? 'text-alabaster' : 'text-charcoal'}`}>
-        <RichText text={title} emClassName={dark ? 'text-gold' : 'text-terracotta'} />
+      <h2 className={`display-lg mt-6 ${dark ? 'text-perla' : 'text-inchiostro'}`}>
+        <RichText text={title} emClassName={dark ? 'text-cipria' : 'text-vino'} />
       </h2>
       {intro && (
-        <p className={`mt-6 ${align === 'center' ? 'mx-auto' : ''} max-w-2xl ${dark ? 'text-alabaster/70' : 'text-taupe'}`}>{intro}</p>
+        <p className={`mt-6 ${align === 'center' ? 'mx-auto' : ''} max-w-2xl ${dark ? 'text-perla/75' : 'text-tortora-scuro'}`}>{intro}</p>
       )}
     </div>
   )

@@ -22,9 +22,9 @@ type ButtonProps = BaseProps &
   )
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-terracotta text-alabaster border-terracotta hover:bg-terracotta-dark hover:border-terracotta-dark',
-  'ghost-light': 'bg-transparent text-alabaster border-alabaster/40 hover:border-alabaster hover:bg-alabaster/5',
-  'ghost-dark': 'bg-transparent text-charcoal border-charcoal/30 hover:border-charcoal hover:bg-charcoal/[0.03]',
+  primary: 'bg-vino text-perla border-vino hover:bg-vino-scuro hover:border-vino-scuro',
+  'ghost-light': 'bg-transparent text-perla border-perla/40 hover:border-perla hover:bg-perla/5',
+  'ghost-dark': 'bg-transparent text-inchiostro border-inchiostro/30 hover:border-inchiostro hover:bg-inchiostro/[0.03]',
 }
 
 const sizes = {
@@ -34,7 +34,7 @@ const sizes = {
 
 export function Button(props: ButtonProps) {
   const { children, variant = 'primary', size = 'md', arrow = size === 'md', className = '' } = props
-  const classes = `group inline-flex items-center justify-center label-caps rounded-none border text-center transition-colors sm:whitespace-nowrap duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-70 ${sizes[size]} ${variants[variant]} ${className}`
+  const classes = `group inline-flex items-center justify-center label-caps rounded-none border text-center transition-colors sm:whitespace-nowrap duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento disabled:cursor-wait disabled:opacity-70 ${sizes[size]} ${variants[variant]} ${className}`
 
   const content = (
     <>

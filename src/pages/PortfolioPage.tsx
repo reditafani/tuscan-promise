@@ -35,24 +35,24 @@ function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProp
   // while headings and paragraphs keep valid markup.
   const caption = (
     <div className={variant === 'feature' ? 'lg:pb-2' : 'mt-6'}>
-      <p className="eyebrow flex items-center gap-3 text-terracotta-ink">
-        <span className="text-gold-ink">{pad(index + 1)}</span>
+      <p className="eyebrow flex items-center gap-3 text-vino">
+        <span className="text-tortora-scuro">{pad(index + 1)}</span>
         <span aria-hidden className="h-px w-6 bg-hairline" />
         {wedding.location} · {wedding.season}
       </p>
-      <h2 className={`mt-4 text-charcoal transition-colors duration-500 group-hover:text-terracotta ${variant === 'feature' ? 'display-md' : 'heading-md'}`}>
+      <h2 className={`mt-4 text-inchiostro transition-colors duration-500 group-hover:text-vino ${variant === 'feature' ? 'display-md' : 'heading-md'}`}>
         <button
           type="button"
           onClick={() => onOpen(wedding.slug)}
           aria-haspopup="dialog"
-          className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-1 focus-visible:after:outline-offset-8 focus-visible:after:outline-gold"
+          className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-1 focus-visible:after:outline-offset-8 focus-visible:after:outline-accento"
         >
           {wedding.couple}
         </button>
       </h2>
-      <p className="accent mt-1 text-taupe">{wedding.venue}</p>
-      <p className="mt-4 max-w-sm text-[14px] text-taupe">{wedding.excerpt}</p>
-      <span aria-hidden className="label-caps mt-6 inline-flex items-center gap-3 text-charcoal">
+      <p className="accent mt-1 text-tortora-scuro">{wedding.venue}</p>
+      <p className="mt-4 max-w-sm text-[14px] text-tortora-scuro">{wedding.excerpt}</p>
+      <span aria-hidden className="label-caps mt-6 inline-flex items-center gap-3 text-inchiostro">
         <span className="link-underline">{cta}</span>
         <ArrowUpRight strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
@@ -62,7 +62,7 @@ function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProp
   const frame = (ratio: string) => (
     <div className="overflow-hidden">
       <div className="transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-        <EditorialPlaceholder ratio={ratio} label={wedding.image} tone="stone" slot={slot} />
+        <EditorialPlaceholder ratio={ratio} label={wedding.image} tone="light" slot={slot} />
       </div>
     </div>
   )
@@ -156,7 +156,7 @@ export default function PortfolioPage() {
           <div
             role="group"
             aria-label={p.filters.label}
-            className="animate-rise -mx-6 mt-16 flex gap-8 overflow-x-auto border-b border-charcoal/15 px-6 [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_82%,transparent)] md:mx-0 md:gap-12 md:px-0"
+            className="animate-rise -mx-6 mt-16 flex gap-8 overflow-x-auto border-b border-inchiostro/15 px-6 [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_82%,transparent)] md:mx-0 md:gap-12 md:px-0"
             style={{ animationDelay: '360ms' }}
           >
             {FILTERS.map((f) => {
@@ -167,17 +167,17 @@ export default function PortfolioPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(f)}
-                  className={`label-caps relative flex shrink-0 cursor-pointer items-baseline gap-2 pb-4 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                    active ? 'text-charcoal' : 'text-taupe hover:text-charcoal'
+                  className={`label-caps relative flex shrink-0 cursor-pointer items-baseline gap-2 pb-4 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accento ${
+                    active ? 'text-inchiostro' : 'text-tortora-scuro hover:text-inchiostro'
                   }`}
                 >
                   {p.filters[f]}
-                  <sup className={`font-serif text-[13px] tracking-normal tabular-nums ${active ? 'text-terracotta-ink' : 'text-taupe'}`}>{count(f)}</sup>
+                  <sup className={`font-serif text-[13px] tracking-normal tabular-nums ${active ? 'text-vino' : 'text-tortora-scuro'}`}>{count(f)}</sup>
                   {active && (
                     <motion.span
                       layoutId="filter-underline"
                       transition={{ duration: 0.6, ease: EASE }}
-                      className="absolute inset-x-0 -bottom-px h-px bg-charcoal"
+                      className="absolute inset-x-0 -bottom-px h-px bg-inchiostro"
                     />
                   )}
                 </button>
@@ -187,7 +187,7 @@ export default function PortfolioPage() {
         </LayoutGroup>
       </PageHeader>
 
-      <section className="section-y bg-alabaster">
+      <section className="section-y bg-calce">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <AnimatePresence mode="wait">
             <motion.div

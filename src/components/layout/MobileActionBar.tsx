@@ -34,16 +34,16 @@ export function MobileActionBar() {
           animate={{ y: 0 }}
           exit={{ y: '110%' }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-alabaster/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-calce/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden"
         >
           <div className="mx-auto flex max-w-xl items-center justify-between gap-4 px-5">
             <span className="flex min-w-0 items-center gap-3">
-              <Monogram className="text-xl text-charcoal" />
-              <span className="eyebrow hidden truncate text-taupe min-[480px]:block">{t.ui.stickyNote}</span>
+              <Monogram className="text-xl text-inchiostro" />
+              <span className="eyebrow hidden truncate text-tortora-scuro min-[480px]:block">{t.ui.stickyNote}</span>
             </span>
             <Link
               to={routes.inquire}
-              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-terracotta label-caps px-4 py-3 text-alabaster min-[480px]:flex-none transition-colors hover:bg-terracotta-dark focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-vino label-caps px-4 py-3 text-perla min-[480px]:flex-none transition-colors hover:bg-vino-scuro focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento"
             >
               {t.ui.stickyCta}
               <ArrowRight aria-hidden strokeWidth={1.25} className="size-3.5" />

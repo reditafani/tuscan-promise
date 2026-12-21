@@ -19,32 +19,32 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
   const { t } = useLanguage()
 
   return (
-    <header className={`border-b border-hairline bg-sand ${className}`}>
+    <header className={`border-b border-hairline bg-tortora ${className}`}>
       <div className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16">
         <nav aria-label={t.ui.breadcrumb} className="animate-rise">
-          <ol className="eyebrow flex items-center gap-3 text-taupe">
+          <ol className="eyebrow flex items-center gap-3 text-tortora-scuro">
             <li>
-              <Link to={routes.home} className="transition-colors hover:text-charcoal">
+              <Link to={routes.home} className="transition-colors hover:text-inchiostro">
                 {t.nav.links.home}
               </Link>
             </li>
-            <li aria-hidden className="h-px w-5 bg-gold" />
-            <li aria-current="page" className="text-charcoal">
+            <li aria-hidden className="h-px w-5 bg-vino" />
+            <li aria-current="page" className="text-inchiostro">
               {eyebrow}
             </li>
           </ol>
         </nav>
         <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:items-end">
           <div className="animate-rise lg:col-span-7" style={{ animationDelay: '120ms' }}>
-            <Eyebrow className="text-terracotta-ink" rule>
+            <Eyebrow className="text-vino" rule>
               {eyebrow}
             </Eyebrow>
-            <h1 className="display-xl mt-7 text-charcoal">
-              <RichText text={title} emClassName="text-terracotta" />
+            <h1 className="display-xl mt-7 text-inchiostro">
+              <RichText text={title} emClassName="text-vino" />
             </h1>
           </div>
           <p
-            className="animate-rise text-taupe lg:col-span-4 lg:col-start-9 lg:border-l lg:border-hairline lg:pl-8"
+            className="animate-rise text-tortora-scuro lg:col-span-4 lg:col-start-9 lg:border-l lg:border-hairline lg:pl-8"
             style={{ animationDelay: '240ms' }}
           >
             {intro}

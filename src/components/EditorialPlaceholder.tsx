@@ -3,14 +3,14 @@ import { useState } from 'react'
 import { imageSrc, images, type ImageSlot } from '../data/images'
 import { useLanguage } from '../i18n/LanguageContext'
 
-type Tone = 'stone' | 'olive'
+type Tone = 'light' | 'dark'
 
 interface EditorialPlaceholderProps {
   /** Intended photo ratio, e.g. "16:9" or "4:5". Shown as a badge and used for sizing. */
   ratio: string
   /** What photograph belongs in this frame. */
   label: string
-  /** `stone` for light sections, `olive` for dark sections. */
+  /** `light` for light bands, `dark` for dark bands. */
   tone?: Tone
   /** Fill the parent instead of sizing by `ratio` (e.g. hero backdrop). */
   fill?: boolean
@@ -20,36 +20,38 @@ interface EditorialPlaceholderProps {
   slot?: ImageSlot
   /** Above-the-fold photo: load eagerly with high fetch priority. */
   priority?: boolean
-  /** Darken the photo with a warm olive/espresso gradient so light text on top stays legible. */
+  /** Darken the photo with a Verde Bosco Notte gradient so light text on top stays legible. */
   scrim?: boolean
   /** `contain` shows the whole photo inside the frame (used by the gallery stepper). */
   fit?: 'cover' | 'contain'
   className?: string
 }
 
-const tones: Record<Tone, { surface: string; frame: string; ink: string; badge: string; texture: string }> = {
-  stone: {
-    surface: 'bg-stone',
-    frame: 'border-[#CDBCA6]',
-    ink: 'text-taupe',
-    badge: 'border-[#CDBCA6] text-taupe bg-stone/80',
+const tones: Record<Tone, { surface: string; frame: string; tick: string; ink: string; badge: string; texture: string }> = {
+  light: {
+    surface: 'bg-velo',
+    frame: 'border-tortora-scuro/30',
+    tick: 'border-vino/50',
+    ink: 'text-tortora-scuro',
+    badge: 'border-tortora-scuro/30 text-tortora-scuro bg-velo/80',
     texture:
-      'radial-gradient(120% 90% at 30% 20%, rgba(250,246,240,0.55) 0%, rgba(250,246,240,0) 60%), repeating-linear-gradient(135deg, rgba(99,93,85,0.05) 0 1px, transparent 1px 14px)',
+      'radial-gradient(120% 90% at 30% 20%, rgba(249,248,248,0.55) 0%, rgba(249,248,248,0) 60%), repeating-linear-gradient(135deg, rgba(93,85,84,0.05) 0 1px, transparent 1px 14px)',
   },
-  olive: {
-    surface: 'bg-olive-umber',
-    frame: 'border-alabaster/15',
-    ink: 'text-alabaster/60',
-    badge: 'border-alabaster/20 text-alabaster/70 bg-olive-umber/70',
+  dark: {
+    surface: 'bg-bosco-velo',
+    frame: 'border-perla/15',
+    tick: 'border-cipria/70',
+    ink: 'text-perla/75',
+    badge: 'border-perla/20 text-perla/75 bg-bosco-velo/70',
     texture:
-      'radial-gradient(110% 80% at 70% 30%, rgba(196,154,91,0.10) 0%, rgba(196,154,91,0) 60%), repeating-linear-gradient(135deg, rgba(250,246,240,0.035) 0 1px, transparent 1px 16px)',
+      'radial-gradient(110% 80% at 70% 30%, rgba(206,181,167,0.10) 0%, rgba(206,181,167,0) 60%), repeating-linear-gradient(135deg, rgba(247,245,244,0.035) 0 1px, transparent 1px 16px)',
   },
 }
 
 export function EditorialPlaceholder({
   ratio,
   label,
-  tone = 'stone',
+  tone = 'light',
   fill = false,
   labelPosition = 'center',
   slot,
@@ -87,7 +89,7 @@ export function EditorialPlaceholder({
         {scrim && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(54,42,34,0.66)_0%,rgba(38,41,34,0.4)_40%,rgba(38,41,34,0.42)_62%,rgba(54,42,34,0.8)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(24,38,31,0.66)_0%,rgba(24,38,31,0.4)_40%,rgba(24,38,31,0.42)_62%,rgba(24,38,31,0.8)_100%)]"
           />
         )}
       </figure>
@@ -108,7 +110,7 @@ export function EditorialPlaceholder({
       <div aria-hidden className={`absolute inset-3 border sm:inset-4 ${s.frame}`}>
         {(['-left-px -top-px border-l border-t', '-right-px -top-px border-r border-t', '-bottom-px -left-px border-b border-l', '-bottom-px -right-px border-b border-r'] as const).map(
           (pos) => (
-            <span key={pos} className={`absolute size-3 border-gold/70 ${pos}`} />
+            <span key={pos} className={`absolute size-3 ${s.tick} ${pos}`} />
           ),
         )}
       </div>
