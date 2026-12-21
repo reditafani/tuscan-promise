@@ -13,8 +13,8 @@ export default function NotFoundPage() {
   return (
     <section className="flex min-h-[70vh] items-center bg-sand py-24">
       <div className="animate-rise mx-auto max-w-2xl px-6 text-center">
-        <Eyebrow className="text-terracotta">{n.eyebrow}</Eyebrow>
-        <h1 className="mt-6 text-5xl leading-[1.04] text-charcoal md:text-7xl">
+        <Eyebrow className="text-terracotta-ink" rule>{n.eyebrow}</Eyebrow>
+        <h1 className="display-xl mt-6 text-charcoal">
           <RichText text={n.title} emClassName="text-terracotta" />
         </h1>
         <p className="mx-auto mt-6 max-w-md text-taupe">{n.text}</p>

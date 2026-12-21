@@ -60,7 +60,7 @@ export function Header() {
                     <NavLink
                       to={routes[key]}
                       className={({ isActive }) =>
-                        `group relative py-2 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-opacity duration-300 ${
+                        `label-caps group relative whitespace-nowrap py-2 transition-opacity duration-300 ${
                           isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
                         }`
                       }
@@ -85,7 +85,7 @@ export function Header() {
             <LanguageSwitcher tone={transparent ? 'light' : 'dark'} />
             <Link
               to={routes.inquire}
-              className={`whitespace-nowrap rounded-none border px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+              className={`label-caps whitespace-nowrap rounded-none border px-5 py-2.5 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold ${
                 transparent
                   ? 'border-alabaster/50 text-alabaster hover:border-alabaster hover:bg-alabaster hover:text-charcoal'
                   : 'border-terracotta bg-terracotta text-alabaster hover:border-terracotta-dark hover:bg-terracotta-dark'

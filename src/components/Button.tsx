@@ -34,7 +34,7 @@ const sizes = {
 
 export function Button(props: ButtonProps) {
   const { children, variant = 'primary', size = 'md', arrow = size === 'md', className = '' } = props
-  const classes = `group inline-flex items-center justify-center rounded-none border text-[11px] font-semibold text-center uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-70 ${sizes[size]} ${variants[variant]} ${className}`
+  const classes = `group inline-flex items-center justify-center label-caps rounded-none border text-center transition-colors sm:whitespace-nowrap duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-70 ${sizes[size]} ${variants[variant]} ${className}`
 
   const content = (
     <>

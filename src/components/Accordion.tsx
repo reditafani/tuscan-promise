@@ -29,9 +29,9 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <span className="text-[10.5px] font-medium tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="index text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
                 <span
-                  className={`font-serif text-[1.4rem] leading-snug transition-colors duration-300 md:text-[1.6rem] ${
+                  className={`heading-sm transition-colors duration-300 ${
                     isOpen ? 'text-terracotta' : 'text-charcoal group-hover:text-terracotta'
                   }`}
                 >

@@ -36,10 +36,10 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
         </nav>
         <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:items-end">
           <div className="animate-rise lg:col-span-7" style={{ animationDelay: '120ms' }}>
-            <Eyebrow className="text-terracotta" rule>
+            <Eyebrow className="text-terracotta-ink" rule>
               {eyebrow}
             </Eyebrow>
-            <h1 className="display-xl mt-7 font-light text-charcoal">
+            <h1 className="display-xl mt-7 text-charcoal">
               <RichText text={title} emClassName="text-terracotta" />
             </h1>
           </div>

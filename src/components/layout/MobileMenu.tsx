@@ -73,7 +73,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   >
                     {({ isActive }) => (
                       <>
-                        <span className="w-6 font-sans text-[10.5px] font-medium tracking-[0.2em] text-gold">
+                        <span className="index w-6 text-gold-ink">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span
@@ -102,10 +102,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               <LanguageSwitcher tone="dark" />
             </div>
             <div className="mt-6 border-t border-hairline pt-6">
-              <p className="eyebrow text-terracotta">{t.ui.liveTime}</p>
+              <p className="eyebrow text-terracotta-ink">{t.ui.liveTime}</p>
               <DualClock tone="dark" className="mt-3" />
-              <p className="mt-4 text-[13px] text-taupe">{t.nav.menuNote.hours}</p>
-              <a href={contactLinks.email} className="link-underline mt-4 inline-block text-[13px] text-charcoal">
+              <p className="meta mt-4 text-taupe">{t.nav.menuNote.hours}</p>
+              <a href={contactLinks.email} className="link-underline meta mt-4 inline-block text-charcoal">
                 {site.contact.email}
               </a>
             </div>

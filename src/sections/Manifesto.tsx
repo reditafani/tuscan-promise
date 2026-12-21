@@ -10,9 +10,9 @@ export function Manifesto() {
   const m = t.home.manifesto
 
   return (
-    <section className="bg-alabaster py-24 md:py-32 lg:py-40">
+    <section className="bg-alabaster section-y">
       <div className="mx-auto grid max-w-7xl gap-20 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
-        <div className="relative mx-auto w-full max-w-md self-start lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-md self-start lg:sticky lg:top-28 lg:col-span-5 lg:mb-16 lg:max-w-none">
           <ImageReveal>
             <EditorialPlaceholder ratio="4:5" label={m.image} tone="stone" slot="manifesto" />
           </ImageReveal>
@@ -22,7 +22,7 @@ export function Manifesto() {
             <div className="border border-alabaster bg-alabaster p-2">
               <EditorialPlaceholder ratio="4:5" label={m.image} tone="stone" slot="service-partial" />
             </div>
-            <p className="mt-3 flex items-center gap-3 font-serif text-[15px] italic text-taupe">
+            <p className="accent mt-3 flex items-center gap-3 text-[15px] text-taupe">
               <span aria-hidden className="h-px w-6 bg-gold" />
               {m.signature}
             </p>
@@ -31,7 +31,7 @@ export function Manifesto() {
 
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-10 xl:col-span-5 xl:col-start-8">
           <Reveal>
-            <Eyebrow className="text-terracotta" rule>
+            <Eyebrow className="text-terracotta-ink" rule>
               {m.eyebrow}
             </Eyebrow>
             <h2 className="display-lg mt-7 text-charcoal">
@@ -40,7 +40,7 @@ export function Manifesto() {
           </Reveal>
 
           <Reveal delay={120}>
-            <p className="mt-10 font-serif text-[1.45rem] leading-[1.45] text-charcoal md:text-[1.6rem]">{m.paragraphs[0]}</p>
+            <p className="lead mt-10 text-charcoal">{m.paragraphs[0]}</p>
           </Reveal>
           <div className="mt-7 space-y-5 text-taupe">
             {m.paragraphs.slice(1).map((p, i) => (
@@ -51,13 +51,13 @@ export function Manifesto() {
           </div>
 
           <Reveal delay={240}>
-            <p className="mt-10 font-serif text-2xl italic text-charcoal lg:hidden">— {m.signature}</p>
+            <p className="accent mt-10 text-2xl text-charcoal lg:hidden">— {m.signature}</p>
             <ul className="mt-12 border-t border-charcoal/15">
               {m.pillars.map((pillar, i) => (
-                <li key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-hairline py-5 sm:grid-cols-[2.5rem_1fr_1.2fr]">
-                  <span className="pt-1 text-[10px] font-medium tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="font-serif text-xl leading-tight text-charcoal">{pillar.title}</p>
-                  <p className="col-start-2 mt-1 text-[13px] leading-relaxed text-taupe sm:col-start-3 sm:mt-0">{pillar.text}</p>
+                <li key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-hairline py-5 sm:grid-cols-[2.5rem_1.15fr_1fr]">
+                  <span className="index pt-1 text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="heading-sm text-charcoal">{pillar.title}</p>
+                  <p className="meta col-start-2 mt-1 text-taupe sm:col-start-3 sm:mt-0">{pillar.text}</p>
                 </li>
               ))}
             </ul>

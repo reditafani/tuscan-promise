@@ -31,21 +31,30 @@ interface EntryProps {
 
 function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProps) {
   const slot = weddingImages[wedding.slug]?.cover
+  // Stretched-button pattern: the title's button covers the whole entry, so the card stays one click target
+  // while headings and paragraphs keep valid markup.
   const caption = (
     <div className={variant === 'feature' ? 'lg:pb-2' : 'mt-6'}>
-      <p className="eyebrow flex items-center gap-3 text-terracotta">
-        <span className="text-gold">{pad(index + 1)}</span>
+      <p className="eyebrow flex items-center gap-3 text-terracotta-ink">
+        <span className="text-gold-ink">{pad(index + 1)}</span>
         <span aria-hidden className="h-px w-6 bg-hairline" />
         {wedding.location} · {wedding.season}
       </p>
-      <h2 className={`mt-4 leading-[1.05] text-charcoal transition-colors duration-500 group-hover:text-terracotta ${variant === 'feature' ? 'display-md' : 'text-[2rem]'}`}>
-        {wedding.couple}
+      <h2 className={`mt-4 text-charcoal transition-colors duration-500 group-hover:text-terracotta ${variant === 'feature' ? 'display-md' : 'heading-md'}`}>
+        <button
+          type="button"
+          onClick={() => onOpen(wedding.slug)}
+          aria-haspopup="dialog"
+          className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-1 focus-visible:after:outline-offset-8 focus-visible:after:outline-gold"
+        >
+          {wedding.couple}
+        </button>
       </h2>
-      <p className="mt-1 font-serif text-lg italic text-taupe">{wedding.venue}</p>
+      <p className="accent mt-1 text-taupe">{wedding.venue}</p>
       <p className="mt-4 max-w-sm text-[14px] text-taupe">{wedding.excerpt}</p>
-      <span className="mt-6 inline-flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-charcoal">
+      <span aria-hidden className="label-caps mt-6 inline-flex items-center gap-3 text-charcoal">
         <span className="link-underline">{cta}</span>
-        <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
     </div>
   )
@@ -59,12 +68,7 @@ function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProp
   )
 
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(wedding.slug)}
-      aria-haspopup="dialog"
-      className="group block w-full cursor-pointer text-left focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-gold"
-    >
+    <article className="group relative">
       {variant === 'feature' ? (
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <ImageReveal from={flip ? 'right' : 'left'} className={`lg:col-span-8 ${flip ? 'lg:order-2 lg:col-start-5' : ''}`}>
@@ -79,7 +83,7 @@ function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProp
           <div className="border-t border-hairline">{caption}</div>
         </>
       )}
-    </button>
+    </article>
   )
 }
 
@@ -132,13 +136,16 @@ export default function PortfolioPage() {
   const visible = filter === 'all' ? p.weddings : p.weddings.filter((w) => w.category === filter)
   const count = (f: Filter) => (f === 'all' ? p.weddings.length : p.weddings.filter((w) => w.category === f).length)
 
-  // Magazine rhythm: a wide feature, then an offset pair, repeated.
-  const rows: { kind: 'feature' | 'pair'; items: { wedding: Wedding; index: number }[] }[] = []
-  for (let i = 0; i < visible.length; ) {
-    rows.push({ kind: 'feature', items: [{ wedding: visible[i], index: i }] })
+  // Magazine rhythm: a wide feature, then an offset pair, repeated. A lone leftover is promoted to a
+  // feature so no half-width card is ever orphaned. Numbers follow the full collection, as on Home.
+  const numbered = visible.map((wedding) => ({ wedding, index: p.weddings.indexOf(wedding) }))
+  const rows: { kind: 'feature' | 'pair'; items: typeof numbered }[] = []
+  for (let i = 0; i < numbered.length; ) {
+    rows.push({ kind: 'feature', items: [numbered[i]] })
     i += 1
-    const pair = visible.slice(i, i + 2).map((wedding, k) => ({ wedding, index: i + k }))
-    if (pair.length) rows.push({ kind: 'pair', items: pair })
+    const pair = numbered.slice(i, i + 2)
+    if (pair.length === 2) rows.push({ kind: 'pair', items: pair })
+    else if (pair.length === 1) rows.push({ kind: 'feature', items: pair })
     i += 2
   }
 
@@ -149,7 +156,7 @@ export default function PortfolioPage() {
           <div
             role="group"
             aria-label={p.filters.label}
-            className="animate-rise -mx-6 mt-16 flex gap-8 overflow-x-auto border-b border-charcoal/15 px-6 [scrollbar-width:none] md:mx-0 md:gap-12 md:px-0"
+            className="animate-rise -mx-6 mt-16 flex gap-8 overflow-x-auto border-b border-charcoal/15 px-6 [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_82%,transparent)] md:mx-0 md:gap-12 md:px-0"
             style={{ animationDelay: '360ms' }}
           >
             {FILTERS.map((f) => {
@@ -160,12 +167,12 @@ export default function PortfolioPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(f)}
-                  className={`relative flex shrink-0 cursor-pointer items-baseline gap-2 pb-4 text-[10.5px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  className={`label-caps relative flex shrink-0 cursor-pointer items-baseline gap-2 pb-4 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                     active ? 'text-charcoal' : 'text-taupe hover:text-charcoal'
                   }`}
                 >
                   {p.filters[f]}
-                  <sup className={`font-serif text-[13px] tracking-normal ${active ? 'text-terracotta' : 'text-taupe/70'}`}>{count(f)}</sup>
+                  <sup className={`font-serif text-[13px] tracking-normal tabular-nums ${active ? 'text-terracotta-ink' : 'text-taupe'}`}>{count(f)}</sup>
                   {active && (
                     <motion.span
                       layoutId="filter-underline"
@@ -180,7 +187,7 @@ export default function PortfolioPage() {
         </LayoutGroup>
       </PageHeader>
 
-      <section className="bg-alabaster py-20 md:py-28 lg:py-32">
+      <section className="section-y bg-alabaster">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <AnimatePresence mode="wait">
             <motion.div
@@ -201,7 +208,7 @@ export default function PortfolioPage() {
                       cta={p.cardCta}
                       onOpen={openWedding}
                       variant="feature"
-                      flip={r % 4 === 2}
+                      flip={rows.slice(0, r).filter((row) => row.kind === 'feature').length % 2 === 1}
                     />
                   </Reveal>
                 ) : (
