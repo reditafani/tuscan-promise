@@ -107,7 +107,7 @@ export default function InquirePage() {
       {/* ── Left: invitation ── */}
       <aside className={`bg-alabaster px-6 pb-16 pt-12 md:px-10 md:pt-16 ${EDGE_LEFT}`}>
         <div className="lg:sticky lg:top-28">
-          <nav aria-label="Breadcrumb" className="animate-rise">
+          <nav aria-label={t.ui.breadcrumb} className="animate-rise">
             <ol className="eyebrow flex items-center gap-3 text-taupe">
               <li>
                 <Link to={routes.home} className="transition-colors hover:text-charcoal">

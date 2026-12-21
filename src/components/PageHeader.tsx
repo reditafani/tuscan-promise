@@ -21,7 +21,7 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
   return (
     <header className={`border-b border-hairline bg-sand ${className}`}>
       <div className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16">
-        <nav aria-label="Breadcrumb" className="animate-rise">
+        <nav aria-label={t.ui.breadcrumb} className="animate-rise">
           <ol className="eyebrow flex items-center gap-3 text-taupe">
             <li>
               <Link to={routes.home} className="transition-colors hover:text-charcoal">
