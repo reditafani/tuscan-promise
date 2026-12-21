@@ -107,7 +107,7 @@ export default function InquirePage() {
       {/* ── Left: invitation ── */}
       <aside className={`bg-alabaster px-6 pb-16 pt-12 md:px-10 md:pt-16 ${EDGE_LEFT}`}>
         <div className="lg:sticky lg:top-28">
-          <nav aria-label="Breadcrumb" className="animate-rise">
+          <nav aria-label={t.ui.breadcrumb} className="animate-rise">
             <ol className="eyebrow flex items-center gap-3 text-taupe">
               <li>
                 <Link to={routes.home} className="transition-colors hover:text-charcoal">
@@ -163,10 +163,13 @@ export default function InquirePage() {
             </ContactRow>
           </dl>
 
-          <blockquote className="lead mt-14 hidden max-w-sm font-light italic text-charcoal lg:block">
-            <span aria-hidden className="mb-5 block h-px w-12 bg-gold" />
-            “{p.intro.quote}”
-          </blockquote>
+          <figure className="mt-14 hidden max-w-sm lg:block">
+            <blockquote className="lead font-light italic text-charcoal">
+              <span aria-hidden className="mb-5 block h-px w-12 bg-gold" />
+              “{p.intro.quote}”
+            </blockquote>
+            <figcaption className="eyebrow mt-5 text-taupe">{p.intro.quoteAuthor}</figcaption>
+          </figure>
         </div>
       </aside>
 

@@ -39,11 +39,11 @@ export function MobileActionBar() {
           <div className="mx-auto flex max-w-xl items-center justify-between gap-4 px-5">
             <span className="flex min-w-0 items-center gap-3">
               <Monogram className="text-xl text-charcoal" />
-              <span className="eyebrow hidden truncate text-taupe min-[440px]:block">{t.home.closing.eyebrow}</span>
+              <span className="eyebrow hidden truncate text-taupe min-[480px]:block">{t.ui.stickyNote}</span>
             </span>
             <Link
               to={routes.inquire}
-              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-terracotta label-caps px-4 py-3 text-alabaster min-[440px]:flex-none transition-colors hover:bg-terracotta-dark focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="inline-flex flex-1 shrink-0 items-center justify-center gap-2 rounded-none bg-terracotta label-caps px-4 py-3 text-alabaster min-[480px]:flex-none transition-colors hover:bg-terracotta-dark focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               {t.ui.stickyCta}
               <ArrowRight aria-hidden strokeWidth={1.25} className="size-3.5" />

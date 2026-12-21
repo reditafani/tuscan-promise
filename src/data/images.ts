@@ -48,8 +48,8 @@ export const images: Record<ImageSlot, ImageDef> = {
     aspectRatio: '16:9',
     objectPosition: 'center 60%',
     alt: {
-      en: "A cypress-lined road winding through the hills of the Val d'Orcia",
-      it: "Una strada di cipressi tra le colline della Val d'Orcia",
+      en: "A cypress-lined road winding through the hills of the Val d’Orcia",
+      it: "Una strada di cipressi tra le colline della Val d’Orcia",
     },
   },
   // Source: https://www.pexels.com/photo/close-up-of-a-plate-with-a-napkin-and-fresh-fruit-22469106/ · Photo by Polina Semernina
