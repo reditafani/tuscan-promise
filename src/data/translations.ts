@@ -635,7 +635,7 @@ const en = {
       facts: [
         { value: 'Florence', label: 'My home base, year-round' },
         { value: 'EN · IT', label: 'On every call and contract' },
-        { value: '8\u2060–\u206010', label: 'Weddings per year' },
+        { value: '8\u2060–\u206010', label: 'Weddings a year' },
       ],
     },
     method: {
@@ -1463,7 +1463,7 @@ const it: Translation = {
       facts: [
         { value: 'Firenze', label: 'La mia base, tutto l’anno' },
         { value: 'EN · IT', label: 'In ogni call e contratto' },
-        { value: '8\u2060–\u206010', label: 'Matrimoni all’anno' },
+        { value: '8\u2060–\u206010', label: 'Matrimoni l’anno' },
       ],
     },
     method: {
