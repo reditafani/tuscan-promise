@@ -27,6 +27,7 @@ Unknown routes show a bilingual 404. `public/_redirects` makes client-side route
 | --- | --- |
 | `src/data/translations.ts` | **All copy, EN + IT**, grouped by page. Wrap words in `*asterisks*` to italicise them in headings. Portfolio weddings live here too (`featured: true` shows one on Home). |
 | `src/data/site.ts` | Routes, nav order and studio settings: `founderName`, contact email / WhatsApp / Instagram, `showPressStrip` (press logos vs. editorial highlights), optional `startingFees` per collection. |
+| `src/data/images.ts` + `src/assets/images/` | Photo slots (bilingual alt text, crop position). Drop a file named after the slot (e.g. `hero.webp`) into `src/assets/images/` to replace a photo; a missing file falls back to the placeholder frame. Current photos are temporary Pexels stock — sources in `src/assets/images/README.md`. |
 | `src/lib/inquiry.ts` | Form fields, validation, and `submitInquiry()` — currently a stand-in; connect it to Netlify Forms, Formspree or a CRM. |
 | `src/index.css` | Palette, fonts and animation tokens (`@theme`). |
 | `src/components/` | Shared UI: `EditorialPlaceholder`, `Button`, `CtaBanner`, `PageHeader`, `Accordion`, `WeddingDrawer`… |

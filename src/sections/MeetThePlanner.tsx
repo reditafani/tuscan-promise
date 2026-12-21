@@ -15,7 +15,7 @@ export function MeetThePlanner() {
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
         <Reveal className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div aria-hidden className="absolute -left-5 -top-5 hidden h-full w-full border border-terracotta/40 sm:block" />
-          <EditorialPlaceholder ratio="4:5" label={p.image} tone="stone" className="relative" />
+          <EditorialPlaceholder ratio="4:5" label={p.image} tone="stone" className="relative" slot="about-founder" />
         </Reveal>
 
         <div className="lg:col-span-6 lg:col-start-7">

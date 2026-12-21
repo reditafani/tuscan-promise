@@ -39,7 +39,7 @@ export default function AboutPage() {
           <div className="mt-12 grid items-center gap-16 md:mt-16 lg:grid-cols-12 lg:gap-10">
             <div className="animate-rise relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none" style={{ animationDelay: '120ms' }}>
               <div aria-hidden className="absolute -bottom-5 -right-5 hidden h-full w-full border border-terracotta/40 sm:block" />
-              <EditorialPlaceholder ratio="4:5" label={p.hero.image} tone="stone" className="relative" />
+              <EditorialPlaceholder ratio="4:5" label={p.hero.image} tone="stone" className="relative" slot="about-founder" priority />
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7">
@@ -114,7 +114,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal className="mt-16 md:mt-20">
-            <EditorialPlaceholder ratio="16:9" label={p.values.image} tone="stone" />
+            <EditorialPlaceholder ratio="16:9" label={p.values.image} tone="stone" slot="about-values" />
           </Reveal>
 
           <ul className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0">

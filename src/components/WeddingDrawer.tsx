@@ -7,6 +7,7 @@ import { routes } from '../data/site'
 import type { Translation } from '../data/translations'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { weddingImages } from '../data/images'
 
 type Wedding = Translation['portfolioPage']['weddings'][number]
 
@@ -57,6 +58,7 @@ export function WeddingDrawer({ wedding, onClose }: WeddingDrawerProps) {
 
   if (!wedding) return null
 
+  const pics = weddingImages[wedding.slug]
   const facts = [
     { label: m.venue, value: `${wedding.venue}, ${wedding.location}` },
     { label: m.season, value: wedding.season },
@@ -123,7 +125,7 @@ export function WeddingDrawer({ wedding, onClose }: WeddingDrawerProps) {
           </dl>
 
           <div className="mt-10">
-            <EditorialPlaceholder ratio="16:9" label={wedding.image} tone="stone" />
+            <EditorialPlaceholder ratio="16:9" label={wedding.image} tone="stone" slot={pics?.cover} />
           </div>
 
           <section className="mt-14">
@@ -140,10 +142,10 @@ export function WeddingDrawer({ wedding, onClose }: WeddingDrawerProps) {
           <section className="mt-14">
             <p className="eyebrow text-terracotta">{m.gallery}</p>
             <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4">
-              <EditorialPlaceholder ratio="16:9" label={wedding.gallery[0]} tone="stone" className="col-span-2" />
-              <EditorialPlaceholder ratio="4:5" label={wedding.gallery[1]} tone="stone" />
-              <EditorialPlaceholder ratio="4:5" label={wedding.gallery[2]} tone="stone" />
-              <EditorialPlaceholder ratio="16:9" label={wedding.gallery[3]} tone="stone" className="col-span-2" />
+              <EditorialPlaceholder ratio="16:9" label={wedding.gallery[0]} tone="stone" className="col-span-2" slot={pics?.gallery[0]} />
+              <EditorialPlaceholder ratio="4:5" label={wedding.gallery[1]} tone="stone" slot={pics?.gallery[1]} />
+              <EditorialPlaceholder ratio="4:5" label={wedding.gallery[2]} tone="stone" slot={pics?.gallery[2]} />
+              <EditorialPlaceholder ratio="16:9" label={wedding.gallery[3]} tone="stone" className="col-span-2" slot={pics?.gallery[3]} />
             </div>
           </section>
 

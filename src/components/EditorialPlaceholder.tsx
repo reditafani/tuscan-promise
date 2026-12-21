@@ -1,4 +1,6 @@
 import { Camera } from 'lucide-react'
+import { useState } from 'react'
+import { imageSrc, images, type ImageSlot } from '../data/images'
 import { useLanguage } from '../i18n/LanguageContext'
 
 type Tone = 'stone' | 'olive'
@@ -14,6 +16,12 @@ interface EditorialPlaceholderProps {
   fill?: boolean
   /** Where to place the icon + description. */
   labelPosition?: 'center' | 'bottom'
+  /** Photo slot from src/data/images.ts. Shows the photo when its file exists. */
+  slot?: ImageSlot
+  /** Above-the-fold photo: load eagerly with high fetch priority. */
+  priority?: boolean
+  /** Darken the photo with a warm olive/espresso gradient so light text on top stays legible. */
+  scrim?: boolean
   className?: string
 }
 
@@ -42,11 +50,46 @@ export function EditorialPlaceholder({
   tone = 'stone',
   fill = false,
   labelPosition = 'center',
+  slot,
+  priority = false,
+  scrim = false,
   className = '',
 }: EditorialPlaceholderProps) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const s = tones[tone]
   const [w, h] = ratio.split(':').map(Number)
+  const src = slot ? imageSrc(slot) : undefined
+  const [loaded, setLoaded] = useState(false)
+
+  if (slot && src) {
+    const def = images[slot]
+    return (
+      <figure
+        className={`relative m-0 overflow-hidden rounded-none ${s.surface} ${fill ? 'h-full w-full' : 'w-full'} ${className}`}
+        style={fill ? undefined : { aspectRatio: `${w} / ${h}` }}
+      >
+        <img
+          src={src}
+          alt={def.alt[lang]}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          ref={(el) => {
+            if (el?.complete && el.naturalWidth > 0) setLoaded(true)
+          }}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          style={{ objectPosition: def.objectPosition ?? 'center' }}
+        />
+        {scrim && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(54,42,34,0.66)_0%,rgba(38,41,34,0.4)_40%,rgba(38,41,34,0.42)_62%,rgba(54,42,34,0.8)_100%)]"
+          />
+        )}
+      </figure>
+    )
+  }
 
   return (
     <figure

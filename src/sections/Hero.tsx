@@ -11,9 +11,9 @@ export function Hero() {
 
   return (
     <section id="top" className="relative isolate flex min-h-screen flex-col overflow-hidden bg-olive text-alabaster">
-      {/* Framed 16:9 backdrop placeholder */}
+      {/* Framed 16:9 backdrop photo (placeholder until a file exists) */}
       <div className="absolute inset-0 -z-10 p-3 sm:p-5">
-        <EditorialPlaceholder ratio="16:9" label={h.image} tone="olive" fill labelPosition="bottom" />
+        <EditorialPlaceholder ratio="16:9" label={h.image} tone="olive" fill labelPosition="bottom" slot="hero" priority scrim />
       </div>
       {/* Legibility veil */}
       <div
