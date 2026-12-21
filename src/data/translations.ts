@@ -2,7 +2,8 @@
  * Tuscan Promise — bilingual copy (EN / IT)
  * ------------------------------------------------------------------
  * Every headline, paragraph, label and placeholder description on the
- * site lives here, grouped by page.
+ * site lives here, grouped by page. English is written first; Italian is
+ * adapted (not translated word for word) and addresses couples as "voi".
  *
  * Editing notes
  * - Wrap a word or short phrase in *asterisks* to render it in
@@ -13,7 +14,9 @@
  *   eventually fill each <EditorialPlaceholder /> frame.
  * - Keys such as `slug`, `category` and option `value`s are identifiers:
  *   keep them identical in both languages.
- * - Names, figures, prices and vendor credits are placeholders.
+ * - Search for DRAFT_REPLACE_WITH_REAL to find sample content that must be
+ *   replaced with real details before launch (see also `site.ts`).
+ * - The founder's name, contact details and starting fees live in `site.ts`.
  */
 
 export type Lang = 'en' | 'it'
@@ -22,9 +25,9 @@ export type PortfolioCategory = 'villas' | 'countryside' | 'intimate'
 const en = {
   meta: {
     siteName: 'Tuscan Promise',
-    title: 'Tuscan Promise — Destination Weddings in Tuscany',
+    title: 'Tuscan Promise — Wedding Planner in Tuscany for US Couples',
     description:
-      "Destination wedding planning across Florence, Chianti, Val d'Orcia, Siena and Lucca, led by an American planner living in Tuscany.",
+      "An American wedding planner based in Florence, planning multi-day weddings in Chianti, the Val d'Orcia, Siena and Lucca. Itemized budgets in USD and EUR, bilingual contracts, calls on your time zone.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -47,8 +50,8 @@ const en = {
     languages: { en: 'English', it: 'Italiano' },
     menuNote: {
       label: 'The Studio',
-      text: "Based in Florence · Planning across Chianti, Val d'Orcia, Siena & Lucca",
-      hours: 'Calls on US & Italian time',
+      text: "Based in Florence. Planning in Chianti, the Val d'Orcia, Siena and Lucca.",
+      hours: 'Calls on US Eastern, US Pacific and Italian time',
     },
   },
 
@@ -59,7 +62,7 @@ const en = {
   },
 
   footer: {
-    tagline: 'Destination wedding planning across Tuscany, from an American planner who calls it home.',
+    tagline: 'Wedding planning in Tuscany for couples who live an ocean away. Based in Florence, all year.',
     exploreLabel: 'Explore',
     baseLabel: 'Based in',
     base: 'Florence, Tuscany · Italy',
@@ -75,70 +78,79 @@ const en = {
 
   home: {
     hero: {
-      eyebrow: 'Destination Wedding Planning · Tuscany, Italy',
-      title: '*Timeless* Tuscan weddings, effortlessly planned from afar',
+      eyebrow: 'Destination Wedding Planning · Tuscany',
+      title: 'Tuscan weddings, planned by someone who *lives here*',
       subtitle:
-        "An American planner on the ground in Florence, Chianti, Val d'Orcia, Siena and Lucca — fluent in your expectations and in Italian hospitality.",
+        'An American planner based in Florence: clear budgets, calls on your time zone, and a team on the ground from welcome drinks to farewell brunch.',
       cta: 'Inquire About Your Date',
       secondaryCta: 'Discover Services',
       regions: ['Florence', 'Chianti', "Val d'Orcia", 'Siena', 'Lucca'],
       scroll: 'Scroll',
-      image: "Golden hour over cypress-lined hills, Val d'Orcia — ceremony wide shot",
+      image: "Late-afternoon light over cypress-lined hills, Val d'Orcia — ceremony wide shot",
     },
 
+    /** Shown while `site.showPressStrip` is false. */
+    highlights: {
+      eyebrow: 'The Studio at a Glance',
+      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', 'Limited Celebrations Each Year'],
+    },
+
+    /** Shown only when `site.showPressStrip` is true. */
     press: {
       eyebrow: 'As Featured In',
-      outlets: ['Vogue Weddings', 'Over The Moon', 'Style Me Pretty', "Harper's Bazaar Brides"],
+      // DRAFT_REPLACE_WITH_REAL — list only outlets that have actually published your work.
+      outlets: ['Publication One', 'Publication Two', 'Publication Three', 'Publication Four'],
     },
 
     manifesto: {
-      eyebrow: 'Our Promise',
-      title: 'Where American *clarity* meets Italian *grace*',
+      eyebrow: 'Why Tuscan Promise',
+      title: 'Italian *beauty*, American *clarity*',
       paragraphs: [
-        'Planning a wedding an ocean away should feel like a pleasure, not a leap of faith. Tuscan Promise was founded on a simple idea: you deserve a planner who understands how you work at home and how things truly work here.',
-        'I live in Tuscany, I speak both languages, and I translate far more than words — timelines, contracts, customs and expectations. Every quote is itemized in dollars and euros, every vendor is someone I have stood beside on a wedding day, and every decision is explained before it is made.',
-        'The result is a celebration that feels unmistakably Italian — long tables under olive trees, a family-run kitchen, a sunset that seems arranged just for you — delivered with the calm, responsive planning you expect.',
+        'Planning a wedding from another continent raises fair questions. Who is actually on the ground? What does this cost in dollars? What did we just sign? We built Tuscan Promise to answer them before you have to ask.',
+        'I’m an American planner living in Florence. I negotiate with vendors in Italian, translate every contract line by line, and send itemized budgets in USD and EUR. Our calls happen on your morning, not ours.',
+        'What you get is the Tuscany you came for — a family-run estate, long tables under the olive trees, a kitchen that has cooked for the same village for decades — run with the calm and follow-through you expect at home.',
       ],
-      signature: 'With love from Florence',
+      signature: 'From our studio in Florence',
       pillars: [
-        { title: 'Transparent budgets', text: 'Itemized in USD & EUR, no hidden fees' },
-        { title: 'One point of contact', text: 'Bilingual, on your time zone' },
-        { title: 'Vendors vetted in person', text: 'Artisans we know by name' },
+        { title: 'Budgets in USD & EUR', text: 'Itemized, with every payment on one calendar' },
+        { title: 'One planner, start to finish', text: 'Bilingual, and on your time zone' },
+        { title: 'Vendors we know personally', text: 'Chosen from weddings we’ve worked together' },
       ],
-      image: 'Detail — hand-calligraphed menu on linen, olive sprig, vintage silverware',
+      image: 'Detail — hand-lettered menu on linen, olive sprig, vintage silverware',
     },
 
     weddings: {
-      eyebrow: 'Curated Tuscan Weddings',
-      title: 'Real celebrations, *rooted* in place',
+      eyebrow: 'Selected Weddings',
+      title: 'Weddings shaped by *place*',
       intro:
-        "Each wedding we plan is shaped by its landscape — a Renaissance villa above Florence, a farmhouse estate in the Val d'Orcia, a walled garden outside Lucca.",
+        "A villa terrace above Florence. One long table among the Val d'Orcia vines. A lemon garden outside Lucca. Every plan starts with the setting.",
       cta: 'Explore the Portfolio',
     },
 
     services: {
-      eyebrow: 'The Signature Approach',
-      title: 'Three ways to *begin* your Tuscan story',
+      eyebrow: 'How We Work',
+      title: 'Three ways to *plan* with us',
       intro:
-        'Whether you want every detail handled or a trusted hand on the day itself, each service is built around the same promise: clarity, care and genuine Italian craft.',
-      note: 'Every collection includes bilingual contracts, itemized USD/EUR budgets and a dedicated planner on the ground.',
+        'Full planning, partial planning, or a steady hand for the final weeks. Each comes with the same essentials: bilingual contracts, a budget in two currencies, and someone on the ground in Tuscany.',
+      note: 'Every collection includes bilingual contracts, itemized USD/EUR budgets and an on-site team on the wedding day.',
       cta: 'Discover Services',
     },
 
+    // DRAFT_REPLACE_WITH_REAL — sample testimonials; replace with real couples' words (with permission).
     testimonials: {
       eyebrow: 'Kind Words',
       title: 'From couples who said *sì*',
       items: [
         {
           quote:
-            'We planned our entire wedding from Manhattan and never once felt far away. She knew every vendor by name, answered our calls on New York time, and turned a villa in the hills into the most beautiful weekend of our lives.',
+            'We planned everything from Manhattan on a one-hour call every other Thursday. We always knew what had been paid, what was still open and what we were signing — in English. On the day itself, nobody came to us with a single question.',
           couple: 'Charlotte & Henry',
           location: 'New York, NY',
           detail: 'Married in Chianti',
         },
         {
           quote:
-            'Our families still talk about the dinner under the olive trees. Every euro was accounted for, every surprise was a good one, and our guests from Texas felt like honored friends of the village.',
+            'Seventy guests from Texas, three days, two hilltop towns. The shuttles ran on time, the welcome pizza night set the tone, and when the wind picked up before dinner there was already a plan to move the tables into the barn.',
           couple: 'Hannah & Liam',
           location: 'Austin, TX',
           detail: "Married in the Val d'Orcia",
@@ -148,26 +160,26 @@ const en = {
 
     planner: {
       eyebrow: 'Meet the Planner',
-      title: "Ciao, I'm *Caroline*",
+      title: 'From the States, *at home* in Florence',
       role: 'Founder & Lead Planner',
+      // DRAFT_REPLACE_WITH_REAL — founder bio draft; adjust to the founder's real story.
       paragraphs: [
-        "I grew up in Charleston, fell in love with Florence during a semester abroad, and never quite left. More than a decade later, Tuscany is home — and helping couples from across the United States celebrate here is my life's work.",
-        'I understand the questions you will have because I once had them too. My role is to be your advocate on the ground: negotiating with care, protecting your budget, and opening the doors to family-run estates and artisans most visitors never meet.',
+        'I moved to Florence from the United States years ago and stayed for the reasons you’re probably planning a wedding here: the light, the food, and the way a long lunch turns into an evening.',
+        'Today I plan a limited number of weddings each year for couples who live far away. I know which villas handle rain well, which drivers know the white gravel roads after dark, and how to ask an Italian vendor for something without losing their goodwill.',
       ],
       facts: [
-        { value: '12', label: 'Years living in Tuscany' },
-        { value: '140+', label: 'Weddings planned' },
-        { value: 'EN · IT', label: 'Fluent in both' },
+        { value: 'Florence', label: 'Home base, all year' },
+        { value: 'EN · IT', label: 'On every call and contract' },
+        { value: 'ET · PT', label: 'Calls on your time zone' },
       ],
-      signature: 'Caroline',
       cta: 'Read My Story',
       image: 'Founder portrait — natural light, Florentine courtyard',
     },
 
     closing: {
       eyebrow: 'Now Booking 2027 & 2028',
-      title: "Let's begin your *Tuscan* chapter",
-      text: 'Tell us your season, your guest count and the feeling you imagine. We reply personally within two business days with availability and next steps.',
+      title: 'Tell us about your *weekend*',
+      text: 'Share your season, a rough guest count and what matters most to you. You’ll get a personal reply within 48 hours, with availability and honest next steps.',
       cta: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -176,24 +188,32 @@ const en = {
   /* ─────────────────────────── Services ─────────────────────────── */
 
   servicesPage: {
-    meta: { title: 'Services' },
+    meta: {
+      title: 'Services',
+      description:
+        'Full planning, partial planning and wedding day management in Tuscany, with bilingual contracts, USD/EUR budgets and multi-day guest logistics.',
+    },
     header: {
       eyebrow: 'Services',
-      title: 'Bespoke planning, *rooted* in Tuscany',
+      title: 'Planning built around your *weekend*',
       intro:
-        'No two Tuscan weddings should look alike. Every collection begins with a conversation about who you are, how you want your guests to feel, and how you prefer to work — then we build the plan around you, not a template.',
-      image: 'Wide view — candlelit reception tables in a villa courtyard at blue hour',
+        'Most of our couples host a full weekend: welcome drinks or a pizza night, the ceremony and dinner, then a farewell brunch. We plan around how you want those days to feel — and how involved you want to be from home.',
+      image: 'Wide view — candlelit reception tables in a villa courtyard at dusk',
     },
     tiersIntro: {
       eyebrow: 'Planning Collections',
-      title: 'Choose the level of *care* you need',
-      text: 'Three collections, one standard. Each includes bilingual contracts, itemized budgets in USD and EUR, and a dedicated planner who lives here.',
+      title: 'Choose how *involved* you want to be',
+      text: 'Three levels of support, one standard. Each includes bilingual contracts, itemized budgets in USD and EUR, and a planner who lives here.',
     },
     labels: {
       idealFor: 'Ideal for',
-      deliverables: 'Key deliverables',
+      deliverables: 'What’s included',
       investment: 'Investment',
-      cta: 'Inquire About This Collection',
+      proposal: 'Custom proposal',
+      proposalNote: 'Tailored to guest count, venue, and weekend scope',
+      from: 'From',
+      feeNote: 'Planning fee · vendor costs billed separately',
+      cta: 'Ask About This Collection',
     },
     tiers: [
       {
@@ -201,26 +221,24 @@ const en = {
         slug: 'full-service',
         title: 'Full-Service Planning & Design',
         summary:
-          'From venue scouting to the last dance, we design and orchestrate your entire celebration — creative direction, budget management, vendor curation and guest experience.',
+          'We plan and design the whole weekend with you — venue search, budget, vendors, guest travel and every event around the wedding — and our team runs each day on site.',
         overview:
-          'Our most complete collection. We guide you from the first venue shortlist to the final farewell brunch, shaping every creative and logistical detail so you can enjoy the engagement — and arrive in Tuscany as guests at your own wedding.',
+          'Our most complete collection, for couples who want one person accountable for everything. We start with the venue search and a two-currency budget, build the design and vendor team with you, and run the full weekend on site — from welcome drinks to the last shuttle after brunch.',
         ideal: 'Ideal for couples planning 12–18 months ahead',
-        highlights: ['Venue search & site visits', 'Complete design & styling', 'Guest travel & welcome weekend'],
+        highlights: ['Venue search & site visits', 'Design, styling & vendor team', 'Guest travel & weekend program'],
         idealFor: [
           'Couples planning 12–18 months ahead',
-          'Multi-day celebrations of 60–200 guests',
-          'Those who want one trusted partner for everything',
+          'Weekends of 50–180 guests',
+          'Anyone who wants one person accountable for everything',
         ],
         deliverables: [
-          'Curated venue shortlist & accompanied site visits',
-          'Full creative direction, moodboards & styling',
+          'Venue shortlist, video walkthroughs & site visits',
+          'Itemized USD/EUR budget & payment calendar',
           'Vendor sourcing, negotiation & bilingual contracts',
-          'Itemized USD/EUR budget tracking',
-          'Guest travel, accommodation & welcome weekend',
-          'Full wedding-week direction with on-site team',
+          'Design concept, styling & tastings',
+          'Guest transfers, room blocks & weekend itinerary',
+          'On-site team for every event of the weekend',
         ],
-        investment: 'From €18,000',
-        investmentNote: 'Planning & design fee · vendor costs billed separately',
         image: 'Planner and couple reviewing floor plans in a villa loggia',
       },
       {
@@ -228,26 +246,24 @@ const en = {
         slug: 'partial-planning',
         title: 'Partial Planning & Styling',
         summary:
-          'Already found your villa? We step in to refine the vision, source the right Tuscan artisans and bring a cohesive, editorial look to every moment.',
+          'Already booked your villa? We bring in the right Tuscan vendors, shape the design, manage contracts and logistics, and run the wedding so the plan you started holds together.',
         overview:
-          'For couples who have secured a venue and want an expert hand to complete the picture. We take your vision, refine it, and connect you with the Tuscan artisans who will bring it to life — while keeping the timeline and budget calm and clear.',
-        ideal: 'Ideal for couples with a venue secured',
-        highlights: ['Vendor sourcing & contracts', 'Design concept & moodboards', 'Timeline & logistics'],
+          'For couples who have secured a venue and want an expert to take the plan from there. We complete the vendor team, set the design direction, review every contract and build the logistics — then run the wedding day itself.',
+        ideal: 'Ideal for couples with a venue already booked',
+        highlights: ['Vendor sourcing & contracts', 'Design direction & styling', 'Timeline & logistics'],
         idealFor: [
           'Couples with a venue already booked',
           'Planning 6–12 months ahead',
-          'Those who love design but want local expertise',
+          'Those who enjoy design but want local know-how',
         ],
         deliverables: [
-          'Design concept, palette & moodboards',
-          'Curated vendor recommendations & bookings',
+          'Vendor recommendations & bookings',
           'Contract review & translation',
-          'Production timeline & logistics plan',
-          'Final walkthrough at the venue',
-          'Wedding-day direction with on-site team',
+          'Design direction, palette & styling',
+          'Budget tracking in USD/EUR',
+          'Production timeline & transport plan',
+          'On-site team on the wedding day',
         ],
-        investment: 'From €9,500',
-        investmentNote: 'Planning & styling fee · vendor costs billed separately',
         image: 'Styling detail — table linens, hand-thrown ceramics and garden roses',
       },
       {
@@ -255,88 +271,86 @@ const en = {
         slug: 'day-management',
         title: 'Wedding Day Management',
         summary:
-          'For couples who have planned beautifully on their own, we take the reins in the final weeks so you can be fully present on the day.',
+          'You’ve planned it yourselves. Eight weeks out we take over: confirming every vendor in Italian, building the run of show, and leading the day so you and your families can be guests.',
         overview:
-          'You have done the planning; we make sure it unfolds flawlessly. We step in eight weeks before the wedding to confirm every vendor, finalize the run of show, and lead the day itself — so you and your families can simply be present.',
+          'For couples who have planned independently and want a calm, bilingual lead for the final stretch. We step in eight weeks before the wedding, confirm every detail in Italian, rehearse the ceremony and manage the day from setup to send-off.',
         ideal: 'Ideal for intimate & self-planned weddings',
-        highlights: ['Final-month handover', 'Rehearsal & on-site direction', 'Vendor & family liaison'],
+        highlights: ['Handover eight weeks out', 'Vendor confirmations in Italian', 'Rehearsal & on-site lead'],
         idealFor: [
-          'Couples who have planned independently',
+          'Couples who have planned on their own',
           'Intimate weddings and elopements',
-          'Those who want a calm, bilingual lead on the day',
+          'Anyone who wants a bilingual lead on the day',
         ],
         deliverables: [
           'Handover meeting eight weeks out',
           'Vendor confirmations in Italian',
-          'Detailed run of show & contact sheet',
-          'Ceremony rehearsal direction',
-          'Up to 12 hours of on-site management',
-          'Emergency kit & contingency planning',
+          'Run of show & contact sheet',
+          'Ceremony rehearsal',
+          'Up to 12 hours on site',
+          'Contingency plan for weather & timing',
         ],
-        investment: 'From €4,500',
-        investmentNote: 'Management fee · vendor costs billed separately',
-        image: 'Planner adjusting ceremony chairs among cypress trees before guests arrive',
+        image: 'Planner setting ceremony chairs among cypress trees before guests arrive',
       },
     ],
     support: {
       eyebrow: 'Destination Support',
-      title: 'Everything an ocean away, *handled* here',
-      intro: 'Included in every planning collection: the on-the-ground expertise that makes a destination wedding feel effortless.',
+      title: 'The Italian side, *handled*',
+      intro: 'Included in every planning collection: the local work that is hardest to manage from another time zone.',
       items: [
         {
           title: 'Venue Scouting',
-          text: 'Private villas, wine estates and medieval borghi — shortlisted to your style, guest count and budget, with live video walkthroughs or accompanied visits.',
-          points: ['Availability & pricing in one place', 'Honest notes on every option'],
+          text: 'Villas, wine estates and hill-town palazzi, shortlisted for your guest count, season and budget. You see each one on a live video walkthrough before anyone books a flight.',
+          points: ['Honest notes on access, rain plans & curfews', 'Availability and pricing side by side'],
         },
         {
           title: 'Bilingual Vendor Negotiation',
-          text: 'We negotiate in Italian, review every contract line by line, and translate it back to you clearly — so nothing is lost and nothing is assumed.',
-          points: ['Contracts translated & explained', 'Fair, local pricing protected'],
+          text: 'We negotiate in Italian and review every contract line by line, then walk you through it in plain English: what’s included, what’s extra, and when each payment is due.',
+          points: ['Contracts translated & explained', 'Every payment on one calendar'],
         },
         {
           title: 'Multi-Day Guest Logistics',
-          text: 'Welcome aperitivo, wine tastings, transfers and farewell brunch — a guest experience that turns a wedding into a Tuscan holiday.',
-          points: ['Accommodation blocks & transfers', 'Guest website content & itineraries'],
+          text: 'Shuttles between hill towns, rooms near the venue, and the welcome and farewell events that let guests enjoy the whole weekend without renting a car.',
+          points: ['Transfers from Florence & Pisa airports', 'Guest itineraries & welcome notes'],
         },
       ],
     },
     faq: {
       eyebrow: 'Questions',
-      title: 'Planning in Tuscany, *answered*',
-      intro: 'A few of the questions we hear most often from couples planning from the United States.',
+      title: 'Planning from abroad, *answered*',
+      intro: 'The questions American couples ask us most often, answered plainly.',
       items: [
         {
-          q: 'How far in advance should we start planning?',
-          a: 'For peak season (May–June and September–October), we recommend 12–18 months to secure the most sought-after villas and vendors. Intimate weddings and off-season dates can often come together beautifully in 6–9 months.',
+          q: 'When should we book our planner and venue?',
+          a: 'For May, June, September and October, plan on 12–18 months ahead — the most requested villas and photographers book first. Smaller weddings, or dates in April, July or November, can come together well in 8–10 months. Book your planner first: we’ll help you choose a venue that fits your guest count and budget.',
         },
         {
-          q: 'Is a legal ceremony in Italy complicated for US citizens?',
-          a: 'It involves several documents and an appointment at the US Consulate in Florence, but it is very manageable. Many of our couples choose a symbolic ceremony in Tuscany and sign legally at home — we will walk you through both options.',
+          q: 'How do budgets and vendor payments work?',
+          a: 'You receive an itemized budget in euros with a USD estimate, updated whenever something changes. Most Italian vendors ask for a deposit at booking and the balance shortly before the wedding, usually by bank transfer. We keep every due date on one shared payment calendar and remind you well ahead.',
         },
         {
-          q: 'Do we need to visit Tuscany before the wedding?',
-          a: 'It is lovely but never required. We offer live video walkthroughs of venues and detailed tastings by courier when needed. Couples who can visit usually come once, about 6–9 months before the wedding.',
+          q: 'Can we marry legally in Italy, or should the ceremony be symbolic?',
+          a: 'Both work. A civil ceremony needs several documents, a sworn declaration at the US Consulate in Florence and a town-hall appointment a few days before. Many couples sign legally at home and hold a symbolic ceremony here, which leaves the setting, the time and the words entirely up to you.',
         },
         {
-          q: 'How do you handle budgets between dollars and euros?',
-          a: 'Every estimate is itemized in both currencies, with a clear note on exchange-rate assumptions. Vendor payments are scheduled in advance so there are no surprises, and you always know where every euro is going.',
+          q: 'How many trips to Italy will we need?',
+          a: 'None are required. Most couples come once, about 6–10 months before the wedding, to see venues and do tastings over a long weekend. If travel isn’t possible, we run live video walkthroughs and, where we can, ship samples and tasting notes.',
         },
         {
-          q: 'What is the best season for a Tuscan wedding?',
-          a: 'Late May, June and September offer warm days and golden evenings. October brings the harvest and softer light. July and August are beautiful but hot, so we plan ceremonies for late afternoon and shaded settings.',
+          q: 'Do you arrange transport and accommodation for guests?',
+          a: 'Yes. We set up room blocks near the venue, transfers from Florence and Pisa airports, and shuttles for every event. Tuscan hill roads are narrow and dark at night, so we never ask guests to drive themselves home. Everyone gets a clear itinerary with pickup times.',
         },
         {
-          q: 'Can you help our guests with travel and accommodation?',
-          a: 'Yes. We arrange room blocks, private transfers and optional experiences such as cooking classes and wine tastings, and we prepare itineraries so your guests feel looked after from arrival to departure.',
+          q: 'Can you plan the whole weekend, not just the wedding day?',
+          a: 'That’s how most of our couples celebrate. A typical weekend has a welcome aperitivo or pizza night, the ceremony and dinner, and a farewell brunch, often with a wine tasting or cooking class in between. We plan and staff each event, so you can spend the weekend with your guests.',
         },
       ],
-      moreText: "Don't see your question here?",
+      moreText: 'Have a question we haven’t covered?',
       moreCta: 'Ask us directly',
     },
     cta: {
       eyebrow: 'Begin the Conversation',
-      title: 'Find the collection that *fits* your story',
-      text: 'Share a few details about your celebration and we will recommend the right level of support — with an honest picture of what it involves.',
+      title: 'Find the right *level* of support',
+      text: 'Tell us a little about your plans and we’ll recommend a collection, with a clear picture of what it covers before any proposal.',
       button: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -345,12 +359,16 @@ const en = {
   /* ─────────────────────────── Portfolio ─────────────────────────── */
 
   portfolioPage: {
-    meta: { title: 'Portfolio' },
+    meta: {
+      title: 'Portfolio',
+      description:
+        "Wedding stories from villas, wine estates and hill towns across Florence, Chianti, Siena, Lucca and the Val d'Orcia.",
+    },
     header: {
       eyebrow: 'Portfolio',
-      title: 'Tuscan weddings, *told* with care',
+      title: 'Weddings, told by *place*',
       intro:
-        'A selection of celebrations we have planned across Florence, Chianti, Siena, Lucca and the Val d\'Orcia — each one shaped by its couple, its season and its landscape.',
+        "A selection of weddings across Florence, Chianti, Siena, Lucca and the Val d'Orcia — each shaped by its couple, its season and its landscape.",
     },
     filters: {
       label: 'Filter weddings by setting',
@@ -359,7 +377,7 @@ const en = {
       countryside: 'Countryside Estates',
       intimate: 'Intimate Celebrations',
     },
-    cardCta: 'View the Wedding',
+    cardCta: 'Read Their Story',
     modal: {
       label: 'Wedding story',
       close: 'Close',
@@ -377,9 +395,11 @@ const en = {
         venue: 'Venue',
         planning: 'Planning & Design',
       },
-      ctaTitle: 'Dreaming of something *similar*?',
-      cta: 'Plan a Celebration Like This',
+      ctaTitle: 'Planning something *similar*?',
+      cta: 'Inquire About Your Date',
     },
+    // DRAFT_REPLACE_WITH_REAL — sample case studies: couples, venues, stories,
+    // galleries and vendor credits are editorial placeholders.
     weddings: [
       {
         slug: 'olivia-james',
@@ -393,16 +413,16 @@ const en = {
         guests: '120',
         style: 'Black Tie',
         tags: ['Black Tie', 'Garden Ceremony', '120 Guests'],
-        image: 'Couple on the villa terrace with Florence skyline at dusk',
-        excerpt: 'A black-tie evening above Florence, with the Duomo glowing at dusk.',
+        image: 'Couple on the villa terrace with the Florence skyline at dusk',
+        excerpt: 'A black-tie evening above Florence, planned from Boston on monthly calls.',
         story: [
-          'Olivia and James wanted the formality of a Boston ballroom with the romance of a Florentine garden. We set the ceremony beneath centuries-old cypresses, then moved guests to the terrace as the city lit up below.',
-          'Dinner was served at long tables dressed in ivory and deep green, with a string quartet giving way to a jazz band from Florence. The weekend began with a welcome aperitivo in the Oltrarno and closed with a farewell lunch in the hills of Fiesole.',
+          'Olivia and James wanted the formality of a Boston ballroom and the ease of a Florentine garden. With 120 guests and two full-time jobs, they asked for one thing: never to wonder what was happening in Italy.',
+          'We held a call on the first Tuesday of every month and kept the budget in a shared sheet, in euros and dollars. The ceremony took place under the cypresses at six; dinner moved to the terrace as the city lights came on, with shuttles back to Florence every half hour after midnight.',
         ],
         gallery: [
           'Ceremony aisle lined with olive trees and candles',
-          'Bride and groom portrait in the villa gardens',
-          'Tablescape detail — ivory linens and deep green foliage',
+          'Couple portrait in the villa gardens',
+          'Table detail — ivory linen and deep green foliage',
           'First dance on the terrace, city lights beyond',
         ],
         credits: {
@@ -422,19 +442,19 @@ const en = {
         location: 'Siena',
         season: 'June',
         guests: '75',
-        style: 'Rustic Elegance',
-        tags: ['Rustic Elegance', 'Vineyard Dinner', '75 Guests'],
-        image: 'Long harvest table among the vines, candlelight and wildflowers',
-        excerpt: 'Rolling hills, wildflowers and a candlelit dinner among the vines.',
+        style: 'Countryside Elegance',
+        tags: ['Countryside Elegance', 'Vineyard Dinner', '75 Guests'],
+        image: 'Long table among the vines, candlelight and wildflowers',
+        excerpt: 'Seventy-five guests, one long table among the vines, and a hilltop sunset.',
         story: [
-          "Sophie and Daniel fell for the Val d'Orcia on a road trip years before their engagement. They wanted their wedding to feel like that trip: open skies, simple food done perfectly, and nowhere else to be.",
-          'We hosted the ceremony on a hilltop overlooking the valley, followed by a dinner of local pici and Chianina beef at a single long table between the vines. Guests stayed in nearby agriturismi and spent the next day exploring Pienza and Montalcino.',
+          "Sophie and Daniel first drove through the Val d'Orcia years before their engagement. They wanted the wedding to feel like that trip: open views, simple food done well, and nowhere else to be.",
+          'The estate sits at the end of a gravel road, so we scheduled every guest transfer from Pienza and Montalcino and set the ceremony for 6:30 pm, after the June heat. Dinner was pici and local beef at a single table between the vines, with a covered barn ready in case the wind came up.',
         ],
         gallery: [
           'Hilltop ceremony with the valley stretching beyond',
           'Couple walking along a cypress-lined road',
-          'Wildflower centerpieces in terracotta vessels',
-          'Guests toasting at the vineyard table at sunset',
+          'Wildflower centerpieces in terracotta pots',
+          'Guests raising a toast at the vineyard table at sunset',
         ],
         credits: {
           photography: 'Photographer Name · Siena',
@@ -455,17 +475,17 @@ const en = {
         guests: '90',
         style: 'Romantic Classic',
         tags: ['Romantic Classic', 'Lemon Garden', '90 Guests'],
-        image: 'Bride walking through the limonaia, veil caught by the breeze',
-        excerpt: 'Lemon groves, garden roses and a candlelit limonaia outside Lucca.',
+        image: 'Bride walking through the lemon house, veil caught by the breeze',
+        excerpt: 'Lemon trees, garden roses and a candlelit limonaia outside Lucca.',
         story: [
-          'Grace and Matthew dreamed of a garden wedding that felt both grand and personal. A seventeenth-century villa outside Lucca, with its lemon house and formal parterres, gave us the perfect canvas.',
-          'The ceremony took place among potted lemon trees, followed by cocktails in the parterre and dinner inside the candlelit limonaia. A Puccini aria — a nod to Lucca\'s most famous son — opened the evening.',
+          'Grace and Matthew wanted a garden wedding that felt formal without feeling stiff. A seventeenth-century villa outside Lucca, with a lemon house and clipped parterres, gave us the setting.',
+          'May in Lucca can bring sudden showers, so we dressed the limonaia for dinner from the start instead of holding it in reserve. The ceremony took place among potted lemon trees, cocktails followed in the parterre, and a Puccini aria — a nod to Lucca’s best-known composer — opened the evening.',
         ],
         gallery: [
           'Ceremony among potted lemon trees',
           'Bridal portrait on the villa staircase',
           'Garden roses and citrus in the centerpieces',
-          'Reception inside the candlelit limonaia',
+          'Dinner inside the candlelit limonaia',
         ],
         credits: {
           photography: 'Photographer Name · Lucca',
@@ -484,19 +504,19 @@ const en = {
         location: 'Greve in Chianti',
         season: 'October',
         guests: '110',
-        style: 'Harvest Celebration',
-        tags: ['Harvest Celebration', 'Wine Estate', '110 Guests'],
-        image: 'Couple among the vines during harvest, baskets of grapes nearby',
-        excerpt: 'A harvest-season celebration at a family-run Chianti winery.',
+        style: 'Harvest Weekend',
+        tags: ['Harvest Weekend', 'Wine Estate', '110 Guests'],
+        image: 'Couple among the vines at harvest, crates of grapes nearby',
+        excerpt: 'A three-day harvest weekend at a family-run winery in Chianti.',
         story: [
-          "Two wine lovers from Napa, Emma and Nathan wanted to marry during the vendemmia. We partnered with a family-run estate whose cellars date back four generations.",
-          'Guests joined a morning harvest before the ceremony in the courtyard, and dinner paired each course with a wine from the estate. The night ended around a fire pit with vin santo and cantucci.',
+          'Emma and Nathan both work in wine in California and wanted to marry during the vendemmia. We chose an estate where the same family has made wine for four generations.',
+          'The weekend opened with a pizza night in the cellar courtyard, and the next morning guests picked grapes before the ceremony. October evenings turn cool in the hills, so we planned heaters, wraps and a fire pit for after dinner, and ran shuttles back to Greve and Panzano until late.',
         ],
         gallery: [
           'Courtyard ceremony framed by stone arches',
           'Couple portrait in the barrel cellar',
-          'Harvest-inspired tablescape with grapes and figs',
-          'Evening gathering around the fire pit',
+          'Harvest table with grapes, figs and candles',
+          'Late evening around the fire pit',
         ],
         credits: {
           photography: 'Photographer Name · Florence',
@@ -520,13 +540,13 @@ const en = {
         image: 'Couple outside a small stone chapel on a hill at sunrise',
         excerpt: 'A sunrise ceremony for twelve at a stone chapel above the valley.',
         story: [
-          'Ava and Lucas wanted only their parents and closest friends beside them. We found a tiny Romanesque chapel on a hilltop near Pienza and planned the ceremony for sunrise, when the valley fills with mist.',
-          'Afterwards, the group walked down to a farmhouse for a long, slow breakfast that became lunch — homemade pastries, pecorino and prosecco under a pergola of wisteria.',
+          'Ava and Lucas wanted only their parents and four close friends. We found a small Romanesque chapel near Pienza and set the ceremony for sunrise, when mist fills the valley below.',
+          'Small weddings still need permissions, so we handled the parish request and the photographer’s access to the private road weeks in advance. Afterwards the group walked down to a farmhouse for a long breakfast that became lunch under a wisteria pergola.',
         ],
         gallery: [
           'Mist rising over the valley at sunrise',
           'Vows inside the stone chapel',
-          'Wisteria-covered pergola set for brunch',
+          'Wisteria pergola set for a long breakfast',
           'Couple walking through spring wheat fields',
         ],
         credits: {
@@ -548,17 +568,17 @@ const en = {
         guests: '30',
         style: 'Candlelit Dinner',
         tags: ['Candlelit Dinner', 'City Palazzo', '30 Guests'],
-        image: 'Candlelit dinner table in a frescoed palazzo salon',
-        excerpt: 'A frescoed palazzo, thirty guests and one unforgettable dinner in Siena.',
+        image: 'Candlelit dinner table in a frescoed palazzo room',
+        excerpt: 'Thirty guests, a frescoed palazzo and a candlelit dinner in Siena.',
         story: [
-          'Claire and Benjamin wanted an intimate city wedding with the feeling of a private dinner party. A family palazzo steps from Piazza del Campo opened its frescoed salons to us for the evening.',
-          'After a ceremony in the courtyard garden, guests sat down to a candlelit dinner beneath painted ceilings, with each course introduced by the chef. The evening ended with a stroll through the quiet medieval streets.',
+          'Claire and Benjamin wanted a city wedding that felt like a private dinner party. A family palazzo a few streets from the Piazza del Campo opened its frescoed rooms to us for one evening.',
+          'Siena’s historic center is closed to most traffic, so we arranged permits for the florist and caterer and a short, lantern-lit walk for guests from their hotel. After a ceremony in the courtyard garden, dinner was served beneath painted ceilings, each course introduced by the chef.',
         ],
         gallery: [
-          'Courtyard ceremony in a hidden city garden',
+          'Ceremony in a hidden courtyard garden',
           'Couple portrait in a medieval Siena street',
-          'Taper candles and fresco detail above the table',
-          'Late-night walk through Piazza del Campo',
+          'Taper candles beneath the frescoed ceiling',
+          'Late-night walk across the Piazza del Campo',
         ],
         credits: {
           photography: 'Photographer Name · Siena',
@@ -570,8 +590,8 @@ const en = {
     ],
     cta: {
       eyebrow: 'Your Story Next',
-      title: 'Imagine your *own* Tuscan celebration',
-      text: 'Every wedding here began with a simple message. Tell us yours — the season, the setting, the feeling — and we will take it from there.',
+      title: 'Picture your *own* weekend here',
+      text: 'Every wedding on this page started with a short message. Tell us your season, your setting and the feeling you want, and we’ll take it from there.',
       button: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -580,79 +600,83 @@ const en = {
   /* ─────────────────────────── About ─────────────────────────── */
 
   aboutPage: {
-    meta: { title: 'About' },
+    meta: {
+      title: 'About',
+      description:
+        'Meet the American planner behind Tuscan Promise, based in Florence, and the four-step method that keeps planning from abroad clear and calm.',
+    },
     hero: {
       eyebrow: 'About the Studio',
-      title: 'An American heart, a *Tuscan* home',
-      role: 'Caroline — Founder & Lead Planner',
+      title: 'American roots, a *Tuscan* home',
+      role: 'Founder & Lead Planner',
+      // DRAFT_REPLACE_WITH_REAL — founder bio draft; adjust to the founder's real story.
       paragraphs: [
-        'I arrived in Florence as a college student with a sketchbook and a semester-long plan. Twelve years later, I am still here — married to a Florentine, raising two bilingual children, and planning weddings in the countryside I fell in love with.',
-        'Before Tuscan Promise, I spent six years in hospitality and events in New York, learning what American couples expect: responsiveness, transparency and a plan they can trust. In Italy, I learned the rest — patience, relationships, and the art of a long lunch.',
-        'Tuscan Promise brings those two worlds together. I am the person who answers your emails on your time zone, negotiates with vendors in their language, and stands beside you on the day, making sure every detail feels effortless.',
+        'I came to Florence from the United States and never found a good reason to leave. Tuscany is where I live, work and buy my groceries — not a place I fly into for a wedding.',
+        'Before Tuscan Promise, I worked in hospitality and events in the US, where I learned what couples there expect: quick replies, clear numbers and a plan they can check at any time. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
+        'Tuscan Promise brings the two together. I answer your messages on your time zone, negotiate with vendors in their language, and stay on site from the first welcome drink to the last shuttle.',
       ],
-      signature: 'Caroline',
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
-        { value: '12', label: 'Years in Tuscany' },
-        { value: '140+', label: 'Weddings planned' },
-        { value: '60+', label: 'Trusted local partners' },
+        { value: 'Florence', label: 'Home base, all year' },
+        { value: 'EN · IT', label: 'On every call and contract' },
+        { value: 'Limited', label: 'Weddings each season' },
       ],
     },
     method: {
       eyebrow: 'The Tuscan Promise Method',
-      title: 'Four steps, one *seamless* journey',
-      intro: 'A clear, proven structure that keeps you informed and in control — from the first call to the last dance.',
+      title: 'Four steps, one *clear* plan',
+      intro: 'A simple structure that always tells you what happens next, from the first call to the farewell brunch.',
       steps: [
         {
           number: '01',
           title: 'Vision & Budget Alignment',
           timing: '12–18 months before',
-          text: 'We start with a detailed conversation about your priorities, guest experience and investment, then translate it into an itemized USD/EUR budget and a realistic plan.',
+          text: 'A long first call about your guests, priorities and budget, followed by an itemized estimate in USD and EUR and a realistic timeline. Nothing is booked until the numbers make sense to you.',
         },
         {
           number: '02',
           title: 'Tuscan Venue Scouting',
           timing: '10–16 months before',
-          text: 'A curated shortlist of villas, estates and borghi that fit your vision, with honest notes, live video tours and accompanied visits when you travel.',
+          text: 'A short list of villas, estates and borghi that suit your guest count and season, with honest notes and live video walkthroughs. When you visit, we drive you to each one.',
         },
         {
           number: '03',
           title: 'Design & Vendor Curation',
           timing: '4–12 months before',
-          text: 'Moodboards, tastings and design reviews, paired with the photographers, florists and chefs we trust — every contract negotiated and translated.',
+          text: 'Moodboards, tastings and design reviews, with photographers, florists and chefs we have worked beside. Every contract is negotiated in Italian and translated for you.',
         },
         {
           number: '04',
           title: 'Wedding Week Execution',
           timing: 'The week itself',
-          text: 'Our on-site team leads every moment, from the welcome aperitivo to the farewell brunch, so you and your families can simply be present.',
+          text: 'Our team runs every event, from welcome drinks to farewell brunch — vendors, timing, transport and the weather plan. You spend the week with your guests.',
         },
       ],
     },
     values: {
       eyebrow: 'Studio Values',
       title: 'What we *promise*, always',
-      intro: 'Three principles guide every decision we make on your behalf.',
+      intro: 'Three principles behind every decision we make on your behalf.',
       image: 'Landscape — morning light over the Chianti hills, rows of vines',
       items: [
         {
-          title: 'Radical Transparency',
-          text: 'Itemized budgets, clear contracts and honest recommendations — even when the honest answer is "not this one."',
+          title: 'Clear Numbers',
+          text: 'Itemized budgets, translated contracts and straight answers — including “this venue isn’t right for you.”',
         },
         {
-          title: 'Authentic Tuscany',
-          text: 'Family-run estates, local artisans and seasonal menus that reflect the real Tuscany, not a stage set.',
+          title: 'The Real Tuscany',
+          text: 'Family-run estates, local craftspeople and seasonal menus: the Tuscany people actually live in.',
         },
         {
-          title: 'Calm, Personal Care',
-          text: 'One dedicated planner, on your time zone, who knows your story and treats your wedding as if it were her own.',
+          title: 'Calm, Direct Care',
+          text: 'One planner who knows your plans, answers on your time zone and stands beside you on the day.',
         },
       ],
     },
     cta: {
-      eyebrow: "Let's Meet",
-      title: 'I would love to hear your *story*',
-      text: 'Tell me about the two of you and the celebration you imagine. I personally read every inquiry and reply within two business days.',
+      eyebrow: 'Let’s Talk',
+      title: 'Tell me about your *plans*',
+      text: 'Tell me about the two of you and the weekend you have in mind. I read every inquiry myself and reply within 48 hours.',
       button: 'Inquire About Your Date',
       note: 'Complimentary 30-minute discovery call',
     },
@@ -661,114 +685,135 @@ const en = {
   /* ─────────────────────────── Inquire ─────────────────────────── */
 
   inquirePage: {
-    meta: { title: 'Inquire' },
+    meta: {
+      title: 'Inquire',
+      description:
+        'Tell us about your Tuscan wedding: season, guest count and region. A personal reply within 24–48 hours, with availability and next steps.',
+    },
     intro: {
       eyebrow: 'Inquire',
-      title: "Let's plan something *beautiful*",
-      text: 'Thank you for considering Tuscan Promise. Share a few details about your celebration and I will reply personally with availability, ideas and an honest picture of what your wedding could look like.',
+      title: 'Let’s talk about your *weekend*',
+      text: 'Share a few details and I’ll reply personally with availability, first ideas and an honest sense of what your wedding could look like. Sending this commits you to nothing.',
       emailLabel: 'Email',
+      whatsappLabel: 'WhatsApp',
+      instagramLabel: 'Instagram',
       locationLabel: 'Studio',
       location: 'Florence, Tuscany · Italy',
       responseLabel: 'Response time',
-      response: 'We personally respond within 24–48 hours',
+      response: 'A personal reply within 24–48 hours',
       timezoneLabel: 'Time zones',
       timezone:
-        'Florence is 6 hours ahead of New York and 9 ahead of Los Angeles. Calls are scheduled between 8 am and 8 pm Eastern Time.',
-      florenceTime: 'Currently in Florence',
-      quote: 'The best weddings begin with a conversation, not a contract.',
+        'Florence is 6 hours ahead of New York and 9 ahead of Los Angeles, so we schedule calls for your morning on either coast.',
+      florenceTime: 'Now in Florence',
+      quote: 'A good plan starts with a conversation, not a contract.',
     },
     form: {
       title: 'Tell us about your *celebration*',
-      requiredNote: 'Fields marked * are required.',
+      requiredNote: 'Fields marked * are required. It takes about three minutes.',
       fields: {
-        coupleNames: { label: 'Couple names', placeholder: 'e.g. Olivia & James' },
-        email: { label: 'Email', placeholder: 'you@example.com' },
-        phone: { label: 'Phone / WhatsApp', placeholder: '+1 (555) 000-0000' },
-        date: { label: 'Preferred date or season', placeholder: 'e.g. June 2027, or flexible in autumn' },
+        coupleNames: { label: 'Your names', placeholder: 'e.g. Olivia & James', hint: '' },
+        email: { label: 'Email', placeholder: 'you@example.com', hint: '' },
+        phone: { label: 'Phone or WhatsApp', placeholder: '+1 (555) 000-0000', hint: 'Optional — include your country code.' },
+        date: {
+          label: 'Preferred date or season',
+          placeholder: 'e.g. June 2027, or flexible in September',
+          hint: 'A month or a season is enough for now.',
+        },
         region: {
-          label: 'Desired Tuscan region',
-          placeholder: 'Select a region',
+          label: 'Where in Tuscany?',
+          placeholder: 'Choose an area',
+          hint: '',
           options: [
-            { value: 'florence', label: 'Florence & Fiesole' },
+            { value: 'florence', label: 'Florence & the Fiesole hills' },
             { value: 'chianti', label: 'Chianti' },
-            { value: 'val-dorcia', label: "Val d'Orcia" },
-            { value: 'siena', label: 'Siena' },
-            { value: 'lucca', label: 'Lucca' },
-            { value: 'undecided', label: 'Not sure yet' },
+            { value: 'val-dorcia', label: "Val d'Orcia & Pienza" },
+            { value: 'siena', label: 'Siena & surroundings' },
+            { value: 'lucca', label: 'Lucca & countryside' },
+            { value: 'undecided', label: 'Not sure yet — open to ideas' },
           ],
         },
         guests: {
           label: 'Estimated guest count',
-          placeholder: 'Select guest count',
+          placeholder: 'Choose a range',
+          hint: '',
           options: [
-            { value: 'under-30', label: 'Under 30' },
-            { value: '30-60', label: '30–60' },
-            { value: '60-100', label: '60–100' },
-            { value: '100-150', label: '100–150' },
-            { value: '150-plus', label: '150+' },
+            { value: 'up-to-20', label: 'Up to 20' },
+            { value: '20-50', label: '20–50' },
+            { value: '50-80', label: '50–80' },
+            { value: '80-120', label: '80–120' },
+            { value: '120-180', label: '120–180' },
+            { value: '180-plus', label: 'More than 180' },
           ],
         },
         service: {
           label: 'Service of interest',
-          placeholder: 'Select a service',
+          placeholder: 'Choose a service',
+          hint: '',
           options: [
             { value: 'full-service', label: 'Full-Service Planning & Design' },
             { value: 'partial-planning', label: 'Partial Planning & Styling' },
             { value: 'day-management', label: 'Wedding Day Management' },
-            { value: 'undecided', label: 'Not sure yet' },
+            { value: 'undecided', label: 'Not sure yet — help us decide' },
           ],
         },
         budget: {
           label: 'Estimated overall budget',
-          placeholder: 'Select a range',
+          placeholder: 'Choose a range',
+          hint: 'For the whole weekend: venue, food, flowers, photography and planning.',
           options: [
-            { value: 'under-50k', label: 'Under €50,000' },
-            { value: '50-100k', label: '€50,000–€100,000' },
-            { value: '100-150k', label: '€100,000–€150,000' },
-            { value: '150-250k', label: '€150,000–€250,000' },
-            { value: '250k-plus', label: '€250,000+' },
+            { value: 'under-75k', label: 'Under €75,000' },
+            { value: '75-125k', label: '€75,000–€125,000' },
+            { value: '125-200k', label: '€125,000–€200,000' },
+            { value: '200-300k', label: '€200,000–€300,000' },
+            { value: '300k-plus', label: 'Over €300,000' },
+            { value: 'exploring', label: 'Still exploring' },
           ],
         },
         timezone: {
           label: 'Your time zone',
-          placeholder: 'Select your time zone',
+          placeholder: 'Choose a time zone',
+          hint: 'So we can suggest call times that suit you.',
           options: [
             { value: 'et', label: 'US Eastern (ET)' },
             { value: 'ct', label: 'US Central (CT)' },
             { value: 'mt', label: 'US Mountain (MT)' },
             { value: 'pt', label: 'US Pacific (PT)' },
-            { value: 'akht', label: 'Alaska / Hawaii' },
-            { value: 'europe', label: 'Europe' },
-            { value: 'other', label: 'Other' },
+            { value: 'akht', label: 'Alaska & Hawaii' },
+            { value: 'uk', label: 'UK & Ireland (GMT)' },
+            { value: 'cet', label: 'Central Europe (CET)' },
+            { value: 'other', label: 'Somewhere else' },
           ],
         },
         vision: {
-          label: 'Your vision',
-          placeholder: 'Tell us about the two of you, the atmosphere you imagine, and anything you already know you love.',
+          label: 'Tell us more',
+          placeholder:
+            'How you met, the feeling you want for the weekend, anything you already know you love — or anything that worries you.',
+          hint: '',
         },
       },
       submit: 'Send Inquiry',
       submitting: 'Sending…',
-      privacy: 'Your details are used only to reply to your inquiry and are never shared.',
+      privacy: 'We use your details only to reply to you. No newsletters, no sharing.',
       errors: {
-        required: 'Please complete this field.',
-        email: 'Please enter a valid email address.',
+        required: 'Please fill in this field.',
+        email: 'Please check your email address — it looks incomplete.',
         select: 'Please choose an option.',
-        phone: 'Please enter a valid phone number.',
-        summary: 'Please review the highlighted fields.',
-        failed: 'Something went wrong while sending. Please try again, or email us directly.',
+        phone: 'Please use digits, spaces and an optional + sign.',
+        summary: 'A few details are missing — they’re highlighted below.',
+        failed: 'Your message didn’t send. Please try again, or email us directly.',
       },
     },
     success: {
       eyebrow: 'Inquiry Received',
       title: 'Grazie, {names}',
-      text: 'Your inquiry is safely with us. I will read it personally and reply within 24–48 hours with availability and a few first ideas.',
-      summaryTitle: 'Your details',
+      text: 'Your inquiry is with us. I’ll read it myself and reply within 24–48 hours with availability and a few first thoughts.',
+      note: 'If you don’t see our reply, please check your spam or promotions folder.',
+      summaryTitle: 'What you shared',
       nextTitle: 'What happens next',
       steps: [
         'A personal reply within 24–48 hours',
-        'A complimentary 30-minute discovery call',
-        'A tailored proposal and itemized budget',
+        'A free 30-minute call at a time that suits you',
+        'A custom proposal with an itemized budget',
       ],
       primary: 'Explore the Portfolio',
       secondary: 'Send Another Inquiry',
@@ -778,10 +823,13 @@ const en = {
   /* ─────────────────────────── 404 ─────────────────────────── */
 
   notFound: {
-    meta: { title: 'Page not found' },
+    meta: {
+      title: 'Page not found',
+      description: 'This page has moved. Return to the Tuscan Promise home page.',
+    },
     eyebrow: '404',
-    title: 'This path leads *elsewhere*',
-    text: 'The page you were looking for has moved or no longer exists. Let us guide you back.',
+    title: 'This page has *moved*',
+    text: 'The page you’re looking for isn’t here anymore. Let’s get you back on track.',
     cta: 'Return Home',
   },
 }
@@ -791,9 +839,9 @@ export type Translation = typeof en
 const it: Translation = {
   meta: {
     siteName: 'Tuscan Promise',
-    title: 'Tuscan Promise — Matrimoni in Toscana',
+    title: 'Tuscan Promise — Wedding planner in Toscana per coppie dall’estero',
     description:
-      "Organizzazione di matrimoni a Firenze, nel Chianti, in Val d'Orcia, a Siena e a Lucca, guidata da una wedding planner americana che vive in Toscana.",
+      "Wedding planning con metodo americano e base a Firenze: matrimoni di più giorni nel Chianti, in Val d'Orcia, a Siena e a Lucca. Budget dettagliati in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -806,7 +854,7 @@ const it: Translation = {
       home: 'Home',
       services: 'Servizi',
       portfolio: 'Portfolio',
-      about: 'Chi Sono',
+      about: 'Chi Siamo',
       inquire: 'Contatti',
     },
     cta: 'Contatti',
@@ -816,8 +864,8 @@ const it: Translation = {
     languages: { en: 'English', it: 'Italiano' },
     menuNote: {
       label: 'Lo Studio',
-      text: "Sede a Firenze · Matrimoni nel Chianti, in Val d'Orcia, a Siena e a Lucca",
-      hours: 'Chiamate su fuso orario USA e italiano',
+      text: "Base a Firenze. Matrimoni nel Chianti, in Val d'Orcia, a Siena e a Lucca.",
+      hours: 'Call su orario USA (Est e Pacifico) e italiano',
     },
   },
 
@@ -828,13 +876,13 @@ const it: Translation = {
   },
 
   footer: {
-    tagline: "Wedding planning in tutta la Toscana, da una planner americana che l'ha scelta come casa.",
+    tagline: 'Wedding planning in Toscana per coppie che vivono oltreoceano. Con base a Firenze, tutto l’anno.',
     exploreLabel: 'Esplora',
     baseLabel: 'Sede',
     base: 'Firenze, Toscana · Italia',
     regionsLabel: 'Organizziamo a',
     regions: "Firenze · Chianti · Val d'Orcia · Siena · Lucca",
-    contactLabel: 'Scrivici',
+    contactLabel: 'Scriveteci',
     languageLabel: 'Lingua',
     copyright: 'Tuscan Promise. Tutti i diritti riservati.',
     backToTop: 'Torna su',
@@ -844,70 +892,77 @@ const it: Translation = {
 
   home: {
     hero: {
-      eyebrow: 'Destination Wedding Planning · Toscana, Italia',
-      title: 'Matrimoni toscani *senza tempo*, organizzati con leggerezza da lontano',
+      eyebrow: 'Destination Wedding · Toscana',
+      title: 'Matrimoni in Toscana, organizzati da chi *ci vive*',
       subtitle:
-        "Una wedding planner americana sul posto tra Firenze, Chianti, Val d'Orcia, Siena e Lucca — fluente nelle vostre aspettative e nell'ospitalità italiana.",
+        'Da Firenze, con metodo americano: budget chiari, call sul vostro fuso orario e un team sul posto dall’aperitivo di benvenuto al brunch di saluto.',
       cta: 'Verifica la Disponibilità',
       secondaryCta: 'Scopri i Servizi',
       regions: ['Firenze', 'Chianti', "Val d'Orcia", 'Siena', 'Lucca'],
       scroll: 'Scorri',
-      image: "Luce dorata sulle colline di cipressi, Val d'Orcia — campo largo della cerimonia",
+      image: "Luce del tardo pomeriggio sulle colline di cipressi, Val d'Orcia — campo largo della cerimonia",
+    },
+
+    highlights: {
+      eyebrow: 'Lo Studio in Breve',
+      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', 'Pochi matrimoni l’anno'],
     },
 
     press: {
-      eyebrow: 'Le Nostre Pubblicazioni',
-      outlets: ['Vogue Weddings', 'Over The Moon', 'Style Me Pretty', "Harper's Bazaar Brides"],
+      eyebrow: 'Ne Hanno Parlato',
+      // DRAFT_REPLACE_WITH_REAL — elencare solo testate che hanno davvero pubblicato il vostro lavoro.
+      outlets: ['Testata Uno', 'Testata Due', 'Testata Tre', 'Testata Quattro'],
     },
 
     manifesto: {
-      eyebrow: 'La Nostra Promessa',
-      title: 'Dove la *chiarezza* americana incontra la *grazia* italiana',
+      eyebrow: 'Perché Tuscan Promise',
+      title: 'Bellezza *italiana*, chiarezza *americana*',
       paragraphs: [
-        "Organizzare un matrimonio dall'altra parte dell'oceano dovrebbe essere un piacere, non un salto nel buio. Tuscan Promise nasce da un'idea semplice: meritate una planner che capisca come lavorate a casa e come funzionano davvero le cose qui.",
-        'Vivo in Toscana, parlo entrambe le lingue e traduco molto più delle parole — tempistiche, contratti, usanze e aspettative. Ogni preventivo è dettagliato in dollari ed euro, ogni fornitore è qualcuno con cui ho condiviso un giorno di nozze, e ogni decisione viene spiegata prima di essere presa.',
-        'Il risultato è una celebrazione inconfondibilmente italiana — lunghe tavolate sotto gli ulivi, una cucina di famiglia, un tramonto che sembra pensato solo per voi — con la cura attenta e puntuale che vi aspettate.',
+        'Organizzare un matrimonio da un altro continente fa nascere domande legittime. Chi c’è davvero sul posto? Quanto costa, in dollari? Che cosa abbiamo appena firmato? Tuscan Promise nasce per rispondere prima ancora che le facciate.',
+        'Vengo dagli Stati Uniti e vivo a Firenze. Tratto con i fornitori in italiano, vi traduco ogni contratto riga per riga e preparo budget dettagliati in USD ed EUR. Le call si fissano sulla vostra mattina, non sulla nostra.',
+        'Il risultato è la Toscana che cercate — una tenuta di famiglia, lunghe tavolate sotto gli ulivi, una cucina che serve lo stesso paese da decenni — gestita con la calma e la puntualità a cui siete abituati.',
       ],
-      signature: 'Con affetto, da Firenze',
+      signature: 'Dal nostro studio di Firenze',
       pillars: [
-        { title: 'Budget trasparenti', text: 'Dettagliati in USD ed EUR, senza costi nascosti' },
-        { title: 'Un unico referente', text: 'Bilingue, sul vostro fuso orario' },
-        { title: 'Fornitori scelti di persona', text: 'Artigiani che conosciamo per nome' },
+        { title: 'Budget in USD ed EUR', text: 'Voce per voce, con ogni pagamento in calendario' },
+        { title: 'Un unico riferimento', text: 'Bilingue e sul vostro fuso orario' },
+        { title: 'Fornitori conosciuti di persona', text: 'Scelti tra chi ha già lavorato con noi' },
       ],
-      image: 'Dettaglio — menu calligrafato su lino, rametto d’ulivo, argenteria d’epoca',
+      image: 'Dettaglio — menu scritto a mano su lino, rametto d’ulivo, argenteria d’epoca',
     },
 
     weddings: {
-      eyebrow: 'Matrimoni Toscani Selezionati',
-      title: 'Celebrazioni vere, *radicate* nel territorio',
+      eyebrow: 'Matrimoni Scelti',
+      title: 'Matrimoni che nascono dal *luogo*',
       intro:
-        "Ogni matrimonio che organizziamo prende forma dal suo paesaggio — una villa rinascimentale sopra Firenze, un casale in Val d'Orcia, un giardino murato alle porte di Lucca.",
+        "Una terrazza sopra Firenze. Un'unica lunga tavola tra le vigne della Val d'Orcia. Un giardino di limoni alle porte di Lucca. Ogni progetto parte dal luogo.",
       cta: 'Esplora il Portfolio',
     },
 
     services: {
-      eyebrow: 'Il Nostro Metodo',
-      title: 'Tre modi per *iniziare* la vostra storia toscana',
+      eyebrow: 'Come Lavoriamo',
+      title: 'Tre modi di *lavorare* con noi',
       intro:
-        'Che desideriate affidarci ogni dettaglio o avere una guida di fiducia nel giorno stesso, ogni servizio nasce dalla stessa promessa: chiarezza, cura e autentico artigianato italiano.',
-      note: 'Ogni servizio include contratti bilingui, budget dettagliati in USD/EUR e una planner dedicata sul posto.',
+        'Organizzazione completa, parziale o una guida sicura per le ultime settimane. Ognuna include le stesse basi: contratti bilingui, budget in due valute e qualcuno sul posto, in Toscana.',
+      note: 'Ogni servizio include contratti bilingui, budget dettagliati in USD/EUR e un team sul posto il giorno del matrimonio.',
       cta: 'Scopri i Servizi',
     },
 
+    // DRAFT_REPLACE_WITH_REAL — testimonianze di esempio; sostituire con parole reali (con il consenso delle coppie).
     testimonials: {
-      eyebrow: 'Parole Gentili',
+      eyebrow: 'Dicono di Noi',
       title: 'Dalle coppie che hanno detto *sì*',
       items: [
         {
           quote:
-            "Abbiamo organizzato tutto da Manhattan senza mai sentirci lontani. Conosceva ogni fornitore per nome, rispondeva alle nostre chiamate con l'orario di New York e ha trasformato una villa in collina nel weekend più bello della nostra vita.",
+            'Abbiamo organizzato tutto da Manhattan con una call di un’ora ogni due giovedì. Sapevamo sempre cosa era stato pagato, cosa restava aperto e cosa stavamo firmando — in inglese. Il giorno del matrimonio nessuno è venuto a farci una sola domanda.',
           couple: 'Charlotte & Henry',
           location: 'New York, NY',
           detail: 'Sposi nel Chianti',
         },
         {
           quote:
-            'Le nostre famiglie parlano ancora della cena sotto gli ulivi. Ogni euro era giustificato, ogni sorpresa era una bella sorpresa, e i nostri ospiti dal Texas si sono sentiti amici di vecchia data del paese.',
+            'Settanta ospiti dal Texas, tre giorni, due borghi in collina. Le navette erano puntuali, la serata pizza di benvenuto ha dato il tono giusto e, quando prima di cena si è alzato il vento, c’era già un piano per spostare i tavoli nel fienile.',
           couple: 'Hannah & Liam',
           location: 'Austin, TX',
           detail: "Sposi in Val d'Orcia",
@@ -916,53 +971,61 @@ const it: Translation = {
     },
 
     planner: {
-      eyebrow: 'La Wedding Planner',
-      title: 'Ciao, sono *Caroline*',
-      role: 'Fondatrice & Lead Planner',
+      eyebrow: 'Dietro lo Studio',
+      title: 'Dagli Stati Uniti, *di casa* a Firenze',
+      role: 'Founder & Lead Planner',
+      // DRAFT_REPLACE_WITH_REAL — bozza della biografia; adattarla alla storia reale.
       paragraphs: [
-        "Sono cresciuta a Charleston, mi sono innamorata di Firenze durante un semestre di studio all'estero e non me ne sono più andata. Oltre dieci anni dopo, la Toscana è casa mia — e aiutare coppie da tutti gli Stati Uniti a sposarsi qui è il lavoro della mia vita.",
-        'Conosco le domande che avrete perché un tempo erano anche le mie. Il mio ruolo è essere la vostra alleata sul posto: negoziare con garbo, proteggere il vostro budget e aprirvi le porte di tenute di famiglia e artigiani che pochi visitatori conoscono.',
+        'Ho lasciato gli Stati Uniti per Firenze anni fa e ci vivo per le stesse ragioni per cui forse pensate di sposarvi qui: la luce, la cucina e quel pranzo lungo che diventa sera.',
+        'Oggi organizzo pochi matrimoni l’anno per coppie che vivono lontano. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
       ],
       facts: [
-        { value: '12', label: 'Anni in Toscana' },
-        { value: '140+', label: 'Matrimoni organizzati' },
-        { value: 'EN · IT', label: 'Fluente in entrambe' },
+        { value: 'Firenze', label: 'La nostra base, tutto l’anno' },
+        { value: 'EN · IT', label: 'In ogni call e contratto' },
+        { value: 'ET · PT', label: 'Call sul vostro fuso orario' },
       ],
-      signature: 'Caroline',
       cta: 'Leggi la Mia Storia',
-      image: 'Ritratto della fondatrice — luce naturale, cortile fiorentino',
+      image: 'Ritratto founder — luce naturale, cortile fiorentino',
     },
 
     closing: {
-      eyebrow: 'Date Disponibili 2027 & 2028',
-      title: 'Iniziamo il vostro capitolo *toscano*',
-      text: "Raccontateci la stagione, il numero di ospiti e l'atmosfera che immaginate. Rispondiamo personalmente entro due giorni lavorativi con disponibilità e prossimi passi.",
+      eyebrow: 'Date Aperte per il 2027 e il 2028',
+      title: 'Raccontateci il vostro *weekend*',
+      text: 'Indicateci la stagione, un numero di ospiti approssimativo e ciò che conta di più per voi. Riceverete una risposta personale entro 48 ore, con disponibilità e prossimi passi concreti.',
       cta: 'Verifica la Disponibilità',
-      note: 'Prima consulenza gratuita di 30 minuti',
+      note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
 
   /* ─────────────────────────── Services ─────────────────────────── */
 
   servicesPage: {
-    meta: { title: 'Servizi' },
+    meta: {
+      title: 'Servizi',
+      description:
+        'Organizzazione completa, parziale e coordinamento del giorno in Toscana, con contratti bilingui, budget in USD/EUR e logistica degli ospiti su più giorni.',
+    },
     header: {
       eyebrow: 'Servizi',
-      title: 'Organizzazione su misura, *radicata* in Toscana',
+      title: 'Un progetto costruito sul vostro *weekend*',
       intro:
-        'Non esistono due matrimoni toscani uguali. Ogni servizio inizia con una conversazione su chi siete, su come volete far sentire i vostri ospiti e su come preferite lavorare — poi costruiamo il progetto intorno a voi, non a un modello.',
-      image: 'Campo largo — tavoli della cena a lume di candela nel cortile di una villa, all’ora blu',
+        'Quasi tutte le nostre coppie scelgono un weekend intero: aperitivo o serata pizza di benvenuto, cerimonia e cena, poi il brunch di saluto. Organizziamo tutto in base a come volete vivere quei giorni — e a quanto volete essere coinvolti da casa.',
+      image: 'Campo largo — tavoli a lume di candela nel cortile di una villa, al crepuscolo',
     },
     tiersIntro: {
-      eyebrow: 'I Nostri Servizi',
-      title: 'Scegliete il livello di *cura* che desiderate',
-      text: 'Tre servizi, un solo standard. Ognuno include contratti bilingui, budget dettagliati in USD ed EUR e una planner dedicata che vive qui.',
+      eyebrow: 'I Servizi',
+      title: 'Scegliete quanto essere *coinvolti*',
+      text: 'Tre livelli di supporto, un solo standard. Ognuno include contratti bilingui, budget dettagliati in USD ed EUR e qualcuno che vive qui.',
     },
     labels: {
       idealFor: 'Ideale per',
-      deliverables: 'Cosa include',
+      deliverables: 'Cosa comprende',
       investment: 'Investimento',
-      cta: 'Richiedi Informazioni',
+      proposal: 'Proposta su misura',
+      proposalNote: 'Definita in base a ospiti, location e durata del weekend',
+      from: 'Da',
+      feeNote: 'Onorario di organizzazione · costi dei fornitori a parte',
+      cta: 'Chiedi Informazioni',
     },
     tiers: [
       {
@@ -970,53 +1033,49 @@ const it: Translation = {
         slug: 'full-service',
         title: 'Organizzazione Completa & Design',
         summary:
-          "Dalla ricerca della location all'ultimo ballo, progettiamo e dirigiamo l'intera celebrazione — direzione creativa, gestione del budget, selezione dei fornitori ed esperienza degli ospiti.",
+          'Progettiamo con voi l’intero weekend — location, budget, fornitori, viaggi degli ospiti e ogni evento attorno al matrimonio — e il nostro team lo gestisce sul posto, giorno per giorno.',
         overview:
-          "Il nostro servizio più completo. Vi accompagniamo dalla prima selezione di location fino al brunch di saluto, curando ogni dettaglio creativo e logistico così che possiate godervi il fidanzamento — e arrivare in Toscana come ospiti del vostro stesso matrimonio.",
+          'Il servizio più completo, per chi desidera un unico riferimento per tutto. Partiamo dalla ricerca della location e da un budget in due valute, costruiamo con voi design e squadra di fornitori e gestiamo l’intero weekend sul posto — dal brindisi di benvenuto all’ultima navetta dopo il brunch.',
         ideal: 'Ideale per chi pianifica con 12–18 mesi di anticipo',
-        highlights: ['Ricerca location & sopralluoghi', 'Design & styling completo', 'Viaggio ospiti & weekend di benvenuto'],
+        highlights: ['Ricerca location & sopralluoghi', 'Design, styling & fornitori', 'Viaggi ospiti & programma del weekend'],
         idealFor: [
           'Coppie che pianificano con 12–18 mesi di anticipo',
-          'Celebrazioni di più giorni da 60–200 ospiti',
-          'Chi desidera un unico partner di fiducia per tutto',
+          'Weekend da 50 a 180 ospiti',
+          'Chi vuole un unico riferimento per tutto',
         ],
         deliverables: [
-          'Selezione di location & sopralluoghi accompagnati',
-          'Direzione creativa completa, moodboard & styling',
+          'Selezione di location, video-sopralluoghi & visite',
+          'Budget voce per voce in USD/EUR & calendario pagamenti',
           'Ricerca fornitori, trattative & contratti bilingui',
-          'Monitoraggio del budget dettagliato in USD/EUR',
-          'Viaggio, alloggi ospiti & weekend di benvenuto',
-          'Regia della settimana del matrimonio con team sul posto',
+          'Concept di design, styling & degustazioni',
+          'Transfer ospiti, camere & programma del weekend',
+          'Team sul posto per ogni evento del weekend',
         ],
-        investment: 'Da €18.000',
-        investmentNote: 'Onorario di organizzazione & design · costi dei fornitori esclusi',
-        image: 'La planner e la coppia studiano le planimetrie nella loggia di una villa',
+        image: 'Planner e coppia studiano le planimetrie nella loggia di una villa',
       },
       {
         number: '02',
         slug: 'partial-planning',
         title: 'Organizzazione Parziale & Styling',
         summary:
-          'Avete già trovato la vostra villa? Interveniamo per affinare la visione, scegliere gli artigiani toscani giusti e dare a ogni momento uno stile coerente ed editoriale.',
+          'Avete già prenotato la villa? Scegliamo i fornitori toscani giusti, definiamo il design, gestiamo contratti e logistica e coordiniamo il matrimonio, perché il progetto avviato regga fino in fondo.',
         overview:
-          'Per le coppie che hanno già una location e desiderano una guida esperta per completare il quadro. Affiniamo la vostra visione e vi mettiamo in contatto con gli artigiani toscani che la renderanno reale — mantenendo tempi e budget sereni e chiari.',
-        ideal: 'Ideale per chi ha già scelto la location',
-        highlights: ['Selezione fornitori & contratti', 'Concept & moodboard', 'Tempistiche & logistica'],
+          'Per chi ha già una location e cerca una persona esperta che porti avanti il progetto. Completiamo la squadra di fornitori, diamo una direzione al design, rivediamo ogni contratto e organizziamo la logistica — poi coordiniamo il giorno del matrimonio.',
+        ideal: 'Ideale per chi ha già prenotato la location',
+        highlights: ['Fornitori & contratti', 'Direzione del design & styling', 'Tempistiche & logistica'],
         idealFor: [
-          'Coppie che hanno già prenotato la location',
+          'Coppie con la location già prenotata',
           'Chi pianifica con 6–12 mesi di anticipo',
-          'Chi ama il design ma cerca competenza locale',
+          'Chi ama il design ma cerca esperienza locale',
         ],
         deliverables: [
-          'Concept, palette & moodboard',
-          'Selezione e prenotazione dei fornitori',
+          'Proposta e prenotazione dei fornitori',
           'Revisione & traduzione dei contratti',
-          'Cronoprogramma & piano logistico',
-          'Sopralluogo finale in location',
-          'Regia del giorno con team sul posto',
+          'Direzione del design, palette & styling',
+          'Monitoraggio del budget in USD/EUR',
+          'Cronoprogramma & piano dei trasporti',
+          'Team sul posto il giorno del matrimonio',
         ],
-        investment: 'Da €9.500',
-        investmentNote: 'Onorario di organizzazione & styling · costi dei fornitori esclusi',
         image: 'Dettaglio di styling — tovagliato, ceramiche artigianali e rose da giardino',
       },
       {
@@ -1024,102 +1083,104 @@ const it: Translation = {
         slug: 'day-management',
         title: 'Coordinamento del Giorno',
         summary:
-          'Per le coppie che hanno organizzato tutto con cura, prendiamo le redini nelle ultime settimane, così potrete vivere ogni istante del vostro giorno.',
+          'Avete organizzato tutto da soli. Otto settimane prima subentriamo noi: confermiamo ogni fornitore in italiano, prepariamo la scaletta e guidiamo la giornata, così voi e le vostre famiglie sarete ospiti.',
         overview:
-          "Voi avete organizzato; noi ci assicuriamo che tutto si svolga alla perfezione. Interveniamo otto settimane prima del matrimonio per confermare ogni fornitore, definire la scaletta e guidare la giornata — così voi e le vostre famiglie potrete semplicemente esserci.",
-        ideal: 'Ideale per matrimoni intimi & auto-organizzati',
-        highlights: ["Passaggio di consegne nell'ultimo mese", 'Prove & regia sul posto', 'Contatto con fornitori & famiglie'],
+          'Per chi ha organizzato in autonomia e desidera una guida calma e bilingue per l’ultimo tratto. Interveniamo otto settimane prima, confermiamo ogni dettaglio in italiano, proviamo la cerimonia e gestiamo la giornata dall’allestimento ai saluti.',
+        ideal: 'Ideale per matrimoni intimi e organizzati in autonomia',
+        highlights: ['Passaggio di consegne a otto settimane', 'Conferme ai fornitori in italiano', 'Prove & coordinamento sul posto'],
         idealFor: [
-          'Coppie che hanno organizzato in autonomia',
+          'Coppie che hanno organizzato da sole',
           'Matrimoni intimi ed elopement',
-          'Chi desidera una guida serena e bilingue nel giorno',
+          'Chi vuole una guida bilingue nel giorno',
         ],
         deliverables: [
-          'Incontro di passaggio otto settimane prima',
-          'Conferme dei fornitori in italiano',
-          'Scaletta dettagliata & elenco contatti',
-          'Regia delle prove della cerimonia',
-          'Fino a 12 ore di coordinamento sul posto',
-          'Kit di emergenza & piani alternativi',
+          'Incontro di passaggio a otto settimane',
+          'Conferme ai fornitori in italiano',
+          'Scaletta & elenco contatti',
+          'Prova della cerimonia',
+          'Fino a 12 ore sul posto',
+          'Piano alternativo per meteo & tempi',
         ],
-        investment: 'Da €4.500',
-        investmentNote: 'Onorario di coordinamento · costi dei fornitori esclusi',
-        image: 'La planner sistema le sedie della cerimonia tra i cipressi prima dell’arrivo degli ospiti',
+        image: 'Sedie della cerimonia allestite tra i cipressi prima dell’arrivo degli ospiti',
       },
     ],
     support: {
       eyebrow: 'Supporto a Distanza',
-      title: "Tutto ciò che è oltreoceano, *gestito* qui",
-      intro: 'Incluso in ogni servizio di organizzazione: la competenza sul posto che rende un destination wedding davvero sereno.',
+      title: 'Il lato italiano, *gestito* da noi',
+      intro: 'Incluso in ogni servizio: il lavoro sul posto più difficile da seguire da un altro fuso orario.',
       items: [
         {
           title: 'Ricerca della Location',
-          text: 'Ville private, tenute vinicole e borghi medievali — selezionati in base al vostro stile, al numero di ospiti e al budget, con visite video in diretta o sopralluoghi accompagnati.',
-          points: ['Disponibilità e prezzi in un unico posto', 'Note sincere su ogni opzione'],
+          text: 'Ville, tenute vinicole e palazzi nei borghi, selezionati in base a ospiti, stagione e budget. Ve li mostriamo in video-sopralluogo dal vivo, prima che qualcuno prenoti un volo.',
+          points: ['Note sincere su accessi, piano pioggia e orari', 'Disponibilità e prezzi messi a confronto'],
         },
         {
           title: 'Trattative Bilingui con i Fornitori',
-          text: 'Trattiamo in italiano, rivediamo ogni contratto riga per riga e ve lo spieghiamo con chiarezza — così nulla va perso e nulla è dato per scontato.',
-          points: ['Contratti tradotti & spiegati', 'Prezzi locali equi e tutelati'],
+          text: 'Trattiamo in italiano e rivediamo ogni contratto riga per riga, poi ve lo spieghiamo con parole semplici: cosa è incluso, cosa è extra e quando scade ogni pagamento.',
+          points: ['Contratti tradotti & spiegati', 'Tutti i pagamenti in un unico calendario'],
         },
         {
-          title: 'Logistica Ospiti su Più Giorni',
-          text: 'Aperitivo di benvenuto, degustazioni, transfer e brunch di saluto — un’esperienza che trasforma il matrimonio in una vacanza toscana.',
-          points: ['Blocchi camere & transfer', 'Contenuti per il sito ospiti & itinerari'],
+          title: 'Logistica degli Ospiti su Più Giorni',
+          text: 'Navette tra i borghi, camere vicino alla location e gli eventi di benvenuto e di saluto che permettono agli ospiti di godersi il weekend senza noleggiare un’auto.',
+          points: ['Transfer dagli aeroporti di Firenze e Pisa', 'Programmi e note di benvenuto per gli ospiti'],
         },
       ],
     },
     faq: {
-      eyebrow: 'Domande',
-      title: 'Sposarsi in Toscana, *le risposte*',
-      intro: 'Alcune delle domande che ci fanno più spesso le coppie che organizzano dagli Stati Uniti.',
+      eyebrow: 'Domande Frequenti',
+      title: 'Organizzare da lontano: le *risposte*',
+      intro: 'Le domande che le coppie americane ci fanno più spesso, con risposte chiare.',
       items: [
         {
-          q: 'Con quanto anticipo dovremmo iniziare a organizzare?',
-          a: "Per l'alta stagione (maggio–giugno e settembre–ottobre) consigliamo 12–18 mesi, per assicurarsi le ville e i fornitori più richiesti. I matrimoni intimi e le date fuori stagione possono prendere forma splendidamente anche in 6–9 mesi.",
+          q: 'Con quanto anticipo prenotare planner e location?',
+          a: 'Per maggio, giugno, settembre e ottobre consigliamo 12–18 mesi: le ville e i fotografi più richiesti si prenotano per primi. Matrimoni più piccoli, o date ad aprile, luglio o novembre, si organizzano bene anche in 8–10 mesi. Conviene fissare prima l’organizzazione: vi aiuteremo a scegliere una location adatta a ospiti e budget.',
         },
         {
-          q: 'Il rito civile in Italia è complicato per i cittadini americani?',
-          a: 'Richiede alcuni documenti e un appuntamento al Consolato USA di Firenze, ma è assolutamente gestibile. Molte coppie scelgono una cerimonia simbolica in Toscana e firmano legalmente a casa — vi illustreremo entrambe le opzioni.',
+          q: 'Come funzionano budget e pagamenti ai fornitori?',
+          a: 'Riceverete un budget dettagliato in euro, con una stima in dollari, aggiornato a ogni cambiamento. Quasi tutti i fornitori italiani chiedono un acconto alla prenotazione e il saldo poco prima del matrimonio, di solito con bonifico. Teniamo tutte le scadenze in un unico calendario condiviso e ve le ricordiamo per tempo.',
         },
         {
-          q: 'Dobbiamo visitare la Toscana prima del matrimonio?',
-          a: 'È bello, ma non è mai obbligatorio. Offriamo visite video in diretta delle location e degustazioni spedite a domicilio quando serve. Chi può viaggiare di solito viene una volta, circa 6–9 mesi prima.',
+          q: 'Possiamo sposarci legalmente in Italia o è meglio un rito simbolico?',
+          a: 'Sono possibili entrambi. Il rito civile richiede alcuni documenti, una dichiarazione giurata al Consolato USA di Firenze e un appuntamento in Comune qualche giorno prima. Molte coppie firmano negli Stati Uniti e celebrano qui un rito simbolico, scegliendo in piena libertà luogo, orario e parole.',
         },
         {
-          q: 'Come gestite il budget tra dollari ed euro?',
-          a: 'Ogni preventivo è dettagliato in entrambe le valute, con una nota chiara sul tasso di cambio ipotizzato. I pagamenti ai fornitori sono pianificati in anticipo, senza sorprese, e saprete sempre dove va ogni euro.',
+          q: 'Quante volte dovremo venire in Italia?',
+          a: 'Nessun viaggio è obbligatorio. Di solito le coppie vengono una volta, 6–10 mesi prima, per vedere le location e fare le degustazioni in un weekend lungo. Se il viaggio non è possibile, organizziamo video-sopralluoghi dal vivo e, quando si può, spediamo campioni e note di degustazione.',
         },
         {
-          q: 'Qual è la stagione migliore per un matrimonio in Toscana?',
-          a: 'Fine maggio, giugno e settembre offrono giornate calde e serate dorate. Ottobre porta la vendemmia e una luce più morbida. Luglio e agosto sono splendidi ma caldi: pianifichiamo cerimonie nel tardo pomeriggio e in luoghi ombreggiati.',
+          q: 'Organizzate trasporti e alloggi per gli ospiti?',
+          a: 'Sì. Blocchiamo camere vicino alla location, organizziamo transfer dagli aeroporti di Firenze e Pisa e navette per ogni evento. Le strade di collina sono strette e poco illuminate, quindi non chiediamo mai agli ospiti di guidare al ritorno. Ognuno riceve un programma chiaro con gli orari di partenza.',
         },
         {
-          q: 'Potete aiutare i nostri ospiti con viaggio e alloggio?',
-          a: 'Certo. Organizziamo blocchi camere, transfer privati ed esperienze facoltative come corsi di cucina e degustazioni, e prepariamo itinerari perché i vostri ospiti si sentano accolti dall’arrivo alla partenza.',
+          q: 'Potete organizzare tutto il weekend, non solo il matrimonio?',
+          a: 'È così che festeggia la maggior parte delle nostre coppie. Un weekend tipo comprende aperitivo o serata pizza di benvenuto, cerimonia e cena, brunch di saluto, spesso con una degustazione o un corso di cucina nel mezzo. Organizziamo e seguiamo ogni evento, così potete passare il weekend con i vostri ospiti.',
         },
       ],
-      moreText: 'Non trovate la vostra domanda?',
+      moreText: 'Avete una domanda che non trovate qui?',
       moreCta: 'Scriveteci direttamente',
     },
     cta: {
       eyebrow: 'Iniziamo a Parlarne',
-      title: 'Troviamo il servizio *giusto* per voi',
-      text: 'Condividete qualche dettaglio sulla vostra celebrazione e vi consiglieremo il livello di supporto più adatto — con un quadro sincero di ciò che comporta.',
+      title: 'Troviamo il *livello* di supporto giusto',
+      text: 'Raccontateci qualcosa dei vostri piani: vi consiglieremo il servizio più adatto, con un quadro chiaro di ciò che comprende prima di qualsiasi proposta.',
       button: 'Verifica la Disponibilità',
-      note: 'Prima consulenza gratuita di 30 minuti',
+      note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
 
   /* ─────────────────────────── Portfolio ─────────────────────────── */
 
   portfolioPage: {
-    meta: { title: 'Portfolio' },
+    meta: {
+      title: 'Portfolio',
+      description:
+        "Storie di matrimoni in ville, tenute vinicole e borghi tra Firenze, Chianti, Siena, Lucca e la Val d'Orcia.",
+    },
     header: {
       eyebrow: 'Portfolio',
-      title: 'Matrimoni toscani, *raccontati* con cura',
+      title: 'Matrimoni raccontati dal *luogo*',
       intro:
-        "Una selezione delle celebrazioni che abbiamo organizzato tra Firenze, Chianti, Siena, Lucca e la Val d'Orcia — ognuna plasmata dalla sua coppia, dalla sua stagione e dal suo paesaggio.",
+        "Una selezione di matrimoni tra Firenze, Chianti, Siena, Lucca e la Val d'Orcia — ognuno plasmato dalla sua coppia, dalla sua stagione e dal suo paesaggio.",
     },
     filters: {
       label: 'Filtra i matrimoni per ambientazione',
@@ -1128,7 +1189,7 @@ const it: Translation = {
       countryside: 'Tenute in Campagna',
       intimate: 'Celebrazioni Intime',
     },
-    cardCta: 'Scopri il Matrimonio',
+    cardCta: 'Leggi la Storia',
     modal: {
       label: 'Storia del matrimonio',
       close: 'Chiudi',
@@ -1146,9 +1207,11 @@ const it: Translation = {
         venue: 'Location',
         planning: 'Organizzazione & Design',
       },
-      ctaTitle: 'Sognate qualcosa di *simile*?',
-      cta: 'Organizza una Celebrazione Così',
+      ctaTitle: 'State pensando a qualcosa di *simile*?',
+      cta: 'Verifica la Disponibilità',
     },
+    // DRAFT_REPLACE_WITH_REAL — casi di esempio: coppie, location, storie,
+    // gallerie e fornitori sono segnaposto editoriali.
     weddings: [
       {
         slug: 'olivia-james',
@@ -1162,15 +1225,15 @@ const it: Translation = {
         guests: '120',
         style: 'Black Tie',
         tags: ['Black Tie', 'Cerimonia in Giardino', '120 Ospiti'],
-        image: 'Coppia sulla terrazza della villa con lo skyline di Firenze al tramonto',
-        excerpt: 'Una serata black tie sopra Firenze, con il Duomo illuminato al tramonto.',
+        image: 'La coppia sulla terrazza della villa con Firenze al tramonto',
+        excerpt: 'Una serata black tie sopra Firenze, organizzata da Boston con una call al mese.',
         story: [
-          "Olivia e James desideravano l'eleganza di una sala da ballo di Boston con il romanticismo di un giardino fiorentino. Abbiamo celebrato la cerimonia sotto cipressi secolari, per poi accompagnare gli ospiti sulla terrazza mentre la città si accendeva.",
-          "La cena è stata servita su lunghe tavolate in avorio e verde profondo, con un quartetto d'archi seguito da una band jazz fiorentina. Il weekend è iniziato con un aperitivo di benvenuto in Oltrarno e si è concluso con un pranzo di saluto sulle colline di Fiesole.",
+          'Olivia e James volevano la formalità di una sala da ballo di Boston e la naturalezza di un giardino fiorentino. Con 120 ospiti e due lavori a tempo pieno, ci hanno chiesto una cosa sola: non doversi mai domandare cosa stesse succedendo in Italia.',
+          'Ci siamo sentiti il primo martedì di ogni mese e abbiamo tenuto il budget in un foglio condiviso, in euro e in dollari. La cerimonia si è svolta sotto i cipressi alle sei; la cena si è spostata sulla terrazza mentre la città si illuminava, con navette per Firenze ogni mezz’ora dopo mezzanotte.',
         ],
         gallery: [
           'Navata della cerimonia tra ulivi e candele',
-          'Ritratto degli sposi nei giardini della villa',
+          'Ritratto della coppia nei giardini della villa',
           'Dettaglio della tavola — lino avorio e foglie verde scuro',
           'Primo ballo sulla terrazza, con le luci della città',
         ],
@@ -1191,19 +1254,19 @@ const it: Translation = {
         location: 'Siena',
         season: 'Giugno',
         guests: '75',
-        style: 'Eleganza Rustica',
-        tags: ['Eleganza Rustica', 'Cena in Vigna', '75 Ospiti'],
-        image: 'Lunga tavolata tra i filari, candele e fiori di campo',
-        excerpt: 'Colline, fiori di campo e una cena a lume di candela tra le vigne.',
+        style: 'Eleganza di Campagna',
+        tags: ['Eleganza di Campagna', 'Cena in Vigna', '75 Ospiti'],
+        image: 'Lunga tavola tra i filari, candele e fiori di campo',
+        excerpt: 'Settantacinque ospiti, un’unica lunga tavola tra le vigne e il tramonto in collina.',
         story: [
-          "Sophie e Daniel si sono innamorati della Val d'Orcia durante un viaggio in auto, anni prima del fidanzamento. Volevano che il matrimonio somigliasse a quel viaggio: cieli aperti, cibo semplice e perfetto, e nessun altro posto dove essere.",
-          'La cerimonia si è svolta su una collina affacciata sulla valle, seguita da una cena di pici e Chianina su un’unica lunga tavola tra le vigne. Gli ospiti hanno soggiornato negli agriturismi vicini e il giorno dopo hanno esplorato Pienza e Montalcino.',
+          "Sophie e Daniel avevano attraversato la Val d'Orcia in auto anni prima del fidanzamento. Volevano un matrimonio che somigliasse a quel viaggio: orizzonti aperti, cucina semplice e fatta bene, nessun altro posto dove essere.",
+          'La tenuta si trova in fondo a una strada sterrata, quindi abbiamo programmato ogni transfer da Pienza e Montalcino e fissato la cerimonia alle 18:30, dopo il caldo di giugno. A cena pici e carne locale su un’unica tavola tra i filari, con il fienile coperto pronto in caso di vento.',
         ],
         gallery: [
           'Cerimonia in collina con la valle sullo sfondo',
           'La coppia su una strada di cipressi',
           'Centrotavola di fiori di campo in vasi di terracotta',
-          'Brindisi degli ospiti alla tavola in vigna al tramonto',
+          'Brindisi degli ospiti alla tavola in vigna, al tramonto',
         ],
         credits: {
           photography: 'Nome Fotografo · Siena',
@@ -1227,14 +1290,14 @@ const it: Translation = {
         image: 'La sposa attraversa la limonaia, il velo mosso dalla brezza',
         excerpt: 'Limoni, rose da giardino e una limonaia a lume di candela vicino a Lucca.',
         story: [
-          'Grace e Matthew sognavano un matrimonio in giardino grandioso ma personale. Una villa seicentesca alle porte di Lucca, con la sua limonaia e i parterre all’italiana, è stata la cornice perfetta.',
-          'La cerimonia si è svolta tra i limoni in vaso, seguita dal cocktail nel parterre e dalla cena nella limonaia illuminata dalle candele. Un’aria di Puccini — omaggio al più celebre figlio di Lucca — ha aperto la serata.',
+          'Grace e Matthew desideravano un matrimonio in giardino formale, ma senza rigidità. Una villa seicentesca alle porte di Lucca, con la sua limonaia e i parterre all’italiana, è stata la cornice giusta.',
+          'A maggio, a Lucca, gli acquazzoni arrivano all’improvviso: per questo abbiamo allestito la limonaia per la cena fin dall’inizio, invece di tenerla di riserva. Cerimonia tra i limoni in vaso, aperitivo nel parterre e un’aria di Puccini — omaggio al compositore più celebre di Lucca — ad aprire la serata.',
         ],
         gallery: [
           'Cerimonia tra i limoni in vaso',
           'Ritratto della sposa sulla scalinata della villa',
           'Rose da giardino e agrumi nei centrotavola',
-          'Ricevimento nella limonaia a lume di candela',
+          'Cena nella limonaia a lume di candela',
         ],
         credits: {
           photography: 'Nome Fotografo · Lucca',
@@ -1253,19 +1316,19 @@ const it: Translation = {
         location: 'Greve in Chianti',
         season: 'Ottobre',
         guests: '110',
-        style: 'Festa della Vendemmia',
-        tags: ['Festa della Vendemmia', 'Tenuta Vinicola', '110 Ospiti'],
-        image: 'La coppia tra le vigne durante la vendemmia, cesti d’uva accanto',
-        excerpt: 'Una celebrazione in piena vendemmia in una cantina di famiglia del Chianti.',
+        style: 'Weekend di Vendemmia',
+        tags: ['Weekend di Vendemmia', 'Tenuta Vinicola', '110 Ospiti'],
+        image: 'La coppia tra le vigne in vendemmia, cassette d’uva accanto',
+        excerpt: 'Un weekend di vendemmia di tre giorni in una cantina di famiglia nel Chianti.',
         story: [
-          'Appassionati di vino della Napa Valley, Emma e Nathan volevano sposarsi durante la vendemmia. Abbiamo collaborato con una tenuta di famiglia le cui cantine risalgono a quattro generazioni fa.',
-          'Al mattino gli ospiti hanno partecipato alla raccolta, poi la cerimonia nel cortile e una cena in cui ogni portata era abbinata a un vino della tenuta. La notte si è chiusa attorno al fuoco con vin santo e cantucci.',
+          'Emma e Nathan lavorano entrambi nel vino, in California, e volevano sposarsi durante la vendemmia. Abbiamo scelto una tenuta dove la stessa famiglia produce vino da quattro generazioni.',
+          'Il weekend si è aperto con una serata pizza nel cortile della cantina e, la mattina dopo, gli ospiti hanno raccolto l’uva prima della cerimonia. In collina le sere d’ottobre sono fresche: abbiamo previsto funghi riscaldanti, scialli e un braciere per il dopocena, con navette per Greve e Panzano fino a tardi.',
         ],
         gallery: [
           'Cerimonia nel cortile tra archi in pietra',
           'Ritratto della coppia nella barricaia',
-          'Tavola ispirata alla vendemmia con uva e fichi',
-          'Serata attorno al braciere',
+          'Tavola della vendemmia con uva, fichi e candele',
+          'Fine serata attorno al braciere',
         ],
         credits: {
           photography: 'Nome Fotografo · Firenze',
@@ -1287,15 +1350,15 @@ const it: Translation = {
         style: 'Elopement',
         tags: ['Elopement', 'Cerimonia in Cappella', '12 Ospiti'],
         image: 'La coppia davanti a una piccola cappella in pietra all’alba',
-        excerpt: "Una cerimonia all'alba per dodici persone in una cappella sopra la valle.",
+        excerpt: 'Una cerimonia all’alba per dodici persone in una cappella sopra la valle.',
         story: [
-          "Ava e Lucas volevano accanto a sé solo i genitori e gli amici più cari. Abbiamo trovato una minuscola cappella romanica su una collina vicino a Pienza e programmato la cerimonia all'alba, quando la valle si riempie di nebbia.",
-          'Poi il gruppo è sceso a piedi fino a un casale per una lunga colazione diventata pranzo — dolci fatti in casa, pecorino e prosecco sotto un pergolato di glicine.',
+          'Ava e Lucas volevano accanto solo i genitori e quattro amici stretti. Abbiamo trovato una piccola cappella romanica vicino a Pienza e fissato la cerimonia all’alba, quando la nebbia riempie la valle.',
+          'Anche un matrimonio piccolo richiede permessi: abbiamo gestito con settimane di anticipo la richiesta alla parrocchia e l’accesso del fotografo alla strada privata. Poi il gruppo è sceso a piedi fino a un casale per una lunga colazione diventata pranzo, sotto un pergolato di glicine.',
         ],
         gallery: [
-          "Nebbia che sale sulla valle all'alba",
+          'Nebbia che sale sulla valle all’alba',
           'Le promesse nella cappella in pietra',
-          'Pergolato di glicine apparecchiato per il brunch',
+          'Pergolato di glicine apparecchiato per la colazione',
           'La coppia tra i campi di grano primaverili',
         ],
         credits: {
@@ -1317,16 +1380,16 @@ const it: Translation = {
         guests: '30',
         style: 'Cena a Lume di Candela',
         tags: ['Cena a Lume di Candela', 'Palazzo in Città', '30 Ospiti'],
-        image: 'Tavola a lume di candela in un salone affrescato',
-        excerpt: 'Un palazzo affrescato, trenta ospiti e una cena indimenticabile a Siena.',
+        image: 'Tavola a lume di candela in una sala affrescata',
+        excerpt: 'Trenta ospiti, un palazzo affrescato e una cena a lume di candela a Siena.',
         story: [
-          'Claire e Benjamin desideravano un matrimonio intimo in città, con l’atmosfera di una cena privata. Un palazzo di famiglia a pochi passi da Piazza del Campo ci ha aperto i suoi saloni affrescati per una sera.',
-          "Dopo la cerimonia nel giardino del cortile, gli ospiti si sono seduti per una cena a lume di candela sotto i soffitti dipinti, con ogni portata presentata dallo chef. La serata si è conclusa con una passeggiata nelle silenziose vie medievali.",
+          'Claire e Benjamin desideravano un matrimonio in città con l’atmosfera di una cena privata. Un palazzo di famiglia a pochi passi da Piazza del Campo ci ha aperto per una sera le sue sale affrescate.',
+          'Il centro storico di Siena è chiuso alla maggior parte del traffico: abbiamo ottenuto i permessi per fiorista e catering e organizzato per gli ospiti una breve passeggiata, illuminata da lanterne, dall’hotel. Dopo la cerimonia nel giardino del cortile, la cena è stata servita sotto i soffitti dipinti, con ogni portata presentata dallo chef.',
         ],
         gallery: [
-          'Cerimonia in un giardino nascosto in città',
+          'Cerimonia in un giardino nascosto nel cortile',
           'Ritratto della coppia in una via medievale di Siena',
-          'Candele e dettaglio degli affreschi sopra la tavola',
+          'Candele sotto il soffitto affrescato',
           'Passeggiata notturna in Piazza del Campo',
         ],
         credits: {
@@ -1339,218 +1402,246 @@ const it: Translation = {
     ],
     cta: {
       eyebrow: 'La Prossima Storia',
-      title: 'Immaginate la *vostra* celebrazione toscana',
-      text: 'Ogni matrimonio qui è iniziato con un semplice messaggio. Raccontateci il vostro — la stagione, il luogo, l’atmosfera — e al resto pensiamo noi.',
+      title: 'Immaginate qui il *vostro* weekend',
+      text: 'Ogni matrimonio di questa pagina è iniziato con un breve messaggio. Raccontateci la stagione, il luogo e l’atmosfera che desiderate: al resto pensiamo noi.',
       button: 'Verifica la Disponibilità',
-      note: 'Prima consulenza gratuita di 30 minuti',
+      note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
 
   /* ─────────────────────────── About ─────────────────────────── */
 
   aboutPage: {
-    meta: { title: 'Chi Sono' },
+    meta: {
+      title: 'Chi Siamo',
+      description:
+        'Chi c’è dietro Tuscan Promise, studio di wedding planning con base a Firenze, e il metodo in quattro passi che rende chiaro e sereno organizzare da lontano.',
+    },
     hero: {
       eyebrow: 'Lo Studio',
-      title: 'Un cuore americano, una casa *toscana*',
-      role: 'Caroline — Fondatrice & Lead Planner',
+      title: 'Radici americane, casa in *Toscana*',
+      role: 'Founder & Lead Planner',
+      // DRAFT_REPLACE_WITH_REAL — bozza della biografia; adattarla alla storia reale.
       paragraphs: [
-        'Sono arrivata a Firenze da studentessa, con un quaderno di schizzi e un piano di un semestre. Dodici anni dopo sono ancora qui — sposata con un fiorentino, mamma di due bambini bilingui, e organizzo matrimoni nella campagna di cui mi sono innamorata.',
-        "Prima di Tuscan Promise ho lavorato sei anni nell'ospitalità e negli eventi a New York, imparando ciò che le coppie americane si aspettano: reattività, trasparenza e un piano di cui fidarsi. In Italia ho imparato il resto — la pazienza, le relazioni e l'arte del pranzo lungo.",
-        'Tuscan Promise unisce questi due mondi. Sono la persona che risponde alle vostre email sul vostro fuso orario, tratta con i fornitori nella loro lingua e resta al vostro fianco nel grande giorno, perché ogni dettaglio sembri naturale.',
+        'Ho lasciato gli Stati Uniti per Firenze e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
+        'Prima di Tuscan Promise ho lavorato nell’ospitalità e negli eventi negli Stati Uniti, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
+        'Tuscan Promise mette insieme queste due cose. Rispondo ai vostri messaggi sul vostro fuso orario, tratto con i fornitori nella loro lingua e resto sul posto dal primo brindisi di benvenuto all’ultima navetta.',
       ],
-      signature: 'Caroline',
-      image: 'Ritratto della fondatrice — seduta sui gradini di una villa, luce morbida del pomeriggio',
+      image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
-        { value: '12', label: 'Anni in Toscana' },
-        { value: '140+', label: 'Matrimoni organizzati' },
-        { value: '60+', label: 'Partner locali di fiducia' },
+        { value: 'Firenze', label: 'La nostra base, tutto l’anno' },
+        { value: 'EN · IT', label: 'In ogni call e contratto' },
+        { value: 'Pochi', label: 'Matrimoni per stagione' },
       ],
     },
     method: {
       eyebrow: 'Il Metodo Tuscan Promise',
-      title: 'Quattro passi, un percorso *senza pensieri*',
-      intro: 'Una struttura chiara e collaudata che vi tiene informati e sempre al centro — dalla prima chiamata all’ultimo ballo.',
+      title: 'Quattro passi, un piano *chiaro*',
+      intro: 'Una struttura semplice che vi dice sempre cosa succede dopo, dalla prima call al brunch di saluto.',
       steps: [
         {
           number: '01',
           title: 'Visione & Budget',
           timing: '12–18 mesi prima',
-          text: 'Iniziamo con una conversazione approfondita su priorità, esperienza degli ospiti e investimento, che traduciamo in un budget dettagliato in USD/EUR e in un piano realistico.',
+          text: 'Una prima lunga call su ospiti, priorità e budget, seguita da una stima dettagliata in USD ed EUR e da tempi realistici. Non si prenota nulla finché i numeri non vi convincono.',
         },
         {
           number: '02',
           title: 'Ricerca della Location',
           timing: '10–16 mesi prima',
-          text: 'Una selezione di ville, tenute e borghi in linea con la vostra visione, con note sincere, visite video in diretta e sopralluoghi accompagnati quando venite in Italia.',
+          text: 'Una breve selezione di ville, tenute e borghi adatti a numero di ospiti e stagione, con note sincere e video-sopralluoghi dal vivo. Quando venite in Italia, vi accompagniamo in ognuno.',
         },
         {
           number: '03',
-          title: 'Design & Selezione Fornitori',
+          title: 'Design & Scelta dei Fornitori',
           timing: '4–12 mesi prima',
-          text: 'Moodboard, degustazioni e revisioni del design, insieme ai fotografi, fioristi e chef di cui ci fidiamo — ogni contratto negoziato e tradotto.',
+          text: 'Moodboard, degustazioni e revisioni del design, con fotografi, fioristi e chef con cui abbiamo già lavorato. Ogni contratto è negoziato in italiano e tradotto per voi.',
         },
         {
           number: '04',
           title: 'La Settimana del Matrimonio',
           timing: 'La settimana stessa',
-          text: "Il nostro team sul posto guida ogni momento, dall'aperitivo di benvenuto al brunch di saluto, così voi e le vostre famiglie potrete semplicemente esserci.",
+          text: 'Il nostro team gestisce ogni evento, dall’aperitivo di benvenuto al brunch di saluto — fornitori, orari, trasporti e piano meteo. Voi passate la settimana con i vostri ospiti.',
         },
       ],
     },
     values: {
-      eyebrow: 'I Valori dello Studio',
+      eyebrow: 'I Nostri Valori',
       title: 'Ciò che *promettiamo*, sempre',
-      intro: 'Tre principi guidano ogni decisione che prendiamo per voi.',
+      intro: 'Tre principi dietro ogni decisione che prendiamo per voi.',
       image: 'Paesaggio — luce del mattino sulle colline del Chianti, filari di vigne',
       items: [
         {
-          title: 'Trasparenza Totale',
-          text: 'Budget dettagliati, contratti chiari e consigli sinceri — anche quando la risposta sincera è "non questa".',
+          title: 'Numeri Chiari',
+          text: 'Budget voce per voce, contratti tradotti e risposte dirette — anche quando la risposta è “questa location non fa per voi”.',
         },
         {
-          title: 'Toscana Autentica',
-          text: 'Tenute di famiglia, artigiani locali e menu di stagione che raccontano la Toscana vera, non una scenografia.',
+          title: 'La Toscana Vera',
+          text: 'Tenute di famiglia, artigiani locali e menu di stagione: la Toscana in cui le persone vivono davvero.',
         },
         {
-          title: 'Cura Serena e Personale',
-          text: 'Una planner dedicata, sul vostro fuso orario, che conosce la vostra storia e vive il vostro matrimonio come se fosse il suo.',
+          title: 'Cura Calma e Diretta',
+          text: 'Un unico riferimento che conosce i vostri piani, risponde sul vostro fuso orario e il giorno del matrimonio è al vostro fianco.',
         },
       ],
     },
     cta: {
-      eyebrow: 'Conosciamoci',
-      title: 'Mi piacerebbe ascoltare la vostra *storia*',
-      text: 'Raccontatemi di voi due e della celebrazione che immaginate. Leggo personalmente ogni richiesta e rispondo entro due giorni lavorativi.',
+      eyebrow: 'Parliamone',
+      title: 'Raccontatemi i vostri *piani*',
+      text: 'Raccontatemi di voi due e del weekend che avete in mente. Leggo personalmente ogni richiesta e rispondo entro 48 ore.',
       button: 'Verifica la Disponibilità',
-      note: 'Prima consulenza gratuita di 30 minuti',
+      note: 'Prima call conoscitiva di 30 minuti, gratuita',
     },
   },
 
   /* ─────────────────────────── Inquire ─────────────────────────── */
 
   inquirePage: {
-    meta: { title: 'Contatti' },
+    meta: {
+      title: 'Contatti',
+      description:
+        'Raccontateci il vostro matrimonio in Toscana: stagione, numero di ospiti e zona. Risposta personale entro 24–48 ore, con disponibilità e prossimi passi.',
+    },
     intro: {
       eyebrow: 'Contatti',
-      title: 'Creiamo qualcosa di *bellissimo*',
-      text: 'Grazie per aver pensato a Tuscan Promise. Condividete qualche dettaglio sulla vostra celebrazione: vi risponderò personalmente con disponibilità, idee e un quadro sincero di come potrebbe essere il vostro matrimonio.',
+      title: 'Parliamo del vostro *weekend*',
+      text: 'Condividete qualche dettaglio: vi risponderò personalmente con disponibilità, prime idee e un quadro sincero di come potrebbe essere il vostro matrimonio. Inviare il modulo non vi impegna in alcun modo.',
       emailLabel: 'Email',
+      whatsappLabel: 'WhatsApp',
+      instagramLabel: 'Instagram',
       locationLabel: 'Studio',
       location: 'Firenze, Toscana · Italia',
       responseLabel: 'Tempi di risposta',
-      response: 'Rispondiamo personalmente entro 24–48 ore',
+      response: 'Risposta personale entro 24–48 ore',
       timezoneLabel: 'Fusi orari',
       timezone:
-        'Firenze è 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles. Le chiamate si fissano tra le 8:00 e le 20:00, ora della costa est.',
+        'Firenze è 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles: fissiamo le call nella vostra mattina, su entrambe le coste.',
       florenceTime: 'Ora a Firenze',
-      quote: 'I matrimoni più belli iniziano con una conversazione, non con un contratto.',
+      quote: 'Un buon progetto inizia con una conversazione, non con un contratto.',
     },
     form: {
       title: 'Raccontateci la vostra *celebrazione*',
-      requiredNote: 'I campi contrassegnati da * sono obbligatori.',
+      requiredNote: 'I campi con * sono obbligatori. Bastano circa tre minuti.',
       fields: {
-        coupleNames: { label: 'Nomi della coppia', placeholder: 'es. Olivia & James' },
-        email: { label: 'Email', placeholder: 'voi@esempio.com' },
-        phone: { label: 'Telefono / WhatsApp', placeholder: '+39 000 000 0000' },
-        date: { label: 'Data o stagione preferita', placeholder: "es. giugno 2027, oppure flessibili in autunno" },
+        coupleNames: { label: 'I vostri nomi', placeholder: 'es. Olivia & James', hint: '' },
+        email: { label: 'Email', placeholder: 'nome@esempio.com', hint: '' },
+        phone: { label: 'Telefono o WhatsApp', placeholder: '+1 (555) 000-0000', hint: 'Facoltativo — con il prefisso internazionale.' },
+        date: {
+          label: 'Data o stagione preferita',
+          placeholder: 'es. giugno 2027, oppure settembre con date flessibili',
+          hint: 'Per ora basta un mese o una stagione.',
+        },
         region: {
-          label: 'Zona della Toscana',
-          placeholder: 'Seleziona una zona',
+          label: 'Dove in Toscana?',
+          placeholder: 'Scegliete una zona',
+          hint: '',
           options: [
-            { value: 'florence', label: 'Firenze & Fiesole' },
+            { value: 'florence', label: 'Firenze e colline di Fiesole' },
             { value: 'chianti', label: 'Chianti' },
-            { value: 'val-dorcia', label: "Val d'Orcia" },
-            { value: 'siena', label: 'Siena' },
-            { value: 'lucca', label: 'Lucca' },
-            { value: 'undecided', label: 'Non lo sappiamo ancora' },
+            { value: 'val-dorcia', label: "Val d'Orcia e Pienza" },
+            { value: 'siena', label: 'Siena e dintorni' },
+            { value: 'lucca', label: 'Lucca e campagna lucchese' },
+            { value: 'undecided', label: 'Non ancora — aperti a proposte' },
           ],
         },
         guests: {
-          label: 'Numero di ospiti stimato',
-          placeholder: 'Seleziona il numero di ospiti',
+          label: 'Numero di ospiti indicativo',
+          placeholder: 'Scegliete una fascia',
+          hint: '',
           options: [
-            { value: 'under-30', label: 'Meno di 30' },
-            { value: '30-60', label: '30–60' },
-            { value: '60-100', label: '60–100' },
-            { value: '100-150', label: '100–150' },
-            { value: '150-plus', label: 'Oltre 150' },
+            { value: 'up-to-20', label: 'Fino a 20' },
+            { value: '20-50', label: '20–50' },
+            { value: '50-80', label: '50–80' },
+            { value: '80-120', label: '80–120' },
+            { value: '120-180', label: '120–180' },
+            { value: '180-plus', label: 'Più di 180' },
           ],
         },
         service: {
           label: 'Servizio di interesse',
-          placeholder: 'Seleziona un servizio',
+          placeholder: 'Scegliete un servizio',
+          hint: '',
           options: [
             { value: 'full-service', label: 'Organizzazione Completa & Design' },
             { value: 'partial-planning', label: 'Organizzazione Parziale & Styling' },
             { value: 'day-management', label: 'Coordinamento del Giorno' },
-            { value: 'undecided', label: 'Non lo sappiamo ancora' },
+            { value: 'undecided', label: 'Non lo sappiamo — consigliateci voi' },
           ],
         },
         budget: {
-          label: 'Budget complessivo stimato',
-          placeholder: 'Seleziona una fascia',
+          label: 'Budget complessivo indicativo',
+          placeholder: 'Scegliete una fascia',
+          hint: 'Per l’intero weekend: location, catering, fiori, fotografia e organizzazione.',
           options: [
-            { value: 'under-50k', label: 'Meno di €50.000' },
-            { value: '50-100k', label: '€50.000–€100.000' },
-            { value: '100-150k', label: '€100.000–€150.000' },
-            { value: '150-250k', label: '€150.000–€250.000' },
-            { value: '250k-plus', label: 'Oltre €250.000' },
+            { value: 'under-75k', label: 'Meno di €75.000' },
+            { value: '75-125k', label: '€75.000–€125.000' },
+            { value: '125-200k', label: '€125.000–€200.000' },
+            { value: '200-300k', label: '€200.000–€300.000' },
+            { value: '300k-plus', label: 'Oltre €300.000' },
+            { value: 'exploring', label: 'Ancora da definire' },
           ],
         },
         timezone: {
           label: 'Il vostro fuso orario',
-          placeholder: 'Seleziona il fuso orario',
+          placeholder: 'Scegliete un fuso orario',
+          hint: 'Così vi proponiamo orari di call comodi per voi.',
           options: [
-            { value: 'et', label: 'USA Est (ET)' },
-            { value: 'ct', label: 'USA Centrale (CT)' },
-            { value: 'mt', label: 'USA Montagne (MT)' },
-            { value: 'pt', label: 'USA Pacifico (PT)' },
-            { value: 'akht', label: 'Alaska / Hawaii' },
-            { value: 'europe', label: 'Europa' },
-            { value: 'other', label: 'Altro' },
+            { value: 'et', label: 'USA – Est (ET)' },
+            { value: 'ct', label: 'USA – Centrale (CT)' },
+            { value: 'mt', label: 'USA – Mountain (MT)' },
+            { value: 'pt', label: 'USA – Pacifico (PT)' },
+            { value: 'akht', label: 'Alaska e Hawaii' },
+            { value: 'uk', label: 'Regno Unito e Irlanda (GMT)' },
+            { value: 'cet', label: 'Europa centrale (CET)' },
+            { value: 'other', label: 'Altrove' },
           ],
         },
         vision: {
-          label: 'La vostra visione',
-          placeholder: "Raccontateci di voi due, dell'atmosfera che immaginate e di ciò che già sapete di amare.",
+          label: 'Raccontateci di più',
+          placeholder:
+            'Come vi siete conosciuti, l’atmosfera che desiderate per il weekend, ciò che sapete già di amare — o ciò che vi preoccupa.',
+          hint: '',
         },
       },
       submit: 'Invia la Richiesta',
       submitting: 'Invio in corso…',
-      privacy: 'I vostri dati sono usati solo per rispondere alla richiesta e non vengono mai condivisi.',
+      privacy: 'Usiamo i vostri dati solo per rispondervi. Nessuna newsletter, nessuna condivisione.',
       errors: {
-        required: 'Compila questo campo.',
-        email: 'Inserisci un indirizzo email valido.',
-        select: "Scegli un'opzione.",
-        phone: 'Inserisci un numero di telefono valido.',
-        summary: 'Controlla i campi evidenziati.',
-        failed: "Si è verificato un errore durante l'invio. Riprova o scrivici direttamente.",
+        required: 'Compilate questo campo.',
+        email: 'Controllate l’indirizzo email: sembra incompleto.',
+        select: 'Scegliete un’opzione.',
+        phone: 'Usate solo cifre, spazi e, se serve, il segno +.',
+        summary: 'Mancano alcuni dettagli: li trovate evidenziati qui sotto.',
+        failed: 'Il messaggio non è stato inviato. Riprovate o scriveteci direttamente.',
       },
     },
     success: {
       eyebrow: 'Richiesta Ricevuta',
       title: 'Grazie, {names}',
-      text: 'La vostra richiesta è al sicuro con noi. La leggerò personalmente e vi risponderò entro 24–48 ore con disponibilità e qualche prima idea.',
-      summaryTitle: 'I vostri dettagli',
+      text: 'La vostra richiesta è arrivata. La leggerò personalmente e vi risponderò entro 24–48 ore con disponibilità e qualche prima idea.',
+      note: 'Se non vedete la nostra risposta, controllate la cartella spam o promozioni.',
+      summaryTitle: 'Cosa ci avete raccontato',
       nextTitle: 'I prossimi passi',
       steps: [
         'Una risposta personale entro 24–48 ore',
-        'Una consulenza conoscitiva gratuita di 30 minuti',
+        'Una call gratuita di 30 minuti, quando vi è comodo',
         'Una proposta su misura con budget dettagliato',
       ],
       primary: 'Esplora il Portfolio',
-      secondary: "Invia un'Altra Richiesta",
+      secondary: 'Invia un’Altra Richiesta',
     },
   },
 
   /* ─────────────────────────── 404 ─────────────────────────── */
 
   notFound: {
-    meta: { title: 'Pagina non trovata' },
+    meta: {
+      title: 'Pagina non trovata',
+      description: 'Questa pagina è stata spostata. Tornate alla home di Tuscan Promise.',
+    },
     eyebrow: '404',
-    title: 'Questa strada porta *altrove*',
-    text: 'La pagina che cercavi è stata spostata o non esiste più. Lascia che ti riaccompagniamo.',
+    title: 'Questa pagina si è *spostata*',
+    text: 'La pagina che cercate non è più qui. Vi riportiamo sulla strada giusta.',
     cta: 'Torna alla Home',
   },
 }

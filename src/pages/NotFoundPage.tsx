@@ -8,7 +8,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 export default function NotFoundPage() {
   const { t } = useLanguage()
   const n = t.notFound
-  useDocumentTitle(n.meta.title)
+  useDocumentTitle(n.meta)
 
   return (
     <section className="flex min-h-[70vh] items-center bg-sand py-24">

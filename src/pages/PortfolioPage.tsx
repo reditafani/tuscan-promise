@@ -17,7 +17,7 @@ const isFilter = (value: string | null): value is Filter => FILTERS.includes(val
 export default function PortfolioPage() {
   const { t } = useLanguage()
   const p = t.portfolioPage
-  useDocumentTitle(p.meta.title)
+  useDocumentTitle(p.meta)
 
   // Filter and open wedding live in the URL, so both can be shared and the back button closes the drawer.
   const [params, setParams] = useSearchParams()
