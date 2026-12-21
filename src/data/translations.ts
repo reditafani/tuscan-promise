@@ -61,6 +61,24 @@ const en = {
     close: 'Close',
   },
 
+  /** Small interface labels used by the editorial layout. */
+  ui: {
+    backToTop: 'Back to top',
+    liveTime: 'Live time',
+    clocks: { florence: 'Florence', newYork: 'New York', note: 'We schedule calls on your morning.' },
+    stickyCta: 'Check availability',
+    heroRail: { coordinates: '43.77° N · 11.25° E', place: 'Tuscany, Italy' },
+    viewCelebration: 'View Celebration',
+    nextCelebration: 'Next Celebration',
+    previous: 'Previous',
+    next: 'Next',
+    photoOf: 'of',
+    plannerCaption: 'Florence, Tuscany',
+    onThisPage: 'On this page',
+    faqShort: 'FAQ',
+    celebrationsIndex: 'Index of celebrations',
+  },
+
   footer: {
     tagline: 'Wedding planning in Tuscany for couples who live an ocean away. Based in Florence, all year.',
     exploreLabel: 'Explore',
@@ -873,6 +891,23 @@ const it: Translation = {
     photoTag: 'Foto',
     skipToContent: 'Vai al contenuto',
     close: 'Chiudi',
+  },
+
+  ui: {
+    backToTop: 'Torna su',
+    liveTime: 'Ora locale',
+    clocks: { florence: 'Firenze', newYork: 'New York', note: 'Fissiamo le call sulla vostra mattina.' },
+    stickyCta: 'Verifica la disponibilità',
+    heroRail: { coordinates: '43.77° N · 11.25° E', place: 'Toscana, Italia' },
+    viewCelebration: 'Scopri la celebrazione',
+    nextCelebration: 'Celebrazione successiva',
+    previous: 'Precedente',
+    next: 'Successivo',
+    photoOf: 'di',
+    plannerCaption: 'Firenze, Toscana',
+    onThisPage: 'In questa pagina',
+    faqShort: 'FAQ',
+    celebrationsIndex: 'Indice delle celebrazioni',
   },
 
   footer: {

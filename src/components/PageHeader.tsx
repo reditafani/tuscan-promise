@@ -20,7 +20,7 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
 
   return (
     <header className={`border-b border-hairline bg-sand ${className}`}>
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-14 md:px-10 md:pb-20 md:pt-20">
+      <div className="mx-auto max-w-7xl px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16">
         <nav aria-label="Breadcrumb" className="animate-rise">
           <ol className="eyebrow flex items-center gap-3 text-taupe">
             <li>
@@ -34,17 +34,17 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
             </li>
           </ol>
         </nav>
-        <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-12 lg:items-end">
+        <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:items-end">
           <div className="animate-rise lg:col-span-7" style={{ animationDelay: '120ms' }}>
             <Eyebrow className="text-terracotta" rule>
               {eyebrow}
             </Eyebrow>
-            <h1 className="mt-6 text-[2.75rem] leading-[1.04] text-charcoal sm:text-6xl lg:text-7xl">
+            <h1 className="display-xl mt-7 font-light text-charcoal">
               <RichText text={title} emClassName="text-terracotta" />
             </h1>
           </div>
           <p
-            className="animate-rise text-taupe lg:col-span-5 lg:border-l lg:border-hairline lg:pl-8"
+            className="animate-rise text-taupe lg:col-span-4 lg:col-start-9 lg:border-l lg:border-hairline lg:pl-8"
             style={{ animationDelay: '240ms' }}
           >
             {intro}

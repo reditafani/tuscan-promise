@@ -1,5 +1,3 @@
-import { CalendarRange, Languages, MapPin, Sprout } from 'lucide-react'
-import { Eyebrow } from '../components/Eyebrow'
 import { Reveal } from '../components/Reveal'
 import { site } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -12,15 +10,10 @@ const wordmarkStyles = [
   'font-serif text-xl md:text-2xl font-normal uppercase tracking-[0.14em]',
 ]
 
-const highlightIcons = [MapPin, Languages, CalendarRange, Sprout]
-
-const itemClass =
-  'flex items-center justify-center px-4 text-center leading-tight md:border-l md:border-hairline md:first:border-l-0'
-
 /**
  * Sand credibility band under the Home hero.
  * Shows real press wordmarks when `site.showPressStrip` is true;
- * otherwise four editorial trust markers in the same geometry.
+ * otherwise four editorial trust markers between hairline magazine rules.
  */
 export function PressStrip() {
   const { t } = useLanguage()
@@ -29,34 +22,34 @@ export function PressStrip() {
   const items = showPress ? t.home.press.outlets : t.home.highlights.items
 
   return (
-    <section id="press" className="border-b border-hairline bg-sand py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <Reveal className="text-center">
-          <Eyebrow className="text-taupe">{block.eyebrow}</Eyebrow>
-        </Reveal>
-        <ul className="mt-10 grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0">
-          {items.map((item, i) => {
-            if (showPress) {
-              return (
-                <Reveal
-                  as="li"
-                  key={item}
-                  delay={i * 100}
-                  className={`${itemClass} text-charcoal/60 transition-colors duration-300 hover:text-charcoal ${wordmarkStyles[i % wordmarkStyles.length]}`}
-                >
-                  {item}
-                </Reveal>
-              )
-            }
-            const Icon = highlightIcons[i % highlightIcons.length]
-            return (
-              <Reveal as="li" key={item} delay={i * 100} className={`${itemClass} flex-col gap-3 text-charcoal`}>
-                <Icon aria-hidden strokeWidth={1} className="size-5 text-terracotta" />
-                <span className="max-w-[14ch] font-serif text-xl md:text-[1.4rem]">{item}</span>
+    <section id="press" aria-label={block.eyebrow} className="bg-sand">
+      <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-14">
+        <div className="grid items-center gap-8 border-y border-charcoal/15 py-7 lg:grid-cols-12 lg:gap-0 lg:py-0">
+          <Reveal className="lg:col-span-3 lg:py-9">
+            <p className="eyebrow text-terracotta">{block.eyebrow}</p>
+          </Reveal>
+          <ul className="grid grid-cols-2 gap-y-6 lg:col-span-9 lg:grid-cols-4 lg:gap-y-0">
+            {items.map((item, i) => (
+              <Reveal
+                as="li"
+                key={item}
+                delay={i * 90}
+                className={`flex items-baseline gap-3 border-hairline pr-4 lg:h-full lg:items-center lg:border-l lg:px-7 lg:py-9 ${
+                  i % 2 === 1 ? 'border-l pl-5 lg:pl-7' : ''
+                } ${showPress ? `text-charcoal/60 ${wordmarkStyles[i % wordmarkStyles.length]}` : ''}`}
+              >
+                {showPress ? (
+                  item
+                ) : (
+                  <>
+                    <span className="font-sans text-[10px] font-medium tracking-[0.2em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.2em] text-charcoal">{item}</span>
+                  </>
+                )}
               </Reveal>
-            )
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
