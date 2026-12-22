@@ -15,7 +15,7 @@ export function TextLink({ to, children, tone = 'dark', className = '' }: TextLi
   return (
     <Link
       to={to}
-      className={`group label-caps inline-flex items-center gap-3 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${color} ${className}`}
+      className={`group label-caps relative inline-flex items-center gap-3 whitespace-nowrap before:absolute before:-inset-x-1 before:-inset-y-3.5 before:content-[''] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${color} ${className}`}
     >
       <span className="link-underline">{children}</span>
       <ArrowRight aria-hidden strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:translate-x-1" />

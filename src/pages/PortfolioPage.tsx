@@ -172,7 +172,7 @@ export default function PortfolioPage() {
                   }`}
                 >
                   {p.filters[f]}
-                  <sup className={`font-serif text-[13px] tracking-normal tabular-nums ${active ? 'text-vino' : 'text-tortora-scuro'}`}>{count(f)}</sup>
+                  <sup className={`font-sans text-[10.5px] font-medium tracking-normal lining-nums tabular-nums ${active ? 'text-vino' : 'text-tortora-scuro'}`}>{count(f)}</sup>
                   {active && (
                     <motion.span
                       layoutId="filter-underline"

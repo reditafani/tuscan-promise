@@ -39,7 +39,7 @@ export function DualClock({ tone = 'light', className = '' }: DualClockProps) {
             <dt className={`eyebrow whitespace-nowrap ${muted}`}>
               {t.ui.clocks[zone.key]} <span className="opacity-70">· {zoneAbbr(now, zone.tz, zone.abbrLocale)}</span>
             </dt>
-            <dd className="mt-1 whitespace-nowrap font-serif text-2xl tabular-nums leading-none">
+            <dd className="mt-1.5 whitespace-nowrap font-sans text-xl font-normal lining-nums tabular-nums leading-none">
               <time dateTime={now.toISOString()}>
                 {formatTime(now, zone.tz, lang === 'it' ? 'it-IT' : zone.tz === 'Europe/Rome' ? 'en-GB' : 'en-US')}
               </time>

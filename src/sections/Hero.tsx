@@ -65,12 +65,12 @@ export function Hero() {
       {/* Bottom editorial rail */}
       <motion.div {...rise(0.7)} className="relative mx-auto w-full max-w-7xl px-6 md:px-10">
         <div className="flex items-center justify-between gap-6 border-t border-perla/20 py-5 text-perla/75">
-          <p className="eyebrow tabular-nums">
+          <p className="eyebrow lining-nums tabular-nums">
             {t.ui.heroRail.coordinates}
             <span className="hidden sm:inline"> · {t.ui.heroRail.place}</span>
           </p>
 
-          <a href="#press" className="group flex items-center gap-3 transition-colors hover:text-perla">
+          <a href="#press" className="group relative flex items-center gap-3 transition-colors before:absolute before:-inset-x-5 before:-inset-y-1.5 before:content-[''] hover:text-perla">
             <span className="eyebrow hidden md:inline">{h.scroll}</span>
             <span aria-hidden className="relative block h-8 w-px overflow-hidden bg-perla/20">
               <span className="animate-drift absolute inset-x-0 top-0 h-1/2 bg-cipria" />

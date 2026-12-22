@@ -102,7 +102,7 @@ export function WeddingsPreview() {
               </ImageReveal>
               <div className="mt-5 flex items-start justify-between gap-6 border-t border-hairline pt-4">
                 <div aria-live="polite">
-                  <p className="accent text-xl text-inchiostro">{current.couple}</p>
+                  <p className="accent text-lg text-inchiostro">{current.couple}</p>
                   <p className="meta mt-1 text-tortora-scuro">
                     {current.style} · {current.guests} {t.portfolioPage.modal.guests.toLowerCase()}
                   </p>

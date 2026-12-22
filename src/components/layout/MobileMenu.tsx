@@ -77,7 +77,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span
-                          className={`font-serif text-[2.5rem] font-light leading-none transition-colors duration-300 ${
+                          className={`font-serif text-[2.15rem] font-normal leading-none transition-colors duration-300 ${
                             isActive ? 'italic text-cipria' : 'group-hover:text-cipria'
                           }`}
                         >

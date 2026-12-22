@@ -29,7 +29,7 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: LanguageSwi
               onClick={() => setLang(code)}
               aria-pressed={active}
               aria-label={t.nav.languages[code]}
-              className={`relative cursor-pointer py-1 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${
+              className={`relative cursor-pointer py-1 text-[11px] before:absolute before:-inset-x-3 before:-inset-y-2.5 before:content-[''] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${
                 active ? colors.active : colors.idle
               }`}
             >

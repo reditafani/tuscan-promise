@@ -7,7 +7,7 @@
  *
  * Editing notes
  * - Wrap a word or short phrase in *asterisks* to render it in
- *   italic Cormorant Garamond (use on 1–2 key words per heading).
+ *   italic Playfair Display (use on 1–2 key words per heading).
  * - The Italian object is typed against the English one, so if you add
  *   a key to `en` TypeScript will remind you to add it to `it` as well.
  * - `image` / `gallery` strings describe the photograph that should

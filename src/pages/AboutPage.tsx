@@ -23,7 +23,7 @@ export default function AboutPage() {
           <nav aria-label={t.ui.breadcrumb} className="animate-rise">
             <ol className="eyebrow flex items-center gap-3 text-tortora-scuro">
               <li>
-                <Link to={routes.home} className="transition-colors hover:text-inchiostro">
+                <Link to={routes.home} className="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] hover:text-inchiostro">
                   {t.nav.links.home}
                 </Link>
               </li>
@@ -72,7 +72,7 @@ export default function AboutPage() {
               </div>
 
               <Reveal delay={150}>
-                {site.founderName && <p className="accent mt-9 text-4xl text-inchiostro">{site.founderName}</p>}
+                {site.founderName && <p className="accent mt-9 text-3xl text-inchiostro">{site.founderName}</p>}
                 <dl className="mt-12 grid max-w-xl grid-cols-3 border-y border-inchiostro/15">
                   {p.hero.facts.map((fact) => (
                     <div key={fact.label} className="border-l border-hairline py-6 pl-4 first:border-l-0 first:pl-0 sm:pl-6">
@@ -117,7 +117,7 @@ export default function AboutPage() {
               <Reveal as="li" key={step.number} delay={250 + i * 220} className="relative pb-14 pl-10 lg:pb-0 lg:pl-0 lg:pr-10 lg:pt-14">
                 <span aria-hidden className="absolute left-0 top-2 size-[9px] rotate-45 border border-cipria bg-bosco lg:-top-[5px]" />
                 <p className="eyebrow text-perla/75">{step.timing}</p>
-                <span className="numeral mt-6 block text-6xl text-cipria md:text-7xl">{step.number}</span>
+                <span className="numeral mt-6 block text-5xl text-cipria md:text-6xl">{step.number}</span>
                 <h3 className="heading-md mt-6 lg:min-h-[2.3em]">{step.title}</h3>
                 <p className="mt-4 text-[14px] leading-relaxed text-perla/75">{step.text}</p>
               </Reveal>

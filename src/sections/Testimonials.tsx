@@ -28,7 +28,7 @@ export function Testimonials() {
         </Reveal>
 
         <Reveal delay={150} className="relative mt-16 border-y border-hairline py-16 md:mt-20 md:py-20">
-          <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[38%] bg-calce px-6 font-serif text-[7rem] leading-none text-vino/25 md:text-[9rem]">
+          <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[38%] bg-calce px-6 font-serif text-[6rem] leading-none text-vino/25 md:text-[7.5rem]">
             “
           </span>
 
@@ -48,7 +48,7 @@ export function Testimonials() {
                 <figcaption className="mt-10 flex flex-col items-center gap-2">
                   <span className="eyebrow text-inchiostro">{item.couple}</span>
                   <span className="meta text-tortora-scuro">
-                    {item.location} · <span className="accent text-[15px]">{item.detail}</span>
+                    {item.location} · <span className="accent text-[13.5px]">{item.detail}</span>
                   </span>
                 </figcaption>
               </motion.figure>
@@ -65,7 +65,7 @@ export function Testimonials() {
           >
             <ArrowLeft aria-hidden strokeWidth={1} className="size-4 transition-transform group-hover:-translate-x-0.5" />
           </button>
-          <p className="eyebrow tabular-nums text-tortora-scuro">
+          <p className="eyebrow lining-nums tabular-nums text-tortora-scuro">
             <span className="text-inchiostro">{pad(index + 1)}</span> / {pad(count)}
           </p>
           <button

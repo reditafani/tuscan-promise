@@ -70,7 +70,7 @@ export default function ServicesPage() {
                       on ? 'text-inchiostro' : 'text-tortora-scuro hover:text-inchiostro'
                     }`}
                   >
-                    <span className="tabular-nums text-tortora-scuro">{jump.number}</span>
+                    <span className="lining-nums tabular-nums text-tortora-scuro">{jump.number}</span>
                     {jump.label && <span className="hidden whitespace-nowrap sm:inline">{jump.label}</span>}
                     <span
                       aria-hidden
@@ -114,7 +114,7 @@ export default function ServicesPage() {
                   <div className={`lg:col-span-6 ${flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'}`}>
                     <Reveal>
                       <p className="flex items-center gap-5">
-                        <span className="numeral text-6xl text-vino md:text-7xl">{tier.number}</span>
+                        <span className="numeral text-5xl text-vino md:text-6xl">{tier.number}</span>
                         <span aria-hidden className="h-px flex-1 bg-hairline" />
                       </p>
                       <h2 className="display-md mt-8 text-inchiostro">{tier.title}</h2>
@@ -212,7 +212,7 @@ export default function ServicesPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:sticky lg:top-44 lg:col-span-4 lg:self-start">
             <SectionHeading eyebrow={p.faq.eyebrow} title={p.faq.title} intro={p.faq.intro} align="left" />
-            <p className="accent mt-10 text-xl text-inchiostro">{p.faq.moreText}</p>
+            <p className="accent mt-10 text-lg text-inchiostro">{p.faq.moreText}</p>
             <div className="mt-4">
               <TextLink to={routes.inquire}>{p.faq.moreCta}</TextLink>
             </div>
