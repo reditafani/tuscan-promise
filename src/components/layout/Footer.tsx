@@ -45,7 +45,7 @@ export function Footer() {
             <p className="mt-4 font-serif text-lg">{f.base}</p>
             <p className="meta mt-2 text-perla/75">{f.regions}</p>
             <p className="eyebrow mt-8 text-cipria">{f.contactLabel}</p>
-            <a href={contactLinks.email} className="link-underline mt-4 inline-block text-[14px] text-perla/85">
+            <a href={contactLinks.email} className="link-underline relative mt-4 inline-block text-[14px] text-perla/85 before:absolute before:inset-x-0 before:-inset-y-3 before:content-['']">
               {site.contact.email}
             </a>
             {contactLinks.instagram && (
@@ -53,7 +53,7 @@ export function Footer() {
                 href={contactLinks.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="meta mt-3 block text-perla/75 transition-colors hover:text-perla"
+                className="meta relative mt-3 block text-perla/75 transition-colors before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] hover:text-perla"
               >
                 Instagram · @{site.contact.instagram}
               </a>

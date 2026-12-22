@@ -46,7 +46,7 @@ export function Header() {
           <Link
             to={routes.home}
             aria-label={t.nav.homeLabel}
-            className="shrink-0 font-serif text-[13px] font-medium tracking-[0.3em] sm:text-[15px] sm:tracking-[0.34em]"
+            className="relative shrink-0 font-serif text-[13px] font-medium before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] tracking-[0.3em] sm:text-[15px] sm:tracking-[0.34em]"
           >
             {t.nav.brand}
           </Link>

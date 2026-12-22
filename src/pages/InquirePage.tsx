@@ -28,7 +28,7 @@ const EDGE_RIGHT = 'lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-16'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
-const linkClass = 'text-inchiostro underline decoration-vino/50 underline-offset-4 transition-colors hover:text-vino'
+const linkClass = "relative before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-[''] text-inchiostro underline decoration-vino/50 underline-offset-4 transition-colors hover:text-vino"
 
 export default function InquirePage() {
   const { t } = useLanguage()
@@ -110,7 +110,7 @@ export default function InquirePage() {
           <nav aria-label={t.ui.breadcrumb} className="animate-rise">
             <ol className="eyebrow flex items-center gap-3 text-tortora-scuro">
               <li>
-                <Link to={routes.home} className="transition-colors hover:text-inchiostro">
+                <Link to={routes.home} className="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] hover:text-inchiostro">
                   {t.nav.links.home}
                 </Link>
               </li>
@@ -248,7 +248,7 @@ interface FieldProps {
 const filledType = 'font-serif text-[1.05rem]'
 
 const inputBase =
-  'peer block w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-inchiostro placeholder:font-sans placeholder:text-[14px] placeholder:text-tortora-scuro transition-colors duration-300 focus:outline-none focus:ring-0'
+  'peer block w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-inchiostro placeholder:font-sans placeholder:text-base placeholder:text-tortora-scuro transition-colors duration-300 focus:outline-none focus:ring-0'
 
 function inputState(invalid: boolean) {
   return invalid ? 'border-allerta' : 'border-inchiostro/65 hover:border-inchiostro/80'
@@ -362,7 +362,7 @@ function SelectField({ field, values, errors, update, onBlur, className }: Field
           aria-describedby={invalid ? `inq-${field}-error` : def.hint ? `inq-${field}-hint` : undefined}
           onChange={(e) => update(field, e.target.value)}
           onBlur={() => onBlur(field)}
-          className={`${inputBase} ${inputState(invalid)} cursor-pointer appearance-none pr-9 ${values[field] ? filledType : 'text-[14px] text-tortora-scuro'}`}
+          className={`${inputBase} ${inputState(invalid)} cursor-pointer appearance-none pr-9 ${values[field] ? filledType : 'text-base text-tortora-scuro'}`}
         >
           <option value="">{'placeholder' in def ? def.placeholder : ''}</option>
           {options.map((o) => (

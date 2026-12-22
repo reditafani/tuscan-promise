@@ -24,7 +24,7 @@ export function PageHeader({ eyebrow, title, intro, children, className = '' }: 
         <nav aria-label={t.ui.breadcrumb} className="animate-rise">
           <ol className="eyebrow flex items-center gap-3 text-tortora-scuro">
             <li>
-              <Link to={routes.home} className="transition-colors hover:text-inchiostro">
+              <Link to={routes.home} className="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] hover:text-inchiostro">
                 {t.nav.links.home}
               </Link>
             </li>
