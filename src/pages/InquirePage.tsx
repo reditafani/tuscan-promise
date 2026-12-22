@@ -133,7 +133,7 @@ export default function InquirePage() {
 
           <dl className="animate-rise mt-12 border-t border-inchiostro/15" style={{ animationDelay: '240ms' }}>
             <ContactRow label={p.intro.responseLabel}>
-              <span className="accent text-xl not-italic text-inchiostro">{p.intro.response}</span>
+              <span className="accent text-lg not-italic text-inchiostro">{p.intro.response}</span>
             </ContactRow>
             <ContactRow label={p.intro.emailLabel}>
               <a href={contactLinks.email} className={linkClass}>
@@ -164,7 +164,7 @@ export default function InquirePage() {
           </dl>
 
           <figure className="mt-14 hidden max-w-sm lg:block">
-            <blockquote className="lead font-light italic text-inchiostro">
+            <blockquote className="lead italic text-inchiostro">
               <span aria-hidden className="mb-5 block h-px w-12 bg-vino" />
               “{p.intro.quote}”
             </blockquote>
@@ -245,7 +245,7 @@ interface FieldProps {
 }
 
 /** Stationery fields: no box, a single ruled line that a vino (or alert crimson) stroke draws across on focus. */
-const filledType = 'font-serif text-[1.2rem]'
+const filledType = 'font-serif text-[1.05rem]'
 
 const inputBase =
   'peer block w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-inchiostro placeholder:font-sans placeholder:text-[14px] placeholder:text-tortora-scuro transition-colors duration-300 focus:outline-none focus:ring-0'
@@ -433,7 +433,7 @@ function Success({
             {summary.map((row) => (
               <div key={row.label} className="border-b border-hairline py-3">
                 <dt className="eyebrow text-tortora-scuro">{row.label}</dt>
-                <dd className="mt-0.5 font-serif text-lg text-inchiostro">{row.value}</dd>
+                <dd className="mt-0.5 font-serif text-[1.05rem] text-inchiostro">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -443,7 +443,7 @@ function Success({
           <ol className="mt-4">
             {s.steps.map((step, i) => (
               <li key={step} className="flex gap-4 border-b border-hairline py-4">
-                <span className="numeral text-2xl text-tortora-scuro">{String(i + 1).padStart(2, '0')}</span>
+                <span className="numeral text-xl text-tortora-scuro">{String(i + 1).padStart(2, '0')}</span>
                 <span className="text-inchiostro">{step}</span>
               </li>
             ))}

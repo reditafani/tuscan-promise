@@ -22,7 +22,7 @@ export function Manifesto() {
             <div className="border border-calce bg-calce p-2">
               <EditorialPlaceholder ratio="4:5" label={m.image} tone="light" slot="service-partial" />
             </div>
-            <p className="accent mt-3 flex items-center gap-3 text-[15px] text-tortora-scuro">
+            <p className="accent mt-3 flex items-center gap-3 text-[13.5px] text-tortora-scuro">
               <span aria-hidden className="h-px w-6 bg-vino" />
               {m.signature}
             </p>
@@ -51,7 +51,7 @@ export function Manifesto() {
           </div>
 
           <Reveal delay={240}>
-            <p className="accent mt-10 text-2xl text-inchiostro lg:hidden">— {m.signature}</p>
+            <p className="accent mt-10 text-xl text-inchiostro lg:hidden">— {m.signature}</p>
             <ul className="mt-12 border-t border-inchiostro/15">
               {m.pillars.map((pillar, i) => (
                 <li key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-hairline py-5 sm:grid-cols-[2.5rem_1.15fr_1fr]">

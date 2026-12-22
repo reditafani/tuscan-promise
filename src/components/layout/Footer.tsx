@@ -21,7 +21,7 @@ export function Footer() {
             <Link to={routes.home} aria-label={t.nav.homeLabel} className="inline-flex items-center gap-4">
               <Monogram className="text-5xl text-perla" />
             </Link>
-            <p className="mt-7 max-w-xs font-serif text-xl leading-snug text-perla/80">{f.tagline}</p>
+            <p className="mt-7 max-w-xs font-serif text-lg leading-snug text-perla/80">{f.tagline}</p>
           </div>
 
           <nav aria-label={f.exploreLabel} className="xl:col-span-2">
@@ -42,7 +42,7 @@ export function Footer() {
 
           <div className="xl:col-span-3">
             <p className="eyebrow text-cipria">{f.baseLabel}</p>
-            <p className="mt-4 font-serif text-xl">{f.base}</p>
+            <p className="mt-4 font-serif text-lg">{f.base}</p>
             <p className="meta mt-2 text-perla/75">{f.regions}</p>
             <p className="eyebrow mt-8 text-cipria">{f.contactLabel}</p>
             <a href={contactLinks.email} className="link-underline mt-4 inline-block text-[14px] text-perla/85">
@@ -89,8 +89,8 @@ export function Footer() {
       {/* Tone-on-tone display wordmark, anchored to the bottom edge. */}
       <p
         aria-hidden
-        className="pointer-events-none select-none whitespace-nowrap pb-24 text-center font-serif font-light leading-[0.78] tracking-[0.04em] text-perla/[0.045] lg:pb-0"
-        style={{ fontSize: 'clamp(2.6rem, 10vw, 11.5rem)' }}
+        className="pointer-events-none select-none whitespace-nowrap pb-24 text-center font-serif font-normal leading-[0.78] tracking-[0.04em] text-perla/[0.045] lg:pb-0"
+        style={{ fontSize: 'clamp(2.25rem, 9.75vw, 11.2rem)' }}
       >
         TUSCAN PROMISE
       </p>

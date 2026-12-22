@@ -57,7 +57,7 @@ export function MeetThePlanner() {
           </Reveal>
 
           <Reveal delay={260} className="mt-10 flex flex-wrap items-center justify-between gap-8">
-            {site.founderName && <p className="accent text-4xl text-inchiostro">{site.founderName}</p>}
+            {site.founderName && <p className="accent text-3xl text-inchiostro">{site.founderName}</p>}
             <TextLink to={routes.about}>{p.cta}</TextLink>
           </Reveal>
         </div>

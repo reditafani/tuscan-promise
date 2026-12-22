@@ -41,7 +41,7 @@ export function Services() {
                 to={`${routes.services}#${item.slug}`}
                 className="group grid grid-cols-[2.75rem_minmax(0,1fr)_auto] gap-x-4 py-10 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-5 transition-colors duration-500 hover:bg-perla/[0.025] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accento md:grid-cols-[5rem_minmax(0,1fr)_auto] md:py-12"
               >
-                <span className="numeral text-4xl text-cipria md:text-5xl">{item.number}</span>
+                <span className="numeral text-3xl text-cipria md:text-4xl">{item.number}</span>
                 <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
                   <h3 className="heading-md">{item.title}</h3>
                   <p className="mt-3 max-w-lg text-[14px] text-perla/75">{item.summary}</p>

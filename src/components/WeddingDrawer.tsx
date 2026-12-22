@@ -63,7 +63,7 @@ function GalleryStepper({ frames }: { frames: { slot?: ImageSlot; label: string 
         </AnimatePresence>
       </div>
       <div className="mt-4 flex items-center justify-between border-b border-hairline pb-4">
-        <p className="eyebrow tabular-nums text-tortora-scuro" aria-live="polite">
+        <p className="eyebrow lining-nums tabular-nums text-tortora-scuro" aria-live="polite">
           <span className="text-inchiostro">{pad(index + 1)}</span> {t.ui.photoOf} {pad(count)}
         </p>
         <div className="flex gap-3">
@@ -198,7 +198,7 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
             <h2 id={titleId} className="display-lg mt-5">
               {wedding.couple}
             </h2>
-            <p className="accent mt-3 text-xl text-tortora-scuro">
+            <p className="accent mt-3 text-lg text-tortora-scuro">
               {m.from} {wedding.hometown}
             </p>
 
@@ -211,7 +211,7 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
                   }`}
                 >
                   <dt className="eyebrow text-tortora-scuro">{fact.label}</dt>
-                  <dd className="mt-2 font-serif text-lg leading-snug">{fact.value}</dd>
+                  <dd className="mt-2 font-serif text-[1.05rem] leading-snug">{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -238,14 +238,14 @@ export function WeddingDrawer({ wedding, next, onNext, onClose }: WeddingDrawerP
                 {credits.map((credit) => (
                   <div key={credit.label} className="flex items-baseline justify-between gap-6 border-b border-hairline py-4">
                     <dt className="eyebrow text-tortora-scuro">{credit.label}</dt>
-                    <dd className="text-right font-serif text-lg">{credit.value}</dd>
+                    <dd className="text-right font-serif text-[1.05rem]">{credit.value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
             <div className="mt-14 bg-bosco px-8 py-12 text-center text-perla md:px-12">
-              <p className="display-md font-light">
+              <p className="display-md">
                 <RichText text={m.ctaTitle} emClassName="text-cipria" />
               </p>
               <div className="mt-7">
