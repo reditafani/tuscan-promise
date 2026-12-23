@@ -156,7 +156,7 @@ export default function PortfolioPage() {
           <div
             role="group"
             aria-label={p.filters.label}
-            className="animate-rise -mx-6 mt-16 flex gap-8 overflow-x-auto border-b border-inchiostro/15 px-6 [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_82%,transparent)] md:mx-0 md:gap-12 md:px-0"
+            className="animate-rise -mx-6 mt-14 flex gap-8 overflow-x-auto pt-2 border-b border-inchiostro/15 px-6 [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_82%,transparent)] md:mx-0 md:gap-12 md:px-0"
             style={{ animationDelay: '360ms' }}
           >
             {FILTERS.map((f) => {
@@ -172,7 +172,7 @@ export default function PortfolioPage() {
                   }`}
                 >
                   {p.filters[f]}
-                  <sup className={`font-sans text-[10.5px] font-medium tracking-normal lining-nums tabular-nums ${active ? 'text-vino' : 'text-tortora-scuro'}`}>{count(f)}</sup>
+                  <sup className={`font-sans text-[11px] font-medium leading-none tracking-normal lining-nums tabular-nums ${active ? 'text-vino' : 'text-tortora-scuro'}`}>{count(f)}</sup>
                   {active && (
                     <motion.span
                       layoutId="filter-underline"
