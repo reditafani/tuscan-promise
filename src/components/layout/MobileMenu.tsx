@@ -8,6 +8,7 @@ import { Monogram } from '../Monogram'
 import { contactLinks, routes, site, type RouteKey } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { useScrollLock } from '../../hooks/useScrollLock'
+import { useSameRouteScroll } from '../../hooks/useSameRouteScroll'
 
 const MENU_LINKS: RouteKey[] = ['home', 'services', 'portfolio', 'about', 'inquire']
 
@@ -20,6 +21,7 @@ interface MobileMenuProps {
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const { t } = useLanguage()
   const closeRef = useRef<HTMLButtonElement>(null)
+  const sameRoute = useSameRouteScroll()
   useScrollLock(open)
 
   useEffect(() => {
@@ -45,7 +47,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bosco text-perla lg:hidden"
         >
           <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-perla/15 px-6">
-            <Link to={routes.home} onClick={onClose} aria-label={t.nav.homeLabel} className="flex items-center gap-3">
+            <Link
+              to={routes.home}
+              onClick={(e) => {
+                onClose()
+                sameRoute(routes.home)(e)
+              }}
+              aria-label={t.nav.homeLabel} className="flex items-center gap-3">
               <Monogram className="text-[1.6rem]" />
               <span className="font-serif text-[13px] font-medium tracking-[0.3em]">{t.nav.brand}</span>
             </Link>
@@ -68,7 +76,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   <NavLink
                     to={routes[key]}
                     end={key === 'home'}
-                    onClick={onClose}
+                    onClick={(e) => {
+                      onClose()
+                      sameRoute(routes[key])(e)
+                    }}
                     className="group flex items-baseline gap-5 border-b border-perla/10 py-4"
                   >
                     {({ isActive }) => (

@@ -5,12 +5,15 @@ import { LanguageSwitcher } from '../LanguageSwitcher'
 import { Monogram } from '../Monogram'
 import { contactLinks, routes, site, type RouteKey } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSameRouteScroll } from '../../hooks/useSameRouteScroll'
+import { scrollToTop } from '../../lib/scroll'
 
 const FOOTER_LINKS: RouteKey[] = ['home', 'services', 'portfolio', 'about', 'inquire']
 
 export function Footer() {
   const { t } = useLanguage()
   const f = t.footer
+  const sameRoute = useSameRouteScroll()
   const year = new Date().getFullYear()
 
   return (
@@ -18,7 +21,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pt-20 md:px-10 md:pt-24">
         <div className="grid gap-14 border-b border-perla/10 pb-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 xl:gap-10">
           <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
-            <Link to={routes.home} aria-label={t.nav.homeLabel} className="inline-flex items-center gap-4">
+            <Link to={routes.home} onClick={sameRoute(routes.home)} aria-label={t.nav.homeLabel} className="inline-flex items-center gap-4">
               <Monogram className="text-5xl text-perla" />
             </Link>
             <p className="mt-7 max-w-xs font-serif text-lg leading-snug text-perla/80">{f.tagline}</p>
@@ -29,7 +32,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {FOOTER_LINKS.map((key, i) => (
                 <li key={key}>
-                  <Link to={routes[key]} className="group inline-flex items-baseline gap-3 text-[14px] text-perla/75 transition-colors hover:text-perla">
+                  <Link to={routes[key]} onClick={sameRoute(routes[key])} className="group inline-flex items-baseline gap-3 text-[14px] text-perla/75 transition-colors hover:text-perla">
                     <span className="index text-cipria/80 transition-colors group-hover:text-cipria">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -75,7 +78,7 @@ export function Footer() {
           </p>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={scrollToTop}
             className="eyebrow group inline-flex cursor-pointer items-center gap-3 text-perla/75 transition-colors hover:text-perla"
           >
             {t.ui.backToTop}

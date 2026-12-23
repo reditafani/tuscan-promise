@@ -5,6 +5,7 @@ import { pageVariants } from '../EditorialMotion'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { MobileActionBar } from './MobileActionBar'
+import { BackToTopButton } from './BackToTopButton'
 import { ScrollToTop } from './ScrollToTop'
 import { routes } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
@@ -39,6 +40,7 @@ export function Layout() {
       </main>
       <Footer />
       <MobileActionBar />
+      <BackToTopButton />
     </>
   )
 }
