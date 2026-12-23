@@ -55,7 +55,7 @@ export function Footer() {
               <a
                 href={contactLinks.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="meta relative mt-3 block text-perla/75 transition-colors before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] hover:text-perla"
               >
                 Instagram · @{site.contact.instagram}
