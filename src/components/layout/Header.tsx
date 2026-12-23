@@ -5,11 +5,13 @@ import { LanguageSwitcher } from '../LanguageSwitcher'
 import { MobileMenu } from './MobileMenu'
 import { navOrder, routes } from '../../data/site'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSameRouteScroll } from '../../hooks/useSameRouteScroll'
 
 export function Header() {
   const { t } = useLanguage()
   const { pathname } = useLocation()
   const isHome = pathname === routes.home
+  const sameRoute = useSameRouteScroll()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -45,6 +47,7 @@ export function Header() {
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-6 md:px-10 lg:h-[76px]">
           <Link
             to={routes.home}
+            onClick={sameRoute(routes.home)}
             aria-label={t.nav.homeLabel}
             className="relative shrink-0 font-serif text-[13px] font-medium before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] tracking-[0.3em] sm:text-[15px] sm:tracking-[0.34em]"
           >
@@ -59,6 +62,7 @@ export function Header() {
                   <li key={key}>
                     <NavLink
                       to={routes[key]}
+                      onClick={sameRoute(routes[key])}
                       className={({ isActive }) =>
                         `label-caps group relative whitespace-nowrap py-2 transition-opacity duration-300 ${
                           isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
@@ -85,6 +89,7 @@ export function Header() {
             <LanguageSwitcher tone={transparent ? 'light' : 'dark'} />
             <Link
               to={routes.inquire}
+              onClick={sameRoute(routes.inquire)}
               className={`label-caps whitespace-nowrap rounded-none border px-5 py-2.5 transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accento ${
                 transparent
                   ? 'border-perla/50 text-perla hover:border-perla hover:bg-perla hover:text-inchiostro'

@@ -27,7 +27,7 @@ const en = {
     siteName: 'Tuscan Promise',
     title: 'Tuscan Promise — Wedding Planner in Tuscany for US Couples',
     description:
-      "Hannah Mercer, an American wedding planner in Florence, personally plans 8–10 multi-day weddings a year in Chianti, the Val d’Orcia, Siena and Lucca. USD/EUR budgets, bilingual contracts, calls on your time zone.",
+      "Hannah Mercer, an American wedding planner in Florence, personally plans 4–6 multi-day weddings a year in Chianti, the Val d’Orcia, Siena and Lucca. USD/EUR budgets, bilingual contracts, calls on your time zone.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -113,7 +113,7 @@ const en = {
     /** Shown while `site.showPressStrip` is false. */
     highlights: {
       eyebrow: 'The Studio at a Glance',
-      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', '8\u2060–\u206010 Weddings a Year'],
+      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', '4\u2060–\u20606 Weddings a Year'],
     },
 
     /** Shown only when `site.showPressStrip` is true. */
@@ -184,8 +184,8 @@ const en = {
       title: 'From the States, *at home* in Florence',
       role: 'Founder & Lead Planner',
       paragraphs: [
-        'I left Boston for Florence in 2019 and stayed for the same reasons you may be drawn to marrying here: the light, the food, and the kind of long lunch that quietly turns into dinner.',
-        'Today I plan 8\u2060–\u206010 weddings a year for couples living abroad. I know which villas handle rain well, which drivers know the gravel roads after dark, and how to ask something of an Italian vendor without losing their trust.',
+        'I left Boston for Florence in 2023 and stayed for the same reasons you may be drawn to marrying here: the light, the food, and the kind of long lunch that quietly turns into dinner.',
+        'I take on 4\u2060–\u20606 weddings a year by choice, so every detail stays with me. I know which villas handle rain well, which drivers know the gravel roads after dark, and how to ask something of an Italian vendor without losing their trust.',
       ],
       facts: [
         { value: 'Florence', label: 'My home base, year-round' },
@@ -630,15 +630,15 @@ const en = {
       title: 'American roots, a *Tuscan* home',
       role: 'Founder & Lead Planner',
       paragraphs: [
-        'I left Boston for Florence in 2019 and never found a good reason to move back. Tuscany is where I live, work, and buy groceries — not somewhere I fly into for a wedding weekend.',
-        'Before founding Tuscan Promise in 2021, I spent seven years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
+        'I left Boston for Florence in 2023 and never found a good reason to move back. Tuscany is where I live, work, and buy groceries — not somewhere I fly into for a wedding weekend.',
+        'Before founding Tuscan Promise in 2024, I spent two to three years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
         'Tuscan Promise brings those two worlds together. I live in Oltrarno year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
       ],
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
         { value: 'Florence', label: 'My home base, year-round' },
         { value: 'EN · IT', label: 'On every call and contract' },
-        { value: '8\u2060–\u206010', label: 'Weddings a year' },
+        { value: '4\u2060–\u20606', label: 'Weddings a year' },
       ],
     },
     method: {
@@ -861,7 +861,7 @@ const it: Translation = {
     siteName: 'Tuscan Promise',
     title: 'Tuscan Promise — Wedding planner in Toscana per coppie dall’estero',
     description:
-      "Hannah Mercer, wedding planner americana con base a Firenze, segue di persona 8–10 matrimoni l’anno nel Chianti, in Val d’Orcia, a Siena e a Lucca. Budget in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
+      "Hannah Mercer, wedding planner americana con base a Firenze, segue di persona 4–6 matrimoni l’anno nel Chianti, in Val d’Orcia, a Siena e a Lucca. Budget in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
@@ -944,7 +944,7 @@ const it: Translation = {
 
     highlights: {
       eyebrow: 'Lo studio in breve',
-      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', '8\u2060–\u206010 matrimoni l’anno'],
+      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', '4\u2060–\u20606 matrimoni l’anno'],
     },
 
     press: {
@@ -1014,8 +1014,8 @@ const it: Translation = {
       title: 'Dagli Stati Uniti, *di casa* a Firenze',
       role: 'Founder & Lead Planner',
       paragraphs: [
-        'Ho lasciato Boston per Firenze nel 2019 e ci vivo per le stesse ragioni per cui forse pensate di sposarvi qui: la luce, la cucina e quel pranzo lungo che diventa sera.',
-        'Oggi organizzo 8\u2060–\u206010 matrimoni l’anno per coppie che vivono lontano. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
+        'Ho lasciato Boston per Firenze nel 2023 e ci vivo per le stesse ragioni per cui forse pensate di sposarvi qui: la luce, la cucina e quel pranzo lungo che diventa sera.',
+        'Seguo per scelta 4\u2060–\u20606 matrimoni l’anno: ogni dettaglio passa da me. So quali ville reggono bene la pioggia, quali autisti conoscono le strade bianche anche di notte e come chiedere qualcosa a un fornitore italiano senza perderne la fiducia.',
       ],
       facts: [
         { value: 'Firenze', label: 'La mia base, tutto l’anno' },
@@ -1460,15 +1460,15 @@ const it: Translation = {
       title: 'Radici americane, casa in *Toscana*',
       role: 'Founder & Lead Planner',
       paragraphs: [
-        'Ho lasciato Boston per Firenze nel 2019 e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
-        'Prima di fondare Tuscan Promise nel 2021 ho lavorato sette anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
+        'Ho lasciato Boston per Firenze nel 2023 e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
+        'Prima di fondare Tuscan Promise nel 2024 ho lavorato due o tre anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
         'Tuscan Promise mette insieme queste due cose. Vivo in Oltrarno tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
       ],
       image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
         { value: 'Firenze', label: 'La mia base, tutto l’anno' },
         { value: 'EN · IT', label: 'In ogni call e contratto' },
-        { value: '8\u2060–\u206010', label: 'Matrimoni l’anno' },
+        { value: '4\u2060–\u20606', label: 'Matrimoni l’anno' },
       ],
     },
     method: {

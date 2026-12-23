@@ -117,7 +117,7 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     /* Playfair Display defaults to oldstyle figures (short 0/1/2, descending 3/4/5/7/9).
-       Lining figures everywhere keep every 01–06, 8–10, 2027–2028 and 01 / 02 on one baseline.
+       Lining figures everywhere keep every 01–06, 4–6, 2027–2028 and 01 / 02 on one baseline.
        The low-level feature also survives Tailwind's tabular-nums, which resets the figure style. */
     font-variant-numeric: lining-nums;
     font-feature-settings: 'lnum' 1;
@@ -283,9 +283,15 @@
   }
 }
 
-/* Overlays (menu, drawer) hide the mobile action bar. */
+/* Overlays (menu, drawer) hide the mobile action bar… */
 html[data-overlay='open'] [data-mobile-bar] {
   display: none;
+}
+
+/* …and the desktop back-to-top button, which also leaves the tab order and the accessibility tree. */
+html[data-overlay='open'] [data-back-to-top] {
+  visibility: hidden;
+  opacity: 0;
 }
 
 /* Cotton-paper grain: a fixed, very faint, neutral-cool noise layer over the whole page (no warm cast). */
