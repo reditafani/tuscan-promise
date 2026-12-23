@@ -142,14 +142,14 @@ export default function InquirePage() {
             </ContactRow>
             {contactLinks.whatsapp && (
               <ContactRow label={p.intro.whatsappLabel}>
-                <a href={contactLinks.whatsapp} target="_blank" rel="noreferrer" className={linkClass}>
+                <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   {site.contact.whatsapp}
                 </a>
               </ContactRow>
             )}
             {contactLinks.instagram && (
               <ContactRow label={p.intro.instagramLabel}>
-                <a href={contactLinks.instagram} target="_blank" rel="noreferrer" className={linkClass}>
+                <a href={contactLinks.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   @{site.contact.instagram}
                 </a>
               </ContactRow>
