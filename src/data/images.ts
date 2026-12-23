@@ -30,6 +30,11 @@ export type ImageSlot =
   | 'portfolio-04'
   | 'portfolio-05'
   | 'portfolio-06'
+  | 'portfolio-01-couple'
+  | 'portfolio-02-couple'
+  | 'portfolio-03-couple'
+  | 'portfolio-05-couple'
+  | 'portfolio-06-couple'
 
 export interface ImageDef {
   /** File name in src/assets/images/, without extension. */
@@ -177,20 +182,72 @@ export const images: Record<ImageSlot, ImageDef> = {
       it: 'Una tavola a lume di candela in una sala di mattoni e pietra antichi',
     },
   },
+  // Couple covers for the portfolio stories (pre-cropped to 4:5).
+  // Source: https://www.pexels.com/photo/17395497/ · Photo by Efrem Efre
+  'portfolio-01-couple': {
+    fileBase: 'portfolio-01-couple',
+    aspectRatio: '4:5',
+    objectPosition: 'center 30%',
+    alt: {
+      en: 'Black-and-white photo of a bride in a floral dress and veil embracing the groom in a light jacket on a Florence terrace, the Duomo behind them',
+      it: 'Foto in bianco e nero di una sposa con abito a fiori e velo che abbraccia lo sposo in giacca chiara su una terrazza di Firenze, con il Duomo alle spalle',
+    },
+  },
+  // Source: https://www.pexels.com/photo/25182722/ · Photo by Riccardo Vespa
+  'portfolio-02-couple': {
+    fileBase: 'portfolio-02-couple',
+    aspectRatio: '4:5',
+    objectPosition: 'center 45%',
+    alt: {
+      en: 'A bride and groom kissing on a grassy hilltop under a wide summer sky, rolling countryside beyond',
+      it: 'Due sposi che si baciano su una collina erbosa sotto un ampio cielo estivo, con la campagna sullo sfondo',
+    },
+  },
+  // Source: https://www.pexels.com/photo/18424670/ · Photo by Hatice Baran
+  'portfolio-03-couple': {
+    fileBase: 'portfolio-03-couple',
+    aspectRatio: '4:5',
+    objectPosition: 'center 30%',
+    alt: {
+      en: 'A laughing bride with a white peony in her hair embracing the groom in a green garden',
+      it: 'Una sposa sorridente con una peonia bianca tra i capelli che abbraccia lo sposo in un giardino verde',
+    },
+  },
+  // Source: https://www.pexels.com/photo/40037777/ · Photo by Daniel Duarte
+  'portfolio-05-couple': {
+    fileBase: 'portfolio-05-couple',
+    aspectRatio: '4:5',
+    objectPosition: 'center 50%',
+    alt: {
+      en: 'Black-and-white close-up of a bride and groom touching foreheads and smiling under her veil',
+      it: 'Primo piano in bianco e nero di due sposi che sorridono fronte contro fronte sotto il velo',
+    },
+  },
+  // Source: https://www.pexels.com/photo/4208789/ · Photo by Monica De Paolis
+  'portfolio-06-couple': {
+    fileBase: 'portfolio-06-couple',
+    aspectRatio: '4:5',
+    objectPosition: 'center 25%',
+    alt: {
+      en: 'Black-and-white silhouette of a bride and groom kissing by a tall window, her gown trailing across a tiled floor',
+      it: 'Silhouette in bianco e nero di due sposi che si baciano davanti a un’alta finestra, lo strascico dell’abito sul pavimento di cotto',
+    },
+  },
 }
 
 /**
  * Cover and gallery slots for each portfolio story, keyed by wedding slug.
- * Galleries borrow atmospheric shots from other slots until real photos
- * arrive. Gallery order matches the drawer layout: 16:9, 4:5, 4:5, 16:9.
+ * Covers show the couple; each story's earlier venue photo opens its gallery,
+ * and the rest borrow atmospheric shots from other slots until real photos
+ * arrive. The drawer shows every frame at 3:2 and letterboxes 4:5 photos.
  */
 export const weddingImages: Record<string, { cover: ImageSlot; gallery: [ImageSlot, ImageSlot, ImageSlot, ImageSlot] }> = {
-  'olivia-james': { cover: 'portfolio-01', gallery: ['services-hero', 'manifesto', 'service-day', 'about-values'] },
-  'sophie-daniel': { cover: 'portfolio-02', gallery: ['hero', 'service-partial', 'manifesto', 'services-hero'] },
-  'grace-matthew': { cover: 'portfolio-03', gallery: ['about-values', 'service-day', 'service-partial', 'services-hero'] },
+  'olivia-james': { cover: 'portfolio-01-couple', gallery: ['portfolio-01', 'services-hero', 'manifesto', 'service-day'] },
+  'sophie-daniel': { cover: 'portfolio-02-couple', gallery: ['portfolio-02', 'hero', 'service-partial', 'manifesto'] },
+  'grace-matthew': { cover: 'portfolio-03-couple', gallery: ['portfolio-03', 'service-day', 'service-partial', 'services-hero'] },
   'emma-nathan': { cover: 'portfolio-04', gallery: ['about-values', 'manifesto', 'service-full', 'hero'] },
-  'ava-lucas': { cover: 'portfolio-05', gallery: ['hero', 'about-founder', 'service-day', 'about-values'] },
-  'claire-benjamin': { cover: 'portfolio-06', gallery: ['services-hero', 'about-founder', 'manifesto', 'hero'] },
+  'ava-lucas': { cover: 'portfolio-05-couple', gallery: ['portfolio-05', 'hero', 'service-day', 'about-values'] },
+  'claire-benjamin': { cover: 'portfolio-06-couple', gallery: ['portfolio-06', 'services-hero', 'about-founder', 'manifesto'] },
 }
 
 /** Planning collections → slot, keyed by collection slug. */
