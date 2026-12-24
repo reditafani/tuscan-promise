@@ -113,7 +113,7 @@ const en = {
     /** Shown while `site.showPressStrip` is false. */
     highlights: {
       eyebrow: 'The Studio at a Glance',
-      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', '4\u2060–\u20606 Weddings a Year'],
+      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', 'Expert Vendor Management'],
     },
 
     /** Shown only when `site.showPressStrip` is true. */
@@ -945,7 +945,7 @@ const it: Translation = {
 
     highlights: {
       eyebrow: 'Lo studio in breve',
-      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', '4\u2060–\u20606 matrimoni l’anno'],
+      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', 'Gestione ottimale dei fornitori'],
     },
 
     press: {
