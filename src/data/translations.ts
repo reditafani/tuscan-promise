@@ -427,7 +427,7 @@ const en = {
         featured: true,
         couple: 'Olivia & James',
         hometown: 'Boston, MA',
-        venue: 'Villa di Maiano',
+        venue: 'Villa Firenze',
         location: 'Florence',
         season: 'September',
         guests: '120',
@@ -448,7 +448,7 @@ const en = {
         credits: {
           photography: 'Photographer Name · Florence',
           floral: 'Floral Studio Name · Florence',
-          venue: 'Villa di Maiano, Fiesole',
+          venue: 'Villa Firenze, Fiesole',
           planning: 'Tuscan Promise',
         },
       },
@@ -632,7 +632,7 @@ const en = {
       paragraphs: [
         'I left Boston for Florence in 2023 and never found a good reason to move back. Tuscany is where I live, work, and buy groceries — not somewhere I fly into for a wedding weekend.',
         'Before founding Tuscan Promise in 2024, I spent two to three years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
-        'Tuscan Promise brings those two worlds together. I live in Oltrarno year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
+        'Tuscan Promise brings those two worlds together. I live in Florence year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
       ],
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
@@ -778,8 +778,9 @@ const en = {
         },
         budget: {
           label: 'Estimated overall budget',
-          placeholder: 'Choose a range',
+          placeholder: 'An approximate figure or range',
           hint: 'For the whole weekend: venue, food, flowers, photography and planning.',
+          // Not shown while the budget is a free-text field; kept for parity and an easy switch back.
           options: [
             { value: 'under-75k', label: 'Under €75,000' },
             { value: '75-125k', label: '€75,000–€125,000' },
@@ -1257,7 +1258,7 @@ const it: Translation = {
         featured: true,
         couple: 'Olivia & James',
         hometown: 'Boston, MA',
-        venue: 'Villa di Maiano',
+        venue: 'Villa Firenze',
         location: 'Firenze',
         season: 'Settembre',
         guests: '120',
@@ -1278,7 +1279,7 @@ const it: Translation = {
         credits: {
           photography: 'Nome Fotografo · Firenze',
           floral: 'Nome Studio Floreale · Firenze',
-          venue: 'Villa di Maiano, Fiesole',
+          venue: 'Villa Firenze, Fiesole',
           planning: 'Tuscan Promise',
         },
       },
@@ -1462,7 +1463,7 @@ const it: Translation = {
       paragraphs: [
         'Ho lasciato Boston per Firenze nel 2023 e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
         'Prima di fondare Tuscan Promise nel 2024 ho lavorato due o tre anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
-        'Tuscan Promise mette insieme queste due cose. Vivo in Oltrarno tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
+        'Tuscan Promise mette insieme queste due cose. Vivo a Firenze tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
       ],
       image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
@@ -1608,8 +1609,9 @@ const it: Translation = {
         },
         budget: {
           label: 'Budget complessivo indicativo',
-          placeholder: 'Scegliete una fascia',
+          placeholder: 'Una cifra o una fascia indicativa',
           hint: 'Per l’intero weekend: location, catering, fiori, fotografia e organizzazione.',
+          // Not shown while the budget is a free-text field; kept for parity and an easy switch back.
           options: [
             { value: 'under-75k', label: 'Meno di €75.000' },
             { value: '75-125k', label: '€75.000–€125.000' },

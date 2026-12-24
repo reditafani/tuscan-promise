@@ -20,12 +20,14 @@ No other code changes are needed. If a file is missing, the site shows the edito
 | `manifesto` | 4:5 | Home — "Italian beauty, American clarity" |
 | `about-founder` | 4:5 | Home — Meet the Planner; About hero. **Replace with a real portrait of the founder.** |
 | `about-values` | 16:9 | About — values band |
-| `services-hero` | 16:9 | Services header |
+| `services-hero` | 16:9 | Portfolio drawer galleries (former Services header) |
+| `services-hero-terrace` | 16:9 | Services header |
 | `service-full` | 4:5 | Services — Full-Service Planning & Design |
 | `service-partial` | 4:5 | Services — Partial Planning & Styling |
 | `service-day` | 4:5 | Services — Wedding Day Management |
 | `portfolio-01-couple`, `-02-`, `-03-`, `-05-`, `-06-couple` | 4:5 | Couple covers: Portfolio cards, Home featured weddings, story drawer cover |
-| `portfolio-04` | 4:5 | Cover of the Emma & Nathan story (no couple photo yet) |
+| `portfolio-04` | 4:5 | Emma & Nathan gallery (former cover) |
+| `portfolio-04-couple` | 3:2 | Cover of the Emma & Nathan story |
 | `portfolio-01` … `portfolio-06` (except 04) | 4:5 | Venue photo that opens each story's drawer gallery |
 
 The couple covers are saved already cropped to 4:5. The story drawer galleries open with that story's venue photo, then reuse the atmospheric slots above (see `weddingImages` in `src/data/images.ts`). Once real wedding galleries exist, add new files and slots for them.
@@ -41,6 +43,7 @@ All from [Pexels](https://www.pexels.com/license/) (free to use, no attribution 
 | `about-founder.jpg` | https://www.pexels.com/photo/historic-european-courtyard-with-stone-archway-30526580/ | Mika du Bosquet Small grove |
 | `about-values.jpg` | https://www.pexels.com/photo/foggy-hills-3892172/ | Aliona & Pasha |
 | `services-hero.jpg` | https://www.pexels.com/photo/wedding-reception-table-set-on-grass-field-26975888/ | Josh Withers |
+| `services-hero-terrace.jpg` | Supplied by the site owner as a local file; original URL to be confirmed | To be confirmed |
 | `service-full.jpg` | https://www.pexels.com/photo/a-journal-on-a-table-19979628/ | Sara mazin |
 | `service-partial.jpg` | https://www.pexels.com/photo/white-flowers-over-white-ceramic-plate-9850185/ | Kasia Sikorska |
 | `service-day.jpg` | https://www.pexels.com/photo/iron-folding-chairs-decorated-with-flowers-on-gravel-14809834/ | Alina Skazka |
@@ -53,6 +56,7 @@ All from [Pexels](https://www.pexels.com/license/) (free to use, no attribution 
 | `portfolio-01-couple.jpg` | https://www.pexels.com/photo/17395497/ (Pexels ID 17395497) | Efrem Efre |
 | `portfolio-02-couple.jpg` | https://www.pexels.com/photo/25182722/ (Pexels ID 25182722) | Riccardo Vespa |
 | `portfolio-03-couple.jpg` | https://www.pexels.com/photo/18424670/ (Pexels ID 18424670) | Hatice Baran |
+| `portfolio-04-couple.jpg` | Supplied by the site owner as a local file (735×490); original URL to be confirmed | To be confirmed |
 | `portfolio-05-couple.jpg` | https://www.pexels.com/photo/40037777/ (Pexels ID 40037777) | Daniel Duarte |
 | `portfolio-06-couple.jpg` | https://www.pexels.com/photo/4208789/ (Pexels ID 4208789) | Monica De Paolis |
 

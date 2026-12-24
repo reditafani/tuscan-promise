@@ -199,7 +199,7 @@ export default function InquirePage() {
               <SelectField field="region" {...{ values, errors, update, onBlur }} />
               <SelectField field="guests" {...{ values, errors, update, onBlur }} />
               <SelectField field="service" {...{ values, errors, update, onBlur }} />
-              <SelectField field="budget" {...{ values, errors, update, onBlur }} />
+              <TextField field="budget" type="text" {...{ values, errors, update, onBlur }} />
               <SelectField field="timezone" className="sm:col-span-2" {...{ values, errors, update, onBlur }} />
               <TextField field="vision" multiline className="sm:col-span-2" {...{ values, errors, update, onBlur }} />
             </div>
@@ -391,7 +391,7 @@ function Success({
   const s = t.inquirePage.success
   const f = t.inquirePage.form.fields
 
-  const optionLabel = (field: 'region' | 'guests' | 'service' | 'budget' | 'timezone') =>
+  const optionLabel = (field: 'region' | 'guests' | 'service' | 'timezone') =>
     f[field].options.find((o) => o.value === values[field])?.label ?? '—'
 
   const summary = [
@@ -400,7 +400,7 @@ function Success({
     { label: f.region.label, value: optionLabel('region') },
     { label: f.guests.label, value: optionLabel('guests') },
     { label: f.service.label, value: optionLabel('service') },
-    { label: f.budget.label, value: optionLabel('budget') },
+    { label: f.budget.label, value: values.budget.trim() || '—' },
   ]
 
   return (
