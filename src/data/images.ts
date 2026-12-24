@@ -34,6 +34,7 @@ export type ImageSlot =
   | 'portfolio-01-couple'
   | 'portfolio-02-couple'
   | 'portfolio-03-couple'
+  | 'portfolio-04-couple'
   | 'portfolio-05-couple'
   | 'portfolio-06-couple'
 
@@ -41,7 +42,7 @@ export interface ImageDef {
   /** File name in src/assets/images/, without extension. */
   fileBase: string
   /** Ratio the photo is prepared at. Frames crop with object-cover. */
-  aspectRatio: '16:9' | '4:5'
+  aspectRatio: '16:9' | '3:2' | '4:5'
   /** CSS object-position, used when a frame crops the photo differently. */
   objectPosition?: string
   alt: Record<Lang, string>
@@ -224,6 +225,16 @@ export const images: Record<ImageSlot, ImageDef> = {
       it: 'Una sposa sorridente con una peonia bianca tra i capelli che abbraccia lo sposo in un giardino verde',
     },
   },
+  // Source: supplied by the site owner as a local file (735×490); original URL and photographer to be confirmed.
+  'portfolio-04-couple': {
+    fileBase: 'portfolio-04-couple',
+    aspectRatio: '3:2',
+    objectPosition: '74% 50%',
+    alt: {
+      en: 'A groom in a tuxedo kisses the bride’s cheek at a railing above Florence at sunset, the Duomo and Palazzo Vecchio behind them',
+      it: 'Lo sposo in smoking bacia la sposa sulla guancia, appoggiati a una ringhiera sopra Firenze al tramonto, con il Duomo e Palazzo Vecchio alle spalle',
+    },
+  },
   // Source: https://www.pexels.com/photo/40037777/ · Photo by Daniel Duarte
   'portfolio-05-couple': {
     fileBase: 'portfolio-05-couple',
@@ -256,7 +267,7 @@ export const weddingImages: Record<string, { cover: ImageSlot; gallery: [ImageSl
   'olivia-james': { cover: 'portfolio-01-couple', gallery: ['portfolio-01', 'services-hero', 'manifesto', 'service-day'] },
   'sophie-daniel': { cover: 'portfolio-02-couple', gallery: ['portfolio-02', 'hero', 'service-partial', 'manifesto'] },
   'grace-matthew': { cover: 'portfolio-03-couple', gallery: ['portfolio-03', 'service-day', 'service-partial', 'services-hero'] },
-  'emma-nathan': { cover: 'portfolio-04', gallery: ['about-values', 'manifesto', 'service-full', 'hero'] },
+  'emma-nathan': { cover: 'portfolio-04-couple', gallery: ['portfolio-04', 'about-values', 'manifesto', 'service-full'] },
   'ava-lucas': { cover: 'portfolio-05-couple', gallery: ['portfolio-05', 'hero', 'service-day', 'about-values'] },
   'claire-benjamin': { cover: 'portfolio-06-couple', gallery: ['portfolio-06', 'services-hero', 'about-founder', 'manifesto'] },
 }
