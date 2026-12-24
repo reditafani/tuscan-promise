@@ -21,6 +21,7 @@ export type ImageSlot =
   | 'about-founder'
   | 'about-values'
   | 'services-hero'
+  | 'services-hero-terrace'
   | 'service-full'
   | 'service-partial'
   | 'service-day'
@@ -93,6 +94,16 @@ export const images: Record<ImageSlot, ImageDef> = {
     alt: {
       en: 'A long dinner table set on the lawn under string lights at dusk',
       it: 'Una lunga tavolata apparecchiata sul prato, sotto luci sospese al tramonto',
+    },
+  },
+  // Source: supplied by the site owner as a local file; original URL and photographer to be confirmed.
+  'services-hero-terrace': {
+    fileBase: 'services-hero-terrace',
+    aspectRatio: '16:9',
+    objectPosition: 'center 55%',
+    alt: {
+      en: 'Round tables dressed in white for a reception under a sunlit pergola, with peony centrepieces and raffia bows on the chairs',
+      it: 'Tavoli rotondi vestiti di bianco per un ricevimento sotto un pergolato al sole, con centrotavola di peonie e fiocchi di rafia sulle sedie',
     },
   },
   // Source: https://www.pexels.com/photo/a-journal-on-a-table-19979628/ · Photo by Sara mazin

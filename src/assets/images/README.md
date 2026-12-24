@@ -20,7 +20,8 @@ No other code changes are needed. If a file is missing, the site shows the edito
 | `manifesto` | 4:5 | Home — "Italian beauty, American clarity" |
 | `about-founder` | 4:5 | Home — Meet the Planner; About hero. **Replace with a real portrait of the founder.** |
 | `about-values` | 16:9 | About — values band |
-| `services-hero` | 16:9 | Services header |
+| `services-hero` | 16:9 | Portfolio drawer galleries (former Services header) |
+| `services-hero-terrace` | 16:9 | Services header |
 | `service-full` | 4:5 | Services — Full-Service Planning & Design |
 | `service-partial` | 4:5 | Services — Partial Planning & Styling |
 | `service-day` | 4:5 | Services — Wedding Day Management |
@@ -41,6 +42,7 @@ All from [Pexels](https://www.pexels.com/license/) (free to use, no attribution 
 | `about-founder.jpg` | https://www.pexels.com/photo/historic-european-courtyard-with-stone-archway-30526580/ | Mika du Bosquet Small grove |
 | `about-values.jpg` | https://www.pexels.com/photo/foggy-hills-3892172/ | Aliona & Pasha |
 | `services-hero.jpg` | https://www.pexels.com/photo/wedding-reception-table-set-on-grass-field-26975888/ | Josh Withers |
+| `services-hero-terrace.jpg` | Supplied by the site owner as a local file; original URL to be confirmed | To be confirmed |
 | `service-full.jpg` | https://www.pexels.com/photo/a-journal-on-a-table-19979628/ | Sara mazin |
 | `service-partial.jpg` | https://www.pexels.com/photo/white-flowers-over-white-ceramic-plate-9850185/ | Kasia Sikorska |
 | `service-day.jpg` | https://www.pexels.com/photo/iron-folding-chairs-decorated-with-flowers-on-gravel-14809834/ | Alina Skazka |

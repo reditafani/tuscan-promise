@@ -50,7 +50,7 @@ export default function ServicesPage() {
     <>
       <PageHeader eyebrow={p.header.eyebrow} title={p.header.title} intro={p.header.intro}>
         <ImageReveal className="mt-14 md:mt-20">
-          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="light" slot="services-hero" priority />
+          <EditorialPlaceholder ratio="16:9" label={p.header.image} tone="light" slot="services-hero-terrace" priority />
         </ImageReveal>
       </PageHeader>
 
