@@ -58,8 +58,8 @@ export const site = {
   } as Partial<Record<CollectionSlug, string>>,
 }
 
-/** Link to a portfolio wedding (opens its story drawer). */
-export const weddingHref = (slug: string) => `${routes.portfolio}?wedding=${slug}`
+/** Link to a wedding on the portfolio page (scrolls to its entry). */
+export const weddingHref = (slug: string) => `${routes.portfolio}#${slug}`
 
 export const contactLinks = {
   email: `mailto:${site.contact.email}`,

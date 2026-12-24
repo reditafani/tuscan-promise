@@ -1,12 +1,9 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
-import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { CtaBanner } from '../components/CtaBanner'
 import { EASE, ImageReveal, Reveal } from '../components/EditorialMotion'
 import { EditorialPlaceholder } from '../components/EditorialPlaceholder'
 import { PageHeader } from '../components/PageHeader'
-import { WeddingDrawer } from '../components/WeddingDrawer'
 import type { PortfolioCategory, Translation } from '../data/translations'
 import { weddingImages } from '../data/images'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -22,17 +19,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
 interface EntryProps {
   wedding: Wedding
   index: number
-  cta: string
-  onOpen: (slug: string) => void
   /** `feature`: wide 16:10 moment; `pair`: 4:5 frame in an offset pair. */
   variant: 'feature' | 'pair'
   flip?: boolean
 }
 
-function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProps) {
+function Entry({ wedding, index, variant, flip = false }: EntryProps) {
   const slot = weddingImages[wedding.slug]?.cover
-  // Stretched-button pattern: the title's button covers the whole entry, so the card stays one click target
-  // while headings and paragraphs keep valid markup.
+  // Entries are read-only: no drawer, no link. The `id` lets Home deep-link to a wedding (/portfolio#slug).
   const caption = (
     <div className={variant === 'feature' ? 'lg:pb-2' : 'mt-6'}>
       <p className="eyebrow flex items-center gap-3 text-vino">
@@ -40,35 +34,20 @@ function Entry({ wedding, index, cta, onOpen, variant, flip = false }: EntryProp
         <span aria-hidden className="h-px w-6 bg-hairline" />
         {wedding.location} · {wedding.season}
       </p>
-      <h2 className={`mt-4 text-inchiostro transition-colors duration-500 group-hover:text-vino ${variant === 'feature' ? 'display-md' : 'heading-md'}`}>
-        <button
-          type="button"
-          onClick={() => onOpen(wedding.slug)}
-          aria-haspopup="dialog"
-          className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-1 focus-visible:after:outline-offset-8 focus-visible:after:outline-accento"
-        >
-          {wedding.couple}
-        </button>
-      </h2>
+      <h2 className={`mt-4 text-inchiostro ${variant === 'feature' ? 'display-md' : 'heading-md'}`}>{wedding.couple}</h2>
       <p className="accent mt-1 text-tortora-scuro">{wedding.venue}</p>
       <p className="mt-4 max-w-sm text-[14px] text-tortora-scuro">{wedding.excerpt}</p>
-      <span aria-hidden className="label-caps mt-6 inline-flex items-center gap-3 text-inchiostro">
-        <span className="link-underline">{cta}</span>
-        <ArrowUpRight strokeWidth={1.25} className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </span>
     </div>
   )
 
   const frame = (ratio: string) => (
     <div className="overflow-hidden">
-      <div className="transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-        <EditorialPlaceholder ratio={ratio} label={wedding.image} tone="light" slot={slot} />
-      </div>
+      <EditorialPlaceholder ratio={ratio} label={wedding.image} tone="light" slot={slot} />
     </div>
   )
 
   return (
-    <article className="group relative">
+    <article id={wedding.slug} className="relative scroll-mt-32">
       {variant === 'feature' ? (
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <ImageReveal from={flip ? 'right' : 'left'} className={`lg:col-span-8 ${flip ? 'lg:order-2 lg:col-start-5' : ''}`}>
@@ -92,12 +71,10 @@ export default function PortfolioPage() {
   const p = t.portfolioPage
   useDocumentTitle(p.meta)
 
-  // Filter and open wedding live in the URL, so both can be shared and the back button closes the drawer.
+  // The filter lives in the URL, so a filtered view can be shared.
   const [params, setParams] = useSearchParams()
   const categoryParam = params.get('category')
   const filter: Filter = isFilter(categoryParam) ? categoryParam : 'all'
-  const selectedIndex = p.weddings.findIndex((w) => w.slug === params.get('wedding'))
-  const selected = selectedIndex >= 0 ? p.weddings[selectedIndex] : null
 
   const setFilter = (next: Filter) => {
     setParams(
@@ -110,28 +87,6 @@ export default function PortfolioPage() {
       { replace: true, preventScrollReset: true },
     )
   }
-
-  const openWedding = (slug: string, replace = false) => {
-    setParams(
-      (prev) => {
-        const nextParams = new URLSearchParams(prev)
-        nextParams.set('wedding', slug)
-        return nextParams
-      },
-      { preventScrollReset: true, replace },
-    )
-  }
-
-  const closeWedding = useCallback(() => {
-    setParams(
-      (prev) => {
-        const nextParams = new URLSearchParams(prev)
-        nextParams.delete('wedding')
-        return nextParams
-      },
-      { preventScrollReset: true },
-    )
-  }, [setParams])
 
   const visible = filter === 'all' ? p.weddings : p.weddings.filter((w) => w.category === filter)
   const count = (f: Filter) => (f === 'all' ? p.weddings.length : p.weddings.filter((w) => w.category === f).length)
@@ -205,8 +160,6 @@ export default function PortfolioPage() {
                     <Entry
                       wedding={row.items[0].wedding}
                       index={row.items[0].index}
-                      cta={p.cardCta}
-                      onOpen={openWedding}
                       variant="feature"
                       flip={rows.slice(0, r).filter((row) => row.kind === 'feature').length % 2 === 1}
                     />
@@ -219,7 +172,7 @@ export default function PortfolioPage() {
                         delay={k * 140}
                         className={k === 0 ? 'lg:col-span-5 lg:col-start-2' : 'sm:mt-24 lg:col-span-4 lg:col-start-8 lg:mt-40'}
                       >
-                        <Entry wedding={item.wedding} index={item.index} cta={p.cardCta} onOpen={openWedding} variant="pair" />
+                        <Entry wedding={item.wedding} index={item.index} variant="pair" />
                       </Reveal>
                     ))}
                   </div>
@@ -231,18 +184,6 @@ export default function PortfolioPage() {
       </section>
 
       <CtaBanner eyebrow={p.cta.eyebrow} title={p.cta.title} text={p.cta.text} button={p.cta.button} note={p.cta.note} />
-
-      <AnimatePresence>
-        {selected && (
-          <WeddingDrawer
-            key="wedding-drawer"
-            wedding={selected}
-            next={p.weddings[(selectedIndex + 1) % p.weddings.length]}
-            onNext={(slug) => openWedding(slug, true)}
-            onClose={closeWedding}
-          />
-        )}
-      </AnimatePresence>
     </>
   )
 }
