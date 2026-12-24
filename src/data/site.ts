@@ -30,8 +30,8 @@ export const site = {
 
   contact: {
     email: 'hello@tuscanpromise.com', // DRAFT_REPLACE_WITH_REAL
-    /** Display format; the WhatsApp link is built from its digits. Leave empty to hide. */
-    whatsapp: '+39 055 000 0000', // DRAFT_REPLACE_WITH_REAL
+    /** Display format; the WhatsApp link is built from its digits. Leave empty to hide (hidden for now at the owner's request). */
+    whatsapp: '', // DRAFT_REPLACE_WITH_REAL
     /** Handle without the @. Leave empty to hide (hidden for now at the owner's request). */
     instagram: '', // DRAFT_REPLACE_WITH_REAL
   },
