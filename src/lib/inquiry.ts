@@ -24,8 +24,8 @@ export type InquiryValues = Record<InquiryField, string>
 export type InquiryErrorKey = 'required' | 'email' | 'select' | 'phone'
 export type InquiryErrors = Partial<Record<InquiryField, InquiryErrorKey>>
 
-const requiredText: InquiryField[] = ['coupleNames', 'email', 'date']
-const requiredSelect: InquiryField[] = ['region', 'guests', 'service', 'budget']
+const requiredText: InquiryField[] = ['coupleNames', 'email', 'date', 'budget']
+const requiredSelect: InquiryField[] = ['region', 'guests', 'service']
 
 export const emptyInquiry = (): InquiryValues =>
   Object.fromEntries(inquiryFields.map((f) => [f, ''])) as InquiryValues

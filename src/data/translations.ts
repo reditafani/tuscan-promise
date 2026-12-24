@@ -778,8 +778,9 @@ const en = {
         },
         budget: {
           label: 'Estimated overall budget',
-          placeholder: 'Choose a range',
+          placeholder: 'An approximate figure or range',
           hint: 'For the whole weekend: venue, food, flowers, photography and planning.',
+          // Not shown while the budget is a free-text field; kept for parity and an easy switch back.
           options: [
             { value: 'under-75k', label: 'Under €75,000' },
             { value: '75-125k', label: '€75,000–€125,000' },
@@ -1608,8 +1609,9 @@ const it: Translation = {
         },
         budget: {
           label: 'Budget complessivo indicativo',
-          placeholder: 'Scegliete una fascia',
+          placeholder: 'Una cifra o una fascia indicativa',
           hint: 'Per l’intero weekend: location, catering, fiori, fotografia e organizzazione.',
+          // Not shown while the budget is a free-text field; kept for parity and an easy switch back.
           options: [
             { value: 'under-75k', label: 'Meno di €75.000' },
             { value: '75-125k', label: '€75.000–€125.000' },
