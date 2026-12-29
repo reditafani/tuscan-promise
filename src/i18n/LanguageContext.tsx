@@ -7,7 +7,7 @@ interface LanguageContextValue {
   t: Translation
 }
 
-const STORAGE_KEY = 'tuscan-promise:lang'
+const STORAGE_KEY = 'lovoglioweddings:lang'
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 function initialLang(): Lang {

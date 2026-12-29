@@ -93,9 +93,9 @@ export function Footer() {
       <p
         aria-hidden
         className="pointer-events-none select-none whitespace-nowrap pb-24 text-center font-serif font-normal leading-[0.78] tracking-[0.04em] text-perla/[0.045] lg:pb-0"
-        style={{ fontSize: 'clamp(2.25rem, 9.75vw, 11.2rem)' }}
+        style={{ fontSize: 'clamp(2.25rem, 10.4vw, 12.5rem)' }}
       >
-        TUSCAN PROMISE
+        LoVoglioWeddings
       </p>
     </footer>
   )

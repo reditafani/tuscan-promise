@@ -26,13 +26,13 @@ export const site = {
    * Founder's name as it should appear in signatures and role lines.
    * Leave empty and the site reads cleanly without it (no signature is shown).
    */
-  founderName: 'Hannah Mercer',
+  founderName: 'Hannah',
 
   contact: {
-    email: 'hello@tuscanpromise.com', // DRAFT_REPLACE_WITH_REAL
+    email: 'hello@lovoglioweddings.com', // DRAFT_REPLACE_WITH_REAL
     /** Display format; the WhatsApp link is built from its digits. Leave empty to hide (hidden for now at the owner's request). */
     whatsapp: '', // DRAFT_REPLACE_WITH_REAL
-    /** Handle without the @. Leave empty to hide (hidden for now at the owner's request). */
+    /** Handle without the @, e.g. 'lovoglioweddings'. Leave empty to hide (hidden for now at the owner's request). */
     instagram: '', // DRAFT_REPLACE_WITH_REAL
   },
 

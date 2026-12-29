@@ -1,5 +1,5 @@
 /**
- * Tuscan Promise — bilingual copy (EN / IT)
+ * LoVoglioWeddings — bilingual copy (EN / IT)
  * ------------------------------------------------------------------
  * Every headline, paragraph, label and placeholder description on the
  * site lives here, grouped by page. English is written first; Italian is
@@ -24,17 +24,17 @@ export type PortfolioCategory = 'villas' | 'countryside' | 'intimate'
 
 const en = {
   meta: {
-    siteName: 'Tuscan Promise',
-    title: 'Tuscan Promise — Wedding Planner in Tuscany for US Couples',
+    siteName: 'LoVoglioWeddings',
+    title: 'LoVoglioWeddings — Wedding Planner in Tuscany for US Couples',
     description:
-      "Hannah Mercer, an American wedding planner in Florence, personally plans 4–6 multi-day weddings a year in Chianti, the Val d’Orcia, Siena and Lucca. USD/EUR budgets, bilingual contracts, calls on your time zone.",
+      "Hannah, an American wedding planner in Florence, personally plans 4–6 multi-day weddings a year in Chianti, the Val d’Orcia, Siena and Lucca. USD/EUR budgets, bilingual contracts, calls on your time zone.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
 
   nav: {
-    brand: 'TUSCAN PROMISE',
-    homeLabel: 'Tuscan Promise — home',
+    brand: 'LoVoglioWeddings',
+    homeLabel: 'LoVoglioWeddings — home',
     primaryLabel: 'Main navigation',
     links: {
       home: 'Home',
@@ -91,7 +91,7 @@ const en = {
     regions: "Florence · Chianti · Val d’Orcia · Siena · Lucca",
     contactLabel: 'Get in touch',
     languageLabel: 'Language',
-    copyright: 'Tuscan Promise. All rights reserved.',
+    copyright: 'LoVoglioWeddings. All rights reserved.',
     backToTop: 'Back to top',
   },
 
@@ -113,7 +113,7 @@ const en = {
     /** Shown while `site.showPressStrip` is false. */
     highlights: {
       eyebrow: 'The Studio at a Glance',
-      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', '4\u2060–\u20606 Weddings a Year'],
+      items: ['Based in Tuscany', 'Bilingual EN & IT', 'Multi-Day Weekend Planning', 'Expert Vendor Management'],
     },
 
     /** Shown only when `site.showPressStrip` is true. */
@@ -124,10 +124,10 @@ const en = {
     },
 
     manifesto: {
-      eyebrow: 'Why Tuscan Promise',
+      eyebrow: 'Why LoVoglioWeddings',
       title: 'Italian *beauty*, American *clarity*',
       paragraphs: [
-        'Planning a wedding from another continent raises fair questions. Who is actually on the ground? What does this cost in dollars? What did we just sign? I built Tuscan Promise to answer them before you have to ask.',
+        'Planning a wedding from another continent raises fair questions. Who is actually on the ground? What does this cost in dollars? What did we just sign? I built LoVoglioWeddings to answer them before you have to ask.',
         'I’m an American planner living in Florence. I negotiate with vendors in Italian, translate every contract line by line, and send itemized budgets in USD and EUR. Calls happen on your morning, not mine.',
         'What you get is the Tuscany you came for — a family-run estate, long tables under the olive trees, a kitchen that has cooked for the same village for decades — run with the calm and follow-through you expect at home.',
       ],
@@ -449,7 +449,7 @@ const en = {
           photography: 'Photographer Name · Florence',
           floral: 'Floral Studio Name · Florence',
           venue: 'Villa Firenze, Fiesole',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -480,7 +480,7 @@ const en = {
           photography: 'Photographer Name · Siena',
           floral: 'Floral Studio Name · Pienza',
           venue: "Private Estate, Val d’Orcia",
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -511,7 +511,7 @@ const en = {
           photography: 'Photographer Name · Lucca',
           floral: 'Floral Studio Name · Lucca',
           venue: 'Historic Villa, Lucca countryside',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -542,7 +542,7 @@ const en = {
           photography: 'Photographer Name · Florence',
           floral: 'Floral Studio Name · Chianti',
           venue: 'Family Wine Estate, Greve in Chianti',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -573,7 +573,7 @@ const en = {
           photography: 'Photographer Name · Siena',
           floral: 'Floral Studio Name · Montepulciano',
           venue: "Private Chapel, Val d’Orcia",
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -604,7 +604,7 @@ const en = {
           photography: 'Photographer Name · Siena',
           floral: 'Floral Studio Name · Siena',
           venue: 'Private Palazzo, Siena',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
     ],
@@ -623,7 +623,7 @@ const en = {
     meta: {
       title: 'About',
       description:
-        'Meet Hannah Mercer, the American planner behind Tuscan Promise, based in Florence, and the four-step method that keeps planning from abroad clear and calm.',
+        'Meet Hannah, the American planner behind LoVoglioWeddings, based in Florence, and the four-step method that keeps planning from abroad clear and calm.',
     },
     hero: {
       eyebrow: 'About the Studio',
@@ -631,8 +631,8 @@ const en = {
       role: 'Founder & Lead Planner',
       paragraphs: [
         'I left Boston for Florence in 2023 and never found a good reason to move back. Tuscany is where I live, work, and buy groceries — not somewhere I fly into for a wedding weekend.',
-        'Before founding Tuscan Promise in 2024, I spent two to three years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
-        'Tuscan Promise brings those two worlds together. I live in Florence year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
+        'Before founding LoVoglioWeddings in 2024, I spent two to three years in hospitality and events between Boston and New York, where I learned what couples actually expect: fast answers, clear numbers, and a plan you can check anytime. Italy taught me the rest — patience, relationships, and when a handshake matters more than an email.',
+        'LoVoglioWeddings brings those two worlds together. I live in Florence year-round, answer on your time zone, negotiate with vendors in their language, and stay on site — backed by two or three trusted weekend assistants — from the welcome toast to the last shuttle.',
       ],
       image: 'Founder portrait — seated on villa steps, soft afternoon light',
       facts: [
@@ -642,7 +642,7 @@ const en = {
       ],
     },
     method: {
-      eyebrow: 'The Tuscan Promise Method',
+      eyebrow: 'The LoVoglioWeddings Method',
       title: 'Four steps, one *clear* plan',
       intro: 'A simple structure that always tells you what happens next, from the first call to the farewell brunch.',
       steps: [
@@ -725,7 +725,7 @@ const en = {
         'Florence is usually 6 hours ahead of New York and 9 ahead of Los Angeles, so I schedule calls for your morning on either coast.',
       florenceTime: 'Now in Florence',
       quote: 'A good plan starts with a conversation, not a contract.',
-      quoteAuthor: '— Hannah Mercer',
+      quoteAuthor: '— Hannah',
     },
     form: {
       title: 'Tell me about your *celebration*',
@@ -846,7 +846,7 @@ const en = {
   notFound: {
     meta: {
       title: 'Page not found',
-      description: 'This page could not be found. Return to the Tuscan Promise home page.',
+      description: 'This page could not be found. Return to the LoVoglioWeddings home page.',
     },
     eyebrow: '404',
     title: 'This page isn’t *here*',
@@ -859,17 +859,17 @@ export type Translation = typeof en
 
 const it: Translation = {
   meta: {
-    siteName: 'Tuscan Promise',
-    title: 'Tuscan Promise — Wedding planner in Toscana per coppie dall’estero',
+    siteName: 'LoVoglioWeddings',
+    title: 'LoVoglioWeddings — Wedding planner in Toscana per coppie dall’estero',
     description:
-      "Hannah Mercer, wedding planner americana con base a Firenze, segue di persona 4–6 matrimoni l’anno nel Chianti, in Val d’Orcia, a Siena e a Lucca. Budget in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
+      "Hannah, wedding planner americana con base a Firenze, segue di persona 4–6 matrimoni l’anno nel Chianti, in Val d’Orcia, a Siena e a Lucca. Budget in USD ed EUR, contratti bilingui, call sul vostro fuso orario.",
   },
 
   /* ─────────────────────────── Global ─────────────────────────── */
 
   nav: {
-    brand: 'TUSCAN PROMISE',
-    homeLabel: 'Tuscan Promise — home',
+    brand: 'LoVoglioWeddings',
+    homeLabel: 'LoVoglioWeddings — home',
     primaryLabel: 'Navigazione principale',
     links: {
       home: 'Home',
@@ -924,7 +924,7 @@ const it: Translation = {
     regions: "Firenze · Chianti · Val d’Orcia · Siena · Lucca",
     contactLabel: 'Scrivimi',
     languageLabel: 'Lingua',
-    copyright: 'Tuscan Promise. Tutti i diritti riservati.',
+    copyright: 'LoVoglioWeddings. Tutti i diritti riservati.',
     backToTop: 'Torna su',
   },
 
@@ -945,7 +945,7 @@ const it: Translation = {
 
     highlights: {
       eyebrow: 'Lo studio in breve',
-      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', '4\u2060–\u20606 matrimoni l’anno'],
+      items: ['Con base in Toscana', 'Bilingue EN & IT', 'Weekend di più giorni', 'Gestione ottimale dei fornitori'],
     },
 
     press: {
@@ -955,10 +955,10 @@ const it: Translation = {
     },
 
     manifesto: {
-      eyebrow: 'Perché Tuscan Promise',
+      eyebrow: 'Perché LoVoglioWeddings',
       title: 'Bellezza *italiana*, chiarezza *americana*',
       paragraphs: [
-        'Organizzare un matrimonio da un altro continente fa nascere domande legittime. Chi c’è davvero sul posto? Quanto costa, in dollari? Che cosa abbiamo appena firmato? Tuscan Promise nasce per rispondere prima ancora che le facciate.',
+        'Organizzare un matrimonio da un altro continente fa nascere domande legittime. Chi c’è davvero sul posto? Quanto costa, in dollari? Che cosa abbiamo appena firmato? LoVoglioWeddings nasce per rispondere prima ancora che le facciate.',
         'Vengo dagli Stati Uniti e vivo a Firenze. Tratto con i fornitori in italiano, vi traduco ogni contratto riga per riga e preparo budget dettagliati in USD ed EUR. Le call si fissano sulla vostra mattina, non sulla mia.',
         'Il risultato è la Toscana che cercate — una tenuta di famiglia, lunghe tavolate sotto gli ulivi, una cucina che serve lo stesso paese da decenni — gestita con la calma e la puntualità a cui siete abituati.',
       ],
@@ -1280,7 +1280,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Firenze',
           floral: 'Nome Studio Floreale · Firenze',
           venue: 'Villa Firenze, Fiesole',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -1311,7 +1311,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Pienza',
           venue: "Tenuta privata, Val d’Orcia",
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -1342,7 +1342,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Lucca',
           floral: 'Nome Studio Floreale · Lucca',
           venue: 'Villa storica, campagna lucchese',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -1373,7 +1373,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Firenze',
           floral: 'Nome Studio Floreale · Chianti',
           venue: 'Tenuta di famiglia, Greve in Chianti',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -1404,7 +1404,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Montepulciano',
           venue: "Cappella privata, Val d’Orcia",
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
       {
@@ -1435,7 +1435,7 @@ const it: Translation = {
           photography: 'Nome Fotografo · Siena',
           floral: 'Nome Studio Floreale · Siena',
           venue: 'Palazzo privato, Siena',
-          planning: 'Tuscan Promise',
+          planning: 'LoVoglioWeddings',
         },
       },
     ],
@@ -1454,7 +1454,7 @@ const it: Translation = {
     meta: {
       title: 'Chi sono',
       description:
-        'Conoscete Hannah Mercer, la planner americana dietro Tuscan Promise, con base a Firenze, e il metodo in quattro passi che rende chiaro e sereno organizzare da lontano.',
+        'Conoscete Hannah, la planner americana dietro LoVoglioWeddings, con base a Firenze, e il metodo in quattro passi che rende chiaro e sereno organizzare da lontano.',
     },
     hero: {
       eyebrow: 'Lo Studio',
@@ -1462,8 +1462,8 @@ const it: Translation = {
       role: 'Founder & Lead Planner',
       paragraphs: [
         'Ho lasciato Boston per Firenze nel 2023 e non ho mai trovato un buon motivo per andarmene. La Toscana è il posto in cui vivo, lavoro e faccio la spesa — non un luogo in cui atterro per un matrimonio.',
-        'Prima di fondare Tuscan Promise nel 2024 ho lavorato due o tre anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
-        'Tuscan Promise mette insieme queste due cose. Vivo a Firenze tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
+        'Prima di fondare LoVoglioWeddings nel 2024 ho lavorato due o tre anni nell’ospitalità e negli eventi tra Boston e New York, dove ho imparato cosa si aspettano le coppie: risposte rapide, numeri chiari e un piano da poter controllare in ogni momento. L’Italia mi ha insegnato il resto — la pazienza, le relazioni e quando una stretta di mano conta più di un’email.',
+        'LoVoglioWeddings mette insieme queste due cose. Vivo a Firenze tutto l’anno, rispondo sul vostro fuso orario, tratto con i fornitori nella loro lingua e seguo ogni fase — con due o tre assistenti di fiducia nel weekend — dal primo brindisi all’ultima navetta.',
       ],
       image: 'Ritratto founder — sui gradini di una villa, luce morbida del pomeriggio',
       facts: [
@@ -1473,7 +1473,7 @@ const it: Translation = {
       ],
     },
     method: {
-      eyebrow: 'Il metodo Tuscan Promise',
+      eyebrow: 'Il metodo LoVoglioWeddings',
       title: 'Quattro passi, un piano *chiaro*',
       intro: 'Una struttura semplice che vi dice sempre cosa succede dopo, dalla prima call al brunch di saluto.',
       steps: [
@@ -1556,7 +1556,7 @@ const it: Translation = {
         'Firenze è di solito 6 ore avanti rispetto a New York e 9 rispetto a Los Angeles: fisso le call nella vostra mattina, su entrambe le coste.',
       florenceTime: 'Ora a Firenze',
       quote: 'Un buon progetto inizia con una conversazione, non con un contratto.',
-      quoteAuthor: '— Hannah Mercer',
+      quoteAuthor: '— Hannah',
     },
     form: {
       title: 'Raccontatemi la vostra *celebrazione*',
@@ -1677,7 +1677,7 @@ const it: Translation = {
   notFound: {
     meta: {
       title: 'Pagina non trovata',
-      description: 'Questa pagina non è stata trovata. Tornate alla home di Tuscan Promise.',
+      description: 'Questa pagina non è stata trovata. Tornate alla home di LoVoglioWeddings.',
     },
     eyebrow: '404',
     title: 'Questa pagina non è *qui*',

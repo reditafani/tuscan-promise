@@ -55,7 +55,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               }}
               aria-label={t.nav.homeLabel} className="flex items-center gap-3">
               <Monogram className="text-[1.6rem]" />
-              <span className="font-serif text-[13px] font-medium tracking-[0.3em]">{t.nav.brand}</span>
+              <span className="font-serif text-[19px] leading-none tracking-[0.01em]">{t.nav.brand}</span>
             </Link>
             <button
               ref={closeRef}
