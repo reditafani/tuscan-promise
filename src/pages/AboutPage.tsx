@@ -88,7 +88,7 @@ export default function AboutPage() {
         </div>
       </header>
 
-      {/* The Tuscan Promise Method: architectural timeline */}
+      {/* The LoVoglioWeddings Method: architectural timeline */}
       <section className="bg-bosco section-y text-perla">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>

@@ -62,4 +62,4 @@ All from [Pexels](https://www.pexels.com/license/) (free to use, no attribution 
 
 The five couple photos were supplied as local Pexels downloads (photo ID taken from each file name), then cropped to 4:5 and compressed.
 
-The couple photos show real people photographed by others; none of them, and none of the place and detail shots, shows a real Tuscan Promise wedding, couple or venue. Do not present any of them as the studio's own work once the site is live.
+The couple photos show real people photographed by others; none of them, and none of the place and detail shots, shows a real LoVoglioWeddings wedding, couple or venue. Do not present any of them as the studio's own work once the site is live.

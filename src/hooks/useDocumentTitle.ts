@@ -7,7 +7,7 @@ interface PageMeta {
 }
 
 /**
- * Sets the tab title ("Services — Tuscan Promise") and meta description for
+ * Sets the tab title ("Services — LoVoglioWeddings") and meta description for
  * the current page. Pass nothing for the Home defaults.
  */
 export function useDocumentTitle(meta: PageMeta = {}) {

@@ -1,6 +1,6 @@
-# Tuscan Promise
+# LoVoglioWeddings
 
-Website for **Tuscan Promise**, a destination wedding planning studio in Tuscany.
+Website for **LoVoglioWeddings**, a destination wedding planning studio in Tuscany.
 React + Vite + Tailwind CSS v4 + React Router, with `lucide-react` icons and `framer-motion` for editorial motion (reveals, parallax, page transitions — all respect `prefers-reduced-motion`; primitives live in `src/components/EditorialMotion.tsx`). Fully bilingual (EN / IT).
 
 ```bash
